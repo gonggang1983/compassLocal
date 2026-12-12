@@ -7,7 +7,7 @@
 - T1/T2：[所有权连接生命周期](../../apps/agent/src/compass_agent/runtime/durable_service.py)。锁 SQL 只在成功与池分离后执行；保留 DBAPI 引用，以便门面失效或物理连接仍打开时兜底关闭。心跳失败先撤销 readiness 并通知既有运行控制，再释放旧 owner；复用原维护循环重试。启动与停机处理重复取消，等待在途所有权操作结束后才清理连接。停机先关闭新准入，保留既有任务收尾窗口。
 - T3：[生命周期故障注入](../../apps/agent/tests/test_runtime_owner_lifecycle.py)、[真实 PostgreSQL 池隔离与锁释放用例](../../apps/agent/tests/test_durable_runtime_faults.py)、[同一实例恢复并领取新 Run 的 E2E](../../apps/agent/tests/replica_e2e/runtime_e2e.py)。无外部契约、配置、数据结构、依赖文件或部署变更。
 
-## 证据与交付状态
+## 历史验证过程（当时状态）
 
 - `git diff --check`、功能路径校验、Python 语法检查通过。用 SQLAlchemy 2.0.43/SQLite QueuePool 探针实测配置/分离顺序及 detached 自动失效的回收边界；Python 3.13.16 与锁定 SQLAlchemy 2.1.4 的 SQLite 探针再确认分离后 checked-out 为 0、另一连接物理对象不同，以及 invalidate 后原底层句柄还需关闭。SQLite 结果不代替 PostgreSQL 证据。
 - 所有权专项：在 CPython 3.13.16 上使用已缓存的锁定 Python 依赖执行 `python -m pytest -p no:cacheprovider -q apps/agent/tests/test_runtime_owner_lifecycle.py`，最终复跑 21 例通过（5.41 秒）；副本 E2E 入口收集 1 例通过，未执行该用例。原生 Windows 默认 GBK 导致项目 UTF-8 资源在收集阶段解码失败；使用 `PYTHONUTF8=1` 后通过，未改项目配置或断言。
@@ -27,4 +27,9 @@
 - 隔离 WSL 原生文件系统复核全量入口：候选 Ruff lint 与 format 均通过（553 文件）；Pyright 在 `database_query` 报 1 处 `DatabaseResult` 双导入类型不一致；pytest 按首错停止，210 项通过后，在既有 Workflow 子任务参数纠错用例报 `workflow_execution_failed`。用同一脚本和解释器复跑未改动 Git 基线 `33c68073`，复现同一处 Pyright 错误与同一 pytest 首错（209 项通过）。两处已复现错误不由 Feature 964 引入；未覆盖首错后的剩余套件，不把对照结果当全量通过。
 - 续轮补齐隔离快照的 QuickJS 依赖后，全套 Agent 非容器 pytest 为 **833 通过、8 跳过、0 失败**；前述 Workflow 首错为快照缺少依赖，已消除。Ruff lint/format 再次通过。Pyright 仍只报已在基线复现的 `DatabaseResult` 类型双导入，故全量门禁仍未全绿。
 - 最终复核：在在线 WSL 工作树执行项目原生 Pyright 入口，0 错误；再用候选独立快照和自己的虚拟环境（`uv sync --locked --offline --package compass-agent --group dev`）复验全量 `src tests`，同样为 0 错误、0 警告。此前双导入只在隔离快照复用另一工作树可编辑安装时出现，不需要变更 `database_query`。
-- Feature 验收结项。交付范围为本地 Agent；未 Git 提交、推送或制作发行包。离线设计 HTML 未交付，原因见上文。
+- 当时以本地 Agent 验收结项；该轮未执行 Git 发布。后续实现由固定提交 [`315fe5d`](https://github.com/gonggang1983/compassLocal/commit/315fe5d79f5ec1d932519ee6d1ad6d6170c5abd2) 保存，已包含于个人 Fork 的 `local` 分支。作业二的指定第 23 课前后对照与静态交付另见[补交报告](test/evaluation/REPORT.md)，不混用上述第 31 课数据。
+
+## 作业二补交
+
+- 指定基线 `98bda8b366dcb99a4c3b11445e6615674d2ded0d` 与候选 `fd72ba7b81897e521529a3b7c4fd7555fc892d89`，见[可复现作业分支](https://github.com/gonggang1983/compassLocal/tree/assignment-2-feature-964-lesson23)。候选专项与 API 回归共 41 项通过。
+- [公开报告](test/evaluation/REPORT.md)、[原始结果脱敏副本](test/evaluation/public/)、[Run 时间线](test/evaluation/evidence.html) 和截图已归档。[GitHub Pages 单入口](https://gonggang1983.github.io/compassLocal/) 公开可读，入口、技术设计、报告、时间线、截图及数据下载均获 HTTP 200。`local` 旧历史未改写。
