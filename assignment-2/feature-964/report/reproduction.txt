@@ -1,0 +1,37 @@
+第 23 课 · 作业二 · Feature 964 复现
+
+作业仓库：https://github.com/gonggang1983/compassLocal.git
+作业分支：assignment-2-feature-964-lesson23
+基线源码 SHA：98bda8b366dcb99a4c3b11445e6615674d2ded0d
+最小修复源码 SHA：fd72ba7b81897e521529a3b7c4fd7555fc892d89
+HTTP 夹具源码记录：315fe5d79f5ec1d932519ee6d1ad6d6170c5abd2
+课程仓库根下入口：assignment-2/feature-964/{eval,http,report}/
+
+一、重新运行验收（WSL2/Linux Bash）
+
+前提：git、uv（仓库锁定版本）、Python 3.13 可由 uv 选用、Node 24、可用的 Docker daemon；需要拉取依赖、Git 与基础镜像。使用新工作目录和专用容器；无需根 .env、线上地址、线上模型或现有业务数据库。
+
+  git clone --branch assignment-2-feature-964-lesson23 --single-branch \
+    https://github.com/gonggang1983/compassLocal.git compass-lesson23
+  cd compass-lesson23
+  bash assignment-2/feature-964/report/compare.sh
+
+需要指定保留目录时，可前置 WORK_ROOT=/path/to/scratch。脚本在其下创建一个新的独立目录，保留本次原始 JSON 和脱敏输出，不覆盖已交付证据或现有工作树。先按两个提交准备干净源码树，Owner 两轮用同一锁定的 Agent Python 环境和本地 PostgreSQL 17；再按两个版本 × `terminate`/`heartbeat-sql` 运行四组 HTTP。当作业仓库使用其他镜像地址时可用 REMOTE 覆盖；镜像环境必须仍能解析两个固定 SHA。
+
+`compare.sh` 会打印实际本次运行目录。该目录下的 results/ 是 Owner 原始结果；http/results/ 是 HTTP 原始结果；report/ 是生成的公开版。HTTP 原始目录和临时日志不随公开证据发布。HTTP 脚本状态 0 表示完整通过，2 表示观察到降级但未在窗口内恢复（仍保留为对照证据），1 表示脚本/断言失败。Owner 脚本状态 0 表示完成测量，候选用了 --strict。容器只用于本次试验，脚本只停止本次启动的容器；运行目录不自动删除。
+
+二、已有原始 JSON 时重新生成，不启动服务
+
+截图入口：在浏览器中打开生成 report/ 下的 evidence.html。表中行标题通往逐条 HTTP 时间线；aggregate.json 中的 raw_sha256 用于核对原件。
+
+  node assignment-2/feature-964/report/publish.mjs \
+    --owner "$RUN/results" --http "$RUN/http/results" \
+    --out "$RUN/report" --require-http
+
+其中 RUN 为前节打印的 `Run directory`，`--owner` 目录需有 baseline.json、candidate.json、owner-exit.json；`--http` 目录应只有单轮的四份 result.json（可位于子目录）。生成器不会处理 stdout、原始日志或 private-* 子目录。正式发布使用 --require-http，四个组合有缺失或夹具/断言中断即失败；省略此参数可生成明确标注 HTTP 证据缺失或无效的中间报告。出于隐私保护，未识别的疑似敏感字段会阻止生成，需人工复查，禁止直接复制原始文件。
+
+在本次本地工作区（非课程提交布局）已有证据时：
+
+  node work/feature-964-assignment/report/publish.mjs --require-http
+
+该命令默认读取并保留 `work/feature-964-assignment/results` 和 `work/feature-964-assignment/http/final-evidence` 中的原始证据，只在 `report` 下生成 REPORT.md、aggregate.json、evidence.html 和 public/。完整公开 JSON 与 aggregate.json 的证据链接可携带复制；原始文件 SHA-256 供持有原件的人对照。
