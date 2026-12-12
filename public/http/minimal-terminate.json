@@ -1,0 +1,848 @@
+{
+  "fixture_revision": "315fe5d79f5ec1d932519ee6d1ad6d6170c5abd2",
+  "intended_source_baseline": "98bda8b366dcb99a4c3b11445e6615674d2ded0d",
+  "source_git_head": "fd72ba7b81897e521529a3b7c4fd7555fc892d89",
+  "runtime_sha256": "55466d0ecb03d1d759bfc2e672b2a6d2fba05e1db5240712b87f24a5254471ce",
+  "label": "minimal",
+  "fault": "terminate",
+  "wall_start_utc": "2026-12-12T05:06:05.586188+00:00",
+  "runs_per_batch": 3,
+  "recovery_timeout_seconds": 7,
+  "model": "ProviderFixture transport and ControlledExecutor (no remote inference)",
+  "authorization": "Isolated HTTP support fixture, grants access only in synthetic experiment",
+  "outcome": "passed",
+  "timeline": [
+    {
+      "event": "metadata",
+      "phase": "setup",
+      "elapsed_ms": 1.643,
+      "fixture_revision": "315fe5d79f5ec1d932519ee6d1ad6d6170c5abd2",
+      "intended_source_baseline": "98bda8b366dcb99a4c3b11445e6615674d2ded0d",
+      "source_git_head": "fd72ba7b81897e521529a3b7c4fd7555fc892d89",
+      "runtime_sha256": "55466d0ecb03d1d759bfc2e672b2a6d2fba05e1db5240712b87f24a5254471ce",
+      "label": "minimal",
+      "fault": "terminate",
+      "wall_start_utc": "2026-12-12T05:06:05.586188+00:00",
+      "runs_per_batch": 3,
+      "recovery_timeout_seconds": 7,
+      "model": "ProviderFixture transport and ControlledExecutor (no remote inference)",
+      "authorization": "Isolated HTTP support fixture, grants access only in synthetic experiment"
+    },
+    {
+      "event": "http",
+      "phase": "setup",
+      "elapsed_ms": 3774.306,
+      "method": "GET",
+      "path": "/openapi.json",
+      "status": 200
+    },
+    {
+      "event": "agent_started",
+      "phase": "setup",
+      "elapsed_ms": 3806.549,
+      "agent_pid": 37418
+    },
+    {
+      "event": "http",
+      "phase": "setup",
+      "elapsed_ms": 9334.21,
+      "method": "GET",
+      "path": "/readyz",
+      "status": 200
+    },
+    {
+      "event": "http",
+      "phase": "setup",
+      "elapsed_ms": 9440.833,
+      "method": "POST",
+      "path": "/v1/models/providers",
+      "status": 201
+    },
+    {
+      "event": "http",
+      "phase": "setup",
+      "elapsed_ms": 9534.91,
+      "method": "POST",
+      "path": "/v1/promptops/import-preview",
+      "status": 200
+    },
+    {
+      "event": "http",
+      "phase": "setup",
+      "elapsed_ms": 9695.517,
+      "method": "POST",
+      "path": "/v1/promptops/import",
+      "status": 200
+    },
+    {
+      "event": "http",
+      "phase": "setup",
+      "elapsed_ms": 9797.823,
+      "method": "POST",
+      "path": "/v1/promptops/release-preview",
+      "status": 200
+    },
+    {
+      "event": "http",
+      "phase": "setup",
+      "elapsed_ms": 9907.288,
+      "method": "POST",
+      "path": "/v1/promptops/releases",
+      "status": 200
+    },
+    {
+      "event": "isolated_dependencies",
+      "phase": "setup",
+      "elapsed_ms": 9924.592,
+      "pg_version": 170010,
+      "redis_version": "8.2.11",
+      "postgres_image": "pgvector/pgvector:pg17@sha256:feb68f4f15446397d8cac7f4fe48fe4586de83160d1fc48b46283312d1a33966",
+      "redis_image": "public.ecr.aws/docker/library/redis:8.2.11-alpine@sha256:fe9daae35cd4fd6ec22416aa4fe0cf6b3e36741e06ff45b9986253fe2a81c041"
+    },
+    {
+      "event": "http",
+      "phase": "normal",
+      "elapsed_ms": 9956.795,
+      "method": "GET",
+      "path": "/healthz",
+      "status": 200
+    },
+    {
+      "event": "dependency_probe",
+      "phase": "normal",
+      "elapsed_ms": 9976.15,
+      "agent_pid": 37418,
+      "process_alive": true,
+      "pg_select_one": true,
+      "redis_ping": true,
+      "health_status": 200
+    },
+    {
+      "event": "http",
+      "phase": "normal",
+      "elapsed_ms": 10128.194,
+      "method": "POST",
+      "path": "/v1/analysis/sessions/submit",
+      "status": 202
+    },
+    {
+      "event": "submitted",
+      "phase": "normal",
+      "elapsed_ms": 10136.271,
+      "run_id": "a105480b-9c5a-4797-ab34-3548ede15679",
+      "session_id": "2852f6ee-de0c-484b-961f-c6fbb1f21759"
+    },
+    {
+      "event": "claimed",
+      "phase": "normal",
+      "elapsed_ms": 10977.015,
+      "run_id": "a105480b-9c5a-4797-ab34-3548ede15679",
+      "agent_pid": 37418,
+      "status": "running",
+      "job_status": "leased",
+      "claim_count": 1,
+      "worker_boot_id": "52884905-1c3d-4a2e-a5b9-994eb641bec7",
+      "execution_epoch": "89ce6c8e-a067-4b69-8050-83cf3331c8b0"
+    },
+    {
+      "event": "terminal",
+      "phase": "normal",
+      "elapsed_ms": 11345.934,
+      "run_id": "a105480b-9c5a-4797-ab34-3548ede15679",
+      "status": "completed",
+      "job_status": "done",
+      "claim_count": 1
+    },
+    {
+      "event": "http",
+      "phase": "normal",
+      "elapsed_ms": 11399.075,
+      "method": "GET",
+      "path": "/v1/analysis/sessions/2852f6ee-de0c-484b-961f-c6fbb1f21759/messages",
+      "status": 200
+    },
+    {
+      "event": "readback",
+      "phase": "normal",
+      "elapsed_ms": 11420.205,
+      "run_id": "a105480b-9c5a-4797-ab34-3548ede15679",
+      "session_id": "2852f6ee-de0c-484b-961f-c6fbb1f21759",
+      "agent_pid": 37418,
+      "answer": "验收汇总金额 380 分。",
+      "redis_stream_entries": 11,
+      "submit_to_readback_ms": 1421.434
+    },
+    {
+      "event": "http",
+      "phase": "normal",
+      "elapsed_ms": 11501.913,
+      "method": "POST",
+      "path": "/v1/analysis/sessions/submit",
+      "status": 202
+    },
+    {
+      "event": "submitted",
+      "phase": "normal",
+      "elapsed_ms": 11510.674,
+      "run_id": "d47a4f46-badc-4fdc-9fb2-f719f4d7f536",
+      "session_id": "7a199586-9a47-40c0-83dc-e12355c728e3"
+    },
+    {
+      "event": "claimed",
+      "phase": "normal",
+      "elapsed_ms": 11897.943,
+      "run_id": "d47a4f46-badc-4fdc-9fb2-f719f4d7f536",
+      "agent_pid": 37418,
+      "status": "running",
+      "job_status": "leased",
+      "claim_count": 1,
+      "worker_boot_id": "52884905-1c3d-4a2e-a5b9-994eb641bec7",
+      "execution_epoch": "909433e3-04a4-4ccc-a54e-a784ed0bb4aa"
+    },
+    {
+      "event": "terminal",
+      "phase": "normal",
+      "elapsed_ms": 12211.677,
+      "run_id": "d47a4f46-badc-4fdc-9fb2-f719f4d7f536",
+      "status": "completed",
+      "job_status": "done",
+      "claim_count": 1
+    },
+    {
+      "event": "http",
+      "phase": "normal",
+      "elapsed_ms": 12247.799,
+      "method": "GET",
+      "path": "/v1/analysis/sessions/7a199586-9a47-40c0-83dc-e12355c728e3/messages",
+      "status": 200
+    },
+    {
+      "event": "readback",
+      "phase": "normal",
+      "elapsed_ms": 12255.357,
+      "run_id": "d47a4f46-badc-4fdc-9fb2-f719f4d7f536",
+      "session_id": "7a199586-9a47-40c0-83dc-e12355c728e3",
+      "agent_pid": 37418,
+      "answer": "验收汇总金额 380 分。",
+      "redis_stream_entries": 11,
+      "submit_to_readback_ms": 795.286
+    },
+    {
+      "event": "http",
+      "phase": "normal",
+      "elapsed_ms": 12321.967,
+      "method": "POST",
+      "path": "/v1/analysis/sessions/submit",
+      "status": 202
+    },
+    {
+      "event": "submitted",
+      "phase": "normal",
+      "elapsed_ms": 12331.125,
+      "run_id": "8ff5abce-96d7-47a5-b3fd-f3a04af4aa7e",
+      "session_id": "574bcfce-c207-4344-8ebc-62ab83dcaf29"
+    },
+    {
+      "event": "claimed",
+      "phase": "normal",
+      "elapsed_ms": 13043.702,
+      "run_id": "8ff5abce-96d7-47a5-b3fd-f3a04af4aa7e",
+      "agent_pid": 37418,
+      "status": "running",
+      "job_status": "leased",
+      "claim_count": 1,
+      "worker_boot_id": "52884905-1c3d-4a2e-a5b9-994eb641bec7",
+      "execution_epoch": "11d2b44f-c8dd-4b20-a3ef-c01f9fc5eb46"
+    },
+    {
+      "event": "terminal",
+      "phase": "normal",
+      "elapsed_ms": 13351.224,
+      "run_id": "8ff5abce-96d7-47a5-b3fd-f3a04af4aa7e",
+      "status": "completed",
+      "job_status": "done",
+      "claim_count": 1
+    },
+    {
+      "event": "http",
+      "phase": "normal",
+      "elapsed_ms": 13399.129,
+      "method": "GET",
+      "path": "/v1/analysis/sessions/574bcfce-c207-4344-8ebc-62ab83dcaf29/messages",
+      "status": 200
+    },
+    {
+      "event": "readback",
+      "phase": "normal",
+      "elapsed_ms": 13407.527,
+      "run_id": "8ff5abce-96d7-47a5-b3fd-f3a04af4aa7e",
+      "session_id": "574bcfce-c207-4344-8ebc-62ab83dcaf29",
+      "agent_pid": 37418,
+      "answer": "验收汇总金额 380 分。",
+      "redis_stream_entries": 11,
+      "submit_to_readback_ms": 1119.961
+    },
+    {
+      "event": "batch",
+      "phase": "normal",
+      "elapsed_ms": 13435.791,
+      "requested": 3,
+      "submitted": 3,
+      "claimed": 3,
+      "completed": 3,
+      "read_back": 3,
+      "window_ms": 3437.005,
+      "readbacks_per_second": 0.873,
+      "concurrency": 1
+    },
+    {
+      "event": "original_owner",
+      "phase": "fault",
+      "elapsed_ms": 13490.677,
+      "agent_pid": 37418,
+      "backend_pid": 71,
+      "locks": [
+        {
+          "pid": 71,
+          "mode": "ShareLock",
+          "granted": true
+        }
+      ]
+    },
+    {
+      "event": "blocker_queued",
+      "phase": "fault",
+      "elapsed_ms": 13538.522,
+      "locks": [
+        {
+          "pid": 71,
+          "mode": "ShareLock",
+          "granted": true
+        },
+        {
+          "pid": 97,
+          "mode": "ExclusiveLock",
+          "granted": false
+        }
+      ]
+    },
+    {
+      "event": "fault_begin",
+      "phase": "fault",
+      "elapsed_ms": 13570.52,
+      "fault": "terminate",
+      "target_backend_pid": 71
+    },
+    {
+      "event": "terminated",
+      "phase": "fault",
+      "elapsed_ms": 13706.278,
+      "backend_pid": 71
+    },
+    {
+      "event": "http",
+      "phase": "fault",
+      "elapsed_ms": 13745.202,
+      "method": "GET",
+      "path": "/readyz",
+      "status": 503
+    },
+    {
+      "event": "http",
+      "phase": "fault",
+      "elapsed_ms": 13755.679,
+      "method": "GET",
+      "path": "/healthz",
+      "status": 200
+    },
+    {
+      "event": "dependency_probe",
+      "phase": "fault",
+      "elapsed_ms": 13784.401,
+      "agent_pid": 37418,
+      "process_alive": true,
+      "pg_select_one": true,
+      "redis_ping": true,
+      "health_status": 200
+    },
+    {
+      "event": "degraded_locks",
+      "phase": "fault",
+      "elapsed_ms": 13813.889,
+      "locks": [
+        {
+          "pid": 97,
+          "mode": "ExclusiveLock",
+          "granted": true
+        }
+      ],
+      "blocker_granted": true,
+      "old_owner_still_granted": false
+    },
+    {
+      "event": "blocker_released",
+      "phase": "fault",
+      "elapsed_ms": 13846.696,
+      "backend_pid": 97
+    },
+    {
+      "event": "http",
+      "phase": "recover",
+      "elapsed_ms": 13908.576,
+      "method": "GET",
+      "path": "/readyz",
+      "status": 503
+    },
+    {
+      "event": "http",
+      "phase": "recover",
+      "elapsed_ms": 14005.429,
+      "method": "GET",
+      "path": "/readyz",
+      "status": 503
+    },
+    {
+      "event": "http",
+      "phase": "recover",
+      "elapsed_ms": 14084.925,
+      "method": "GET",
+      "path": "/readyz",
+      "status": 503
+    },
+    {
+      "event": "http",
+      "phase": "recover",
+      "elapsed_ms": 14160.693,
+      "method": "GET",
+      "path": "/readyz",
+      "status": 200
+    },
+    {
+      "event": "replacement_owner",
+      "phase": "recover",
+      "elapsed_ms": 14164.553,
+      "agent_pid": 37418,
+      "backend_pid": 98,
+      "old_backend_pid": 71,
+      "old_backend_alive": false,
+      "locks": [
+        {
+          "pid": 98,
+          "mode": "ShareLock",
+          "granted": true
+        }
+      ]
+    },
+    {
+      "event": "http",
+      "phase": "recover",
+      "elapsed_ms": 14223.013,
+      "method": "GET",
+      "path": "/healthz",
+      "status": 200
+    },
+    {
+      "event": "dependency_probe",
+      "phase": "recover",
+      "elapsed_ms": 14244.13,
+      "agent_pid": 37418,
+      "process_alive": true,
+      "pg_select_one": true,
+      "redis_ping": true,
+      "health_status": 200
+    },
+    {
+      "event": "http",
+      "phase": "after_fault",
+      "elapsed_ms": 14311.121,
+      "method": "POST",
+      "path": "/v1/analysis/sessions/submit",
+      "status": 202
+    },
+    {
+      "event": "submitted",
+      "phase": "after_fault",
+      "elapsed_ms": 14317.079,
+      "run_id": "526b1a1e-8b6b-440c-a925-44523d285700",
+      "session_id": "8fdb78f3-58ed-4e53-9990-ba6f1c136f3c"
+    },
+    {
+      "event": "claimed",
+      "phase": "after_fault",
+      "elapsed_ms": 15188.916,
+      "run_id": "526b1a1e-8b6b-440c-a925-44523d285700",
+      "agent_pid": 37418,
+      "status": "running",
+      "job_status": "leased",
+      "claim_count": 1,
+      "worker_boot_id": "52884905-1c3d-4a2e-a5b9-994eb641bec7",
+      "execution_epoch": "faa4f636-8f10-4755-9009-02f2601084a9"
+    },
+    {
+      "event": "terminal",
+      "phase": "after_fault",
+      "elapsed_ms": 15453.384,
+      "run_id": "526b1a1e-8b6b-440c-a925-44523d285700",
+      "status": "completed",
+      "job_status": "done",
+      "claim_count": 1
+    },
+    {
+      "event": "http",
+      "phase": "after_fault",
+      "elapsed_ms": 15516.995,
+      "method": "GET",
+      "path": "/v1/analysis/sessions/8fdb78f3-58ed-4e53-9990-ba6f1c136f3c/messages",
+      "status": 200
+    },
+    {
+      "event": "readback",
+      "phase": "after_fault",
+      "elapsed_ms": 15524.371,
+      "run_id": "526b1a1e-8b6b-440c-a925-44523d285700",
+      "session_id": "8fdb78f3-58ed-4e53-9990-ba6f1c136f3c",
+      "agent_pid": 37418,
+      "answer": "验收汇总金额 380 分。",
+      "redis_stream_entries": 11,
+      "submit_to_readback_ms": 1250.734
+    },
+    {
+      "event": "http",
+      "phase": "after_fault",
+      "elapsed_ms": 15597.214,
+      "method": "POST",
+      "path": "/v1/analysis/sessions/submit",
+      "status": 202
+    },
+    {
+      "event": "submitted",
+      "phase": "after_fault",
+      "elapsed_ms": 15602.426,
+      "run_id": "579a4ed8-b2c2-4ece-a75a-f633a8f9e18e",
+      "session_id": "2967a173-fb45-4312-9b4f-0529b4d2f908"
+    },
+    {
+      "event": "claimed",
+      "phase": "after_fault",
+      "elapsed_ms": 16130.232,
+      "run_id": "579a4ed8-b2c2-4ece-a75a-f633a8f9e18e",
+      "agent_pid": 37418,
+      "status": "running",
+      "job_status": "leased",
+      "claim_count": 1,
+      "worker_boot_id": "52884905-1c3d-4a2e-a5b9-994eb641bec7",
+      "execution_epoch": "6de3a589-945f-4e05-adb4-34a76890b9da"
+    },
+    {
+      "event": "terminal",
+      "phase": "after_fault",
+      "elapsed_ms": 16437.434,
+      "run_id": "579a4ed8-b2c2-4ece-a75a-f633a8f9e18e",
+      "status": "completed",
+      "job_status": "done",
+      "claim_count": 1
+    },
+    {
+      "event": "http",
+      "phase": "after_fault",
+      "elapsed_ms": 16520.907,
+      "method": "GET",
+      "path": "/v1/analysis/sessions/2967a173-fb45-4312-9b4f-0529b4d2f908/messages",
+      "status": 200
+    },
+    {
+      "event": "readback",
+      "phase": "after_fault",
+      "elapsed_ms": 16530.689,
+      "run_id": "579a4ed8-b2c2-4ece-a75a-f633a8f9e18e",
+      "session_id": "2967a173-fb45-4312-9b4f-0529b4d2f908",
+      "agent_pid": 37418,
+      "answer": "验收汇总金额 380 分。",
+      "redis_stream_entries": 11,
+      "submit_to_readback_ms": 972.549
+    },
+    {
+      "event": "http",
+      "phase": "after_fault",
+      "elapsed_ms": 16603.613,
+      "method": "POST",
+      "path": "/v1/analysis/sessions/submit",
+      "status": 202
+    },
+    {
+      "event": "submitted",
+      "phase": "after_fault",
+      "elapsed_ms": 16611.918,
+      "run_id": "09a80870-92a8-411a-81cf-f39acb87be0f",
+      "session_id": "fd8457f5-d122-47a9-b6ba-b975699f5ed5"
+    },
+    {
+      "event": "claimed",
+      "phase": "after_fault",
+      "elapsed_ms": 17250.61,
+      "run_id": "09a80870-92a8-411a-81cf-f39acb87be0f",
+      "agent_pid": 37418,
+      "status": "running",
+      "job_status": "leased",
+      "claim_count": 1,
+      "worker_boot_id": "52884905-1c3d-4a2e-a5b9-994eb641bec7",
+      "execution_epoch": "c76a9822-b196-466c-9155-6b9da6083e3a"
+    },
+    {
+      "event": "terminal",
+      "phase": "after_fault",
+      "elapsed_ms": 17563.864,
+      "run_id": "09a80870-92a8-411a-81cf-f39acb87be0f",
+      "status": "completed",
+      "job_status": "done",
+      "claim_count": 1
+    },
+    {
+      "event": "http",
+      "phase": "after_fault",
+      "elapsed_ms": 17640,
+      "method": "GET",
+      "path": "/v1/analysis/sessions/fd8457f5-d122-47a9-b6ba-b975699f5ed5/messages",
+      "status": 200
+    },
+    {
+      "event": "readback",
+      "phase": "after_fault",
+      "elapsed_ms": 17645.716,
+      "run_id": "09a80870-92a8-411a-81cf-f39acb87be0f",
+      "session_id": "fd8457f5-d122-47a9-b6ba-b975699f5ed5",
+      "agent_pid": 37418,
+      "answer": "验收汇总金额 380 分。",
+      "redis_stream_entries": 11,
+      "submit_to_readback_ms": 1080.857
+    },
+    {
+      "event": "batch",
+      "phase": "after_fault",
+      "elapsed_ms": 17674.379,
+      "requested": 3,
+      "submitted": 3,
+      "claimed": 3,
+      "completed": 3,
+      "read_back": 3,
+      "window_ms": 3400.744,
+      "readbacks_per_second": 0.882,
+      "concurrency": 1
+    },
+    {
+      "event": "agent_log_summary",
+      "phase": "after_fault",
+      "elapsed_ms": 18778.554,
+      "agent_pid": 37418,
+      "counts": {
+        "runtime.owner_heartbeat_failed": 1,
+        "runtime.owner_close_failed": 0,
+        "runtime.owner_dbapi_close_failed": 0,
+        "runtime.owner_unlock_failed": 0,
+        "runtime.readiness_unavailable": 0,
+        "run.claimed": 0,
+        "run.consumer_failed": 0,
+        "Application startup complete": 1,
+        "Application shutdown complete": 1
+      }
+    },
+    {
+      "event": "execution_ledger",
+      "phase": "after_fault",
+      "elapsed_ms": 18792.132,
+      "kind": "calculated",
+      "agent_pid": 37418,
+      "run_id": "a105480b-9c5a-4797-ab34-3548ede15679"
+    },
+    {
+      "event": "execution_ledger",
+      "phase": "after_fault",
+      "elapsed_ms": 18812.007,
+      "kind": "held",
+      "agent_pid": 37418,
+      "run_id": "a105480b-9c5a-4797-ab34-3548ede15679"
+    },
+    {
+      "event": "execution_ledger",
+      "phase": "after_fault",
+      "elapsed_ms": 18838.733,
+      "kind": "finished",
+      "agent_pid": 37418,
+      "run_id": "a105480b-9c5a-4797-ab34-3548ede15679"
+    },
+    {
+      "event": "execution_ledger",
+      "phase": "after_fault",
+      "elapsed_ms": 18867.451,
+      "kind": "held",
+      "agent_pid": 37418,
+      "run_id": "a105480b-9c5a-4797-ab34-3548ede15679"
+    },
+    {
+      "event": "execution_ledger",
+      "phase": "after_fault",
+      "elapsed_ms": 18885.389,
+      "kind": "calculated",
+      "agent_pid": 37418,
+      "run_id": "d47a4f46-badc-4fdc-9fb2-f719f4d7f536"
+    },
+    {
+      "event": "execution_ledger",
+      "phase": "after_fault",
+      "elapsed_ms": 18905.464,
+      "kind": "held",
+      "agent_pid": 37418,
+      "run_id": "d47a4f46-badc-4fdc-9fb2-f719f4d7f536"
+    },
+    {
+      "event": "execution_ledger",
+      "phase": "after_fault",
+      "elapsed_ms": 18930.765,
+      "kind": "finished",
+      "agent_pid": 37418,
+      "run_id": "d47a4f46-badc-4fdc-9fb2-f719f4d7f536"
+    },
+    {
+      "event": "execution_ledger",
+      "phase": "after_fault",
+      "elapsed_ms": 18949.961,
+      "kind": "held",
+      "agent_pid": 37418,
+      "run_id": "d47a4f46-badc-4fdc-9fb2-f719f4d7f536"
+    },
+    {
+      "event": "execution_ledger",
+      "phase": "after_fault",
+      "elapsed_ms": 18970.114,
+      "kind": "calculated",
+      "agent_pid": 37418,
+      "run_id": "8ff5abce-96d7-47a5-b3fd-f3a04af4aa7e"
+    },
+    {
+      "event": "execution_ledger",
+      "phase": "after_fault",
+      "elapsed_ms": 19005.647,
+      "kind": "held",
+      "agent_pid": 37418,
+      "run_id": "8ff5abce-96d7-47a5-b3fd-f3a04af4aa7e"
+    },
+    {
+      "event": "execution_ledger",
+      "phase": "after_fault",
+      "elapsed_ms": 19036.662,
+      "kind": "finished",
+      "agent_pid": 37418,
+      "run_id": "8ff5abce-96d7-47a5-b3fd-f3a04af4aa7e"
+    },
+    {
+      "event": "execution_ledger",
+      "phase": "after_fault",
+      "elapsed_ms": 19065.232,
+      "kind": "held",
+      "agent_pid": 37418,
+      "run_id": "8ff5abce-96d7-47a5-b3fd-f3a04af4aa7e"
+    },
+    {
+      "event": "execution_ledger",
+      "phase": "after_fault",
+      "elapsed_ms": 19085.788,
+      "kind": "calculated",
+      "agent_pid": 37418,
+      "run_id": "526b1a1e-8b6b-440c-a925-44523d285700"
+    },
+    {
+      "event": "execution_ledger",
+      "phase": "after_fault",
+      "elapsed_ms": 19104.516,
+      "kind": "held",
+      "agent_pid": 37418,
+      "run_id": "526b1a1e-8b6b-440c-a925-44523d285700"
+    },
+    {
+      "event": "execution_ledger",
+      "phase": "after_fault",
+      "elapsed_ms": 19133.602,
+      "kind": "finished",
+      "agent_pid": 37418,
+      "run_id": "526b1a1e-8b6b-440c-a925-44523d285700"
+    },
+    {
+      "event": "execution_ledger",
+      "phase": "after_fault",
+      "elapsed_ms": 19154.78,
+      "kind": "held",
+      "agent_pid": 37418,
+      "run_id": "526b1a1e-8b6b-440c-a925-44523d285700"
+    },
+    {
+      "event": "execution_ledger",
+      "phase": "after_fault",
+      "elapsed_ms": 19177.523,
+      "kind": "calculated",
+      "agent_pid": 37418,
+      "run_id": "579a4ed8-b2c2-4ece-a75a-f633a8f9e18e"
+    },
+    {
+      "event": "execution_ledger",
+      "phase": "after_fault",
+      "elapsed_ms": 19199.47,
+      "kind": "held",
+      "agent_pid": 37418,
+      "run_id": "579a4ed8-b2c2-4ece-a75a-f633a8f9e18e"
+    },
+    {
+      "event": "execution_ledger",
+      "phase": "after_fault",
+      "elapsed_ms": 19226.352,
+      "kind": "finished",
+      "agent_pid": 37418,
+      "run_id": "579a4ed8-b2c2-4ece-a75a-f633a8f9e18e"
+    },
+    {
+      "event": "execution_ledger",
+      "phase": "after_fault",
+      "elapsed_ms": 19258.816,
+      "kind": "held",
+      "agent_pid": 37418,
+      "run_id": "579a4ed8-b2c2-4ece-a75a-f633a8f9e18e"
+    },
+    {
+      "event": "execution_ledger",
+      "phase": "after_fault",
+      "elapsed_ms": 19282.763,
+      "kind": "calculated",
+      "agent_pid": 37418,
+      "run_id": "09a80870-92a8-411a-81cf-f39acb87be0f"
+    },
+    {
+      "event": "execution_ledger",
+      "phase": "after_fault",
+      "elapsed_ms": 19308.38,
+      "kind": "held",
+      "agent_pid": 37418,
+      "run_id": "09a80870-92a8-411a-81cf-f39acb87be0f"
+    },
+    {
+      "event": "execution_ledger",
+      "phase": "after_fault",
+      "elapsed_ms": 19341.606,
+      "kind": "finished",
+      "agent_pid": 37418,
+      "run_id": "09a80870-92a8-411a-81cf-f39acb87be0f"
+    },
+    {
+      "event": "execution_ledger",
+      "phase": "after_fault",
+      "elapsed_ms": 19371.105,
+      "kind": "held",
+      "agent_pid": 37418,
+      "run_id": "09a80870-92a8-411a-81cf-f39acb87be0f"
+    },
+    {
+      "event": "outcome",
+      "phase": "after_fault",
+      "elapsed_ms": 19443.515,
+      "result": "passed"
+    }
+  ]
+}
