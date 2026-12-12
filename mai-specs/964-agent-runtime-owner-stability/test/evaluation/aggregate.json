@@ -1,0 +1,2705 @@
+{
+  "format_version": 1,
+  "owner": {
+    "baseline": {
+      "evidence": {
+        "path": "public/owner/baseline.json",
+        "raw_sha256": "8009c25178d523ec1c0a2b82f11e89897b4e9adbd55841d6743d67c97b9fe28f"
+      },
+      "source": {
+        "revision": "98bda8b366dcb99a4c3b11445e6615674d2ded0d",
+        "mode": "git",
+        "owner_file_sha256": "8f369b0dd7eddb233756c712c0e998a9f5b06842f132e6c00c00e8823ecb73ef",
+        "owner_file_clean": true,
+        "agent_src_dirty": false
+      },
+      "environment": {
+        "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+        "python": "3.13.16",
+        "started_at_utc": "2026-12-12T04:27:42.470575+00:00",
+        "harness_sha256": "51100fed2e1b9996bd7f74aa3fd5e69fa62902ab3d770c066aa2d07a12ad271e",
+        "SQLAlchemy": "2.1.4",
+        "psycopg": "3.3.6",
+        "libpq": 180006,
+        "postgresql": "PostgreSQL 17.10 (Debian 17.10-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+        "ended_at_utc": "2026-12-12T04:29:09.824317+00:00"
+      },
+      "owner_checks_passed": {
+        "numerator": 20,
+        "denominator": 90,
+        "rate": 0.222
+      },
+      "fixture_errors": 0,
+      "one_slot_business_query_passed": {
+        "numerator": 0,
+        "denominator": 10,
+        "rate": 0
+      },
+      "normal_ready_admits": {
+        "numerator": 10,
+        "denominator": 10,
+        "rate": 1
+      },
+      "normal_owner_pool_slots_median": 1,
+      "recovery": {
+        "outcome": {
+          "numerator": 20,
+          "denominator": 40,
+          "rate": 0.5
+        },
+        "measured_successes": 20,
+        "median_ms_of_successes": 256.76
+      },
+      "owner_backend_not_closed_by_deadline": {
+        "numerator": 70,
+        "denominator": 70,
+        "rate": 1
+      },
+      "pre_fixture_trial_with_residual_locks": {
+        "numerator": 30,
+        "denominator": 90,
+        "rate": 0.333
+      },
+      "pre_fixture_trial_with_sessions_including_business_pool": {
+        "numerator": 90,
+        "denominator": 90,
+        "rate": 1
+      },
+      "error_events": {
+        "raised:business:3o7r": 10,
+        "db:22012": 30,
+        "raised:acquire:9h9h": 10,
+        "db:57P01": 10,
+        "raised:close:9h9h": 10
+      },
+      "warning_events": {
+        "runtime.readiness_unavailable": 10
+      },
+      "injected_sqlstate_22012_events": 30,
+      "trials_observing_injected_22012": 30,
+      "terminated_sqlstate_57P01_events": 10,
+      "close_raised_events": 10,
+      "business_raised_events": 10,
+      "heartbeat_sql_missing_pre_recovery_control_stop": {
+        "numerator": 10,
+        "denominator": 10,
+        "rate": 1
+      },
+      "runtime_checks_elapsed_median_ms": 493.813,
+      "scenarios": {
+        "normal": {
+          "owner_checks_passed": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0
+          },
+          "fixture_errors": 0,
+          "one_slot_business_query_passed": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0
+          },
+          "normal_ready_admits": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1
+          },
+          "normal_owner_pool_slots_median": 1,
+          "recovery": {
+            "outcome": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null
+            },
+            "measured_successes": 0,
+            "median_ms_of_successes": null
+          },
+          "owner_backend_not_closed_by_deadline": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1
+          },
+          "pre_fixture_trial_with_residual_locks": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0
+          },
+          "pre_fixture_trial_with_sessions_including_business_pool": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1
+          },
+          "error_events": {
+            "raised:business:3o7r": 10
+          },
+          "warning_events": {},
+          "injected_sqlstate_22012_events": 0,
+          "trials_observing_injected_22012": 0,
+          "terminated_sqlstate_57P01_events": 0,
+          "close_raised_events": 0,
+          "business_raised_events": 10,
+          "heartbeat_sql_missing_pre_recovery_control_stop": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "runtime_checks_elapsed_median_ms": 568.981
+        },
+        "contention": {
+          "owner_checks_passed": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1
+          },
+          "fixture_errors": 0,
+          "one_slot_business_query_passed": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "normal_ready_admits": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "normal_owner_pool_slots_median": null,
+          "recovery": {
+            "outcome": {
+              "numerator": 10,
+              "denominator": 10,
+              "rate": 1
+            },
+            "measured_successes": 10,
+            "median_ms_of_successes": 15.587
+          },
+          "owner_backend_not_closed_by_deadline": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "pre_fixture_trial_with_residual_locks": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0
+          },
+          "pre_fixture_trial_with_sessions_including_business_pool": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1
+          },
+          "error_events": {},
+          "warning_events": {
+            "runtime.readiness_unavailable": 10
+          },
+          "injected_sqlstate_22012_events": 0,
+          "trials_observing_injected_22012": 0,
+          "terminated_sqlstate_57P01_events": 0,
+          "close_raised_events": 0,
+          "business_raised_events": 0,
+          "heartbeat_sql_missing_pre_recovery_control_stop": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "runtime_checks_elapsed_median_ms": 33.331
+        },
+        "acquire_sql_error": {
+          "owner_checks_passed": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0
+          },
+          "fixture_errors": 0,
+          "one_slot_business_query_passed": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "normal_ready_admits": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "normal_owner_pool_slots_median": null,
+          "recovery": {
+            "outcome": {
+              "numerator": 0,
+              "denominator": 10,
+              "rate": 0
+            },
+            "measured_successes": 0,
+            "median_ms_of_successes": null
+          },
+          "owner_backend_not_closed_by_deadline": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1
+          },
+          "pre_fixture_trial_with_residual_locks": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1
+          },
+          "pre_fixture_trial_with_sessions_including_business_pool": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1
+          },
+          "error_events": {
+            "db:22012": 10,
+            "raised:acquire:9h9h": 10
+          },
+          "warning_events": {},
+          "injected_sqlstate_22012_events": 10,
+          "trials_observing_injected_22012": 10,
+          "terminated_sqlstate_57P01_events": 0,
+          "close_raised_events": 0,
+          "business_raised_events": 0,
+          "heartbeat_sql_missing_pre_recovery_control_stop": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "runtime_checks_elapsed_median_ms": 722.28
+        },
+        "heartbeat_sql_error": {
+          "owner_checks_passed": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0
+          },
+          "fixture_errors": 0,
+          "one_slot_business_query_passed": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "normal_ready_admits": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "normal_owner_pool_slots_median": null,
+          "recovery": {
+            "outcome": {
+              "numerator": 0,
+              "denominator": 10,
+              "rate": 0
+            },
+            "measured_successes": 0,
+            "median_ms_of_successes": null
+          },
+          "owner_backend_not_closed_by_deadline": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1
+          },
+          "pre_fixture_trial_with_residual_locks": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0
+          },
+          "pre_fixture_trial_with_sessions_including_business_pool": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1
+          },
+          "error_events": {
+            "db:22012": 10
+          },
+          "warning_events": {},
+          "injected_sqlstate_22012_events": 10,
+          "trials_observing_injected_22012": 10,
+          "terminated_sqlstate_57P01_events": 0,
+          "close_raised_events": 0,
+          "business_raised_events": 0,
+          "heartbeat_sql_missing_pre_recovery_control_stop": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1
+          },
+          "runtime_checks_elapsed_median_ms": 3395.68
+        },
+        "heartbeat_disconnect": {
+          "owner_checks_passed": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1
+          },
+          "fixture_errors": 0,
+          "one_slot_business_query_passed": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "normal_ready_admits": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "normal_owner_pool_slots_median": null,
+          "recovery": {
+            "outcome": {
+              "numerator": 10,
+              "denominator": 10,
+              "rate": 1
+            },
+            "measured_successes": 10,
+            "median_ms_of_successes": 510.24
+          },
+          "owner_backend_not_closed_by_deadline": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "pre_fixture_trial_with_residual_locks": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0
+          },
+          "pre_fixture_trial_with_sessions_including_business_pool": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1
+          },
+          "error_events": {
+            "db:57P01": 10
+          },
+          "warning_events": {},
+          "injected_sqlstate_22012_events": 0,
+          "trials_observing_injected_22012": 0,
+          "terminated_sqlstate_57P01_events": 10,
+          "close_raised_events": 0,
+          "business_raised_events": 0,
+          "heartbeat_sql_missing_pre_recovery_control_stop": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "runtime_checks_elapsed_median_ms": 1037.167
+        },
+        "release_sql_error": {
+          "owner_checks_passed": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0
+          },
+          "fixture_errors": 0,
+          "one_slot_business_query_passed": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "normal_ready_admits": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "normal_owner_pool_slots_median": null,
+          "recovery": {
+            "outcome": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null
+            },
+            "measured_successes": 0,
+            "median_ms_of_successes": null
+          },
+          "owner_backend_not_closed_by_deadline": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1
+          },
+          "pre_fixture_trial_with_residual_locks": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1
+          },
+          "pre_fixture_trial_with_sessions_including_business_pool": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1
+          },
+          "error_events": {
+            "db:22012": 10,
+            "raised:close:9h9h": 10
+          },
+          "warning_events": {},
+          "injected_sqlstate_22012_events": 10,
+          "trials_observing_injected_22012": 10,
+          "terminated_sqlstate_57P01_events": 0,
+          "close_raised_events": 10,
+          "business_raised_events": 0,
+          "heartbeat_sql_missing_pre_recovery_control_stop": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "runtime_checks_elapsed_median_ms": 365.273
+        },
+        "release_unconfirmed": {
+          "owner_checks_passed": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0
+          },
+          "fixture_errors": 0,
+          "one_slot_business_query_passed": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "normal_ready_admits": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "normal_owner_pool_slots_median": null,
+          "recovery": {
+            "outcome": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null
+            },
+            "measured_successes": 0,
+            "median_ms_of_successes": null
+          },
+          "owner_backend_not_closed_by_deadline": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1
+          },
+          "pre_fixture_trial_with_residual_locks": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0
+          },
+          "pre_fixture_trial_with_sessions_including_business_pool": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1
+          },
+          "error_events": {},
+          "warning_events": {},
+          "injected_sqlstate_22012_events": 0,
+          "trials_observing_injected_22012": 0,
+          "terminated_sqlstate_57P01_events": 0,
+          "close_raised_events": 0,
+          "business_raised_events": 0,
+          "heartbeat_sql_missing_pre_recovery_control_stop": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "runtime_checks_elapsed_median_ms": 370.596
+        },
+        "cancel_startup": {
+          "owner_checks_passed": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0
+          },
+          "fixture_errors": 0,
+          "one_slot_business_query_passed": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "normal_ready_admits": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "normal_owner_pool_slots_median": null,
+          "recovery": {
+            "outcome": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null
+            },
+            "measured_successes": 0,
+            "median_ms_of_successes": null
+          },
+          "owner_backend_not_closed_by_deadline": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1
+          },
+          "pre_fixture_trial_with_residual_locks": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1
+          },
+          "pre_fixture_trial_with_sessions_including_business_pool": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1
+          },
+          "error_events": {},
+          "warning_events": {},
+          "injected_sqlstate_22012_events": 0,
+          "trials_observing_injected_22012": 0,
+          "terminated_sqlstate_57P01_events": 0,
+          "close_raised_events": 0,
+          "business_raised_events": 0,
+          "heartbeat_sql_missing_pre_recovery_control_stop": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "runtime_checks_elapsed_median_ms": 447.445
+        },
+        "cancel_shutdown": {
+          "owner_checks_passed": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0
+          },
+          "fixture_errors": 0,
+          "one_slot_business_query_passed": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "normal_ready_admits": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "normal_owner_pool_slots_median": null,
+          "recovery": {
+            "outcome": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null
+            },
+            "measured_successes": 0,
+            "median_ms_of_successes": null
+          },
+          "owner_backend_not_closed_by_deadline": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1
+          },
+          "pre_fixture_trial_with_residual_locks": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0
+          },
+          "pre_fixture_trial_with_sessions_including_business_pool": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1
+          },
+          "error_events": {},
+          "warning_events": {},
+          "injected_sqlstate_22012_events": 0,
+          "trials_observing_injected_22012": 0,
+          "terminated_sqlstate_57P01_events": 0,
+          "close_raised_events": 0,
+          "business_raised_events": 0,
+          "heartbeat_sql_missing_pre_recovery_control_stop": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "runtime_checks_elapsed_median_ms": 493.813
+        }
+      }
+    },
+    "candidate": {
+      "evidence": {
+        "path": "public/owner/candidate.json",
+        "raw_sha256": "d9ca6acd4f0b6a3be0ea709ebc5b26278db0201007486e8c3d44f3f6fa1d5c5e"
+      },
+      "source": {
+        "revision": "fd72ba7b81897e521529a3b7c4fd7555fc892d89",
+        "mode": "git",
+        "owner_file_sha256": "55466d0ecb03d1d759bfc2e672b2a6d2fba05e1db5240712b87f24a5254471ce",
+        "owner_file_clean": true,
+        "agent_src_dirty": false
+      },
+      "environment": {
+        "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+        "python": "3.13.16",
+        "started_at_utc": "2026-12-12T04:29:10.501876+00:00",
+        "harness_sha256": "51100fed2e1b9996bd7f74aa3fd5e69fa62902ab3d770c066aa2d07a12ad271e",
+        "SQLAlchemy": "2.1.4",
+        "psycopg": "3.3.6",
+        "libpq": 180006,
+        "postgresql": "PostgreSQL 17.10 (Debian 17.10-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+        "ended_at_utc": "2026-12-12T04:29:33.259515+00:00"
+      },
+      "owner_checks_passed": {
+        "numerator": 90,
+        "denominator": 90,
+        "rate": 1
+      },
+      "fixture_errors": 0,
+      "one_slot_business_query_passed": {
+        "numerator": 10,
+        "denominator": 10,
+        "rate": 1
+      },
+      "normal_ready_admits": {
+        "numerator": 10,
+        "denominator": 10,
+        "rate": 1
+      },
+      "normal_owner_pool_slots_median": 0,
+      "recovery": {
+        "outcome": {
+          "numerator": 40,
+          "denominator": 40,
+          "rate": 1
+        },
+        "measured_successes": 40,
+        "median_ms_of_successes": 263.618
+      },
+      "owner_backend_not_closed_by_deadline": {
+        "numerator": 0,
+        "denominator": 70,
+        "rate": 0
+      },
+      "pre_fixture_trial_with_residual_locks": {
+        "numerator": 0,
+        "denominator": 90,
+        "rate": 0
+      },
+      "pre_fixture_trial_with_sessions_including_business_pool": {
+        "numerator": 10,
+        "denominator": 90,
+        "rate": 0.111
+      },
+      "error_events": {
+        "db:22012": 30,
+        "raised:acquire:9h9h": 10,
+        "db:57P01": 10
+      },
+      "warning_events": {
+        "runtime.readiness_unavailable": 10,
+        "runtime.owner_heartbeat_failed": 20,
+        "runtime.owner_unlock_failed": 20
+      },
+      "injected_sqlstate_22012_events": 30,
+      "trials_observing_injected_22012": 30,
+      "terminated_sqlstate_57P01_events": 10,
+      "close_raised_events": 0,
+      "business_raised_events": 0,
+      "heartbeat_sql_missing_pre_recovery_control_stop": {
+        "numerator": 0,
+        "denominator": 10,
+        "rate": 0
+      },
+      "runtime_checks_elapsed_median_ms": 37.595,
+      "scenarios": {
+        "normal": {
+          "owner_checks_passed": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1
+          },
+          "fixture_errors": 0,
+          "one_slot_business_query_passed": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1
+          },
+          "normal_ready_admits": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1
+          },
+          "normal_owner_pool_slots_median": 0,
+          "recovery": {
+            "outcome": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null
+            },
+            "measured_successes": 0,
+            "median_ms_of_successes": null
+          },
+          "owner_backend_not_closed_by_deadline": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0
+          },
+          "pre_fixture_trial_with_residual_locks": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0
+          },
+          "pre_fixture_trial_with_sessions_including_business_pool": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1
+          },
+          "error_events": {},
+          "warning_events": {},
+          "injected_sqlstate_22012_events": 0,
+          "trials_observing_injected_22012": 0,
+          "terminated_sqlstate_57P01_events": 0,
+          "close_raised_events": 0,
+          "business_raised_events": 0,
+          "heartbeat_sql_missing_pre_recovery_control_stop": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "runtime_checks_elapsed_median_ms": 17.786
+        },
+        "contention": {
+          "owner_checks_passed": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1
+          },
+          "fixture_errors": 0,
+          "one_slot_business_query_passed": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "normal_ready_admits": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "normal_owner_pool_slots_median": null,
+          "recovery": {
+            "outcome": {
+              "numerator": 10,
+              "denominator": 10,
+              "rate": 1
+            },
+            "measured_successes": 10,
+            "median_ms_of_successes": 16.05
+          },
+          "owner_backend_not_closed_by_deadline": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "pre_fixture_trial_with_residual_locks": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0
+          },
+          "pre_fixture_trial_with_sessions_including_business_pool": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0
+          },
+          "error_events": {},
+          "warning_events": {
+            "runtime.readiness_unavailable": 10
+          },
+          "injected_sqlstate_22012_events": 0,
+          "trials_observing_injected_22012": 0,
+          "terminated_sqlstate_57P01_events": 0,
+          "close_raised_events": 0,
+          "business_raised_events": 0,
+          "heartbeat_sql_missing_pre_recovery_control_stop": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "runtime_checks_elapsed_median_ms": 37.595
+        },
+        "acquire_sql_error": {
+          "owner_checks_passed": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1
+          },
+          "fixture_errors": 0,
+          "one_slot_business_query_passed": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "normal_ready_admits": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "normal_owner_pool_slots_median": null,
+          "recovery": {
+            "outcome": {
+              "numerator": 10,
+              "denominator": 10,
+              "rate": 1
+            },
+            "measured_successes": 10,
+            "median_ms_of_successes": 6.451
+          },
+          "owner_backend_not_closed_by_deadline": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0
+          },
+          "pre_fixture_trial_with_residual_locks": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0
+          },
+          "pre_fixture_trial_with_sessions_including_business_pool": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0
+          },
+          "error_events": {
+            "db:22012": 10,
+            "raised:acquire:9h9h": 10
+          },
+          "warning_events": {},
+          "injected_sqlstate_22012_events": 10,
+          "trials_observing_injected_22012": 10,
+          "terminated_sqlstate_57P01_events": 0,
+          "close_raised_events": 0,
+          "business_raised_events": 0,
+          "heartbeat_sql_missing_pre_recovery_control_stop": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "runtime_checks_elapsed_median_ms": 19.418
+        },
+        "heartbeat_sql_error": {
+          "owner_checks_passed": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1
+          },
+          "fixture_errors": 0,
+          "one_slot_business_query_passed": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "normal_ready_admits": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "normal_owner_pool_slots_median": null,
+          "recovery": {
+            "outcome": {
+              "numerator": 10,
+              "denominator": 10,
+              "rate": 1
+            },
+            "measured_successes": 10,
+            "median_ms_of_successes": 498.721
+          },
+          "owner_backend_not_closed_by_deadline": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0
+          },
+          "pre_fixture_trial_with_residual_locks": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0
+          },
+          "pre_fixture_trial_with_sessions_including_business_pool": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0
+          },
+          "error_events": {
+            "db:22012": 10
+          },
+          "warning_events": {
+            "runtime.owner_heartbeat_failed": 10
+          },
+          "injected_sqlstate_22012_events": 10,
+          "trials_observing_injected_22012": 10,
+          "terminated_sqlstate_57P01_events": 0,
+          "close_raised_events": 0,
+          "business_raised_events": 0,
+          "heartbeat_sql_missing_pre_recovery_control_stop": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0
+          },
+          "runtime_checks_elapsed_median_ms": 528.594
+        },
+        "heartbeat_disconnect": {
+          "owner_checks_passed": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1
+          },
+          "fixture_errors": 0,
+          "one_slot_business_query_passed": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "normal_ready_admits": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "normal_owner_pool_slots_median": null,
+          "recovery": {
+            "outcome": {
+              "numerator": 10,
+              "denominator": 10,
+              "rate": 1
+            },
+            "measured_successes": 10,
+            "median_ms_of_successes": 512.693
+          },
+          "owner_backend_not_closed_by_deadline": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "pre_fixture_trial_with_residual_locks": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0
+          },
+          "pre_fixture_trial_with_sessions_including_business_pool": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0
+          },
+          "error_events": {
+            "db:57P01": 10
+          },
+          "warning_events": {
+            "runtime.owner_heartbeat_failed": 10
+          },
+          "injected_sqlstate_22012_events": 0,
+          "trials_observing_injected_22012": 0,
+          "terminated_sqlstate_57P01_events": 10,
+          "close_raised_events": 0,
+          "business_raised_events": 0,
+          "heartbeat_sql_missing_pre_recovery_control_stop": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "runtime_checks_elapsed_median_ms": 1039.599
+        },
+        "release_sql_error": {
+          "owner_checks_passed": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1
+          },
+          "fixture_errors": 0,
+          "one_slot_business_query_passed": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "normal_ready_admits": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "normal_owner_pool_slots_median": null,
+          "recovery": {
+            "outcome": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null
+            },
+            "measured_successes": 0,
+            "median_ms_of_successes": null
+          },
+          "owner_backend_not_closed_by_deadline": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0
+          },
+          "pre_fixture_trial_with_residual_locks": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0
+          },
+          "pre_fixture_trial_with_sessions_including_business_pool": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0
+          },
+          "error_events": {
+            "db:22012": 10
+          },
+          "warning_events": {
+            "runtime.owner_unlock_failed": 10
+          },
+          "injected_sqlstate_22012_events": 10,
+          "trials_observing_injected_22012": 10,
+          "terminated_sqlstate_57P01_events": 0,
+          "close_raised_events": 0,
+          "business_raised_events": 0,
+          "heartbeat_sql_missing_pre_recovery_control_stop": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "runtime_checks_elapsed_median_ms": 11.953
+        },
+        "release_unconfirmed": {
+          "owner_checks_passed": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1
+          },
+          "fixture_errors": 0,
+          "one_slot_business_query_passed": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "normal_ready_admits": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "normal_owner_pool_slots_median": null,
+          "recovery": {
+            "outcome": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null
+            },
+            "measured_successes": 0,
+            "median_ms_of_successes": null
+          },
+          "owner_backend_not_closed_by_deadline": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0
+          },
+          "pre_fixture_trial_with_residual_locks": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0
+          },
+          "pre_fixture_trial_with_sessions_including_business_pool": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0
+          },
+          "error_events": {},
+          "warning_events": {
+            "runtime.owner_unlock_failed": 10
+          },
+          "injected_sqlstate_22012_events": 0,
+          "trials_observing_injected_22012": 0,
+          "terminated_sqlstate_57P01_events": 0,
+          "close_raised_events": 0,
+          "business_raised_events": 0,
+          "heartbeat_sql_missing_pre_recovery_control_stop": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "runtime_checks_elapsed_median_ms": 11.441
+        },
+        "cancel_startup": {
+          "owner_checks_passed": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1
+          },
+          "fixture_errors": 0,
+          "one_slot_business_query_passed": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "normal_ready_admits": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "normal_owner_pool_slots_median": null,
+          "recovery": {
+            "outcome": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null
+            },
+            "measured_successes": 0,
+            "median_ms_of_successes": null
+          },
+          "owner_backend_not_closed_by_deadline": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0
+          },
+          "pre_fixture_trial_with_residual_locks": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0
+          },
+          "pre_fixture_trial_with_sessions_including_business_pool": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0
+          },
+          "error_events": {},
+          "warning_events": {},
+          "injected_sqlstate_22012_events": 0,
+          "trials_observing_injected_22012": 0,
+          "terminated_sqlstate_57P01_events": 0,
+          "close_raised_events": 0,
+          "business_raised_events": 0,
+          "heartbeat_sql_missing_pre_recovery_control_stop": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "runtime_checks_elapsed_median_ms": 94.558
+        },
+        "cancel_shutdown": {
+          "owner_checks_passed": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1
+          },
+          "fixture_errors": 0,
+          "one_slot_business_query_passed": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "normal_ready_admits": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "normal_owner_pool_slots_median": null,
+          "recovery": {
+            "outcome": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null
+            },
+            "measured_successes": 0,
+            "median_ms_of_successes": null
+          },
+          "owner_backend_not_closed_by_deadline": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0
+          },
+          "pre_fixture_trial_with_residual_locks": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0
+          },
+          "pre_fixture_trial_with_sessions_including_business_pool": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0
+          },
+          "error_events": {},
+          "warning_events": {},
+          "injected_sqlstate_22012_events": 0,
+          "trials_observing_injected_22012": 0,
+          "terminated_sqlstate_57P01_events": 0,
+          "close_raised_events": 0,
+          "business_raised_events": 0,
+          "heartbeat_sql_missing_pre_recovery_control_stop": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "runtime_checks_elapsed_median_ms": 136.065
+        }
+      }
+    },
+    "exit_codes": {
+      "baseline": 0,
+      "candidate": 0
+    },
+    "exit_evidence": {
+      "path": "public/owner/owner-exit.json",
+      "raw_sha256": "114c55c2ab65bc099951774acbedc819a4934296c30f827e6a0fc5fb5cf512dd"
+    }
+  },
+  "http": {
+    "expected": [
+      "original/terminate",
+      "original/heartbeat-sql",
+      "minimal/terminate",
+      "minimal/heartbeat-sql"
+    ],
+    "missing": [],
+    "invalid": [],
+    "files_present": {
+      "numerator": 4,
+      "denominator": 4,
+      "rate": 1
+    },
+    "valid_coverage": {
+      "numerator": 4,
+      "denominator": 4,
+      "rate": 1
+    },
+    "runs": {
+      "original/heartbeat-sql": {
+        "evidence": {
+          "path": "public/http/original-heartbeat-sql.json",
+          "raw_sha256": "bd637f6c4e9688cbd3e01685decace13ab916863cccb6fc69063164165af45a0"
+        },
+        "fault": "heartbeat-sql",
+        "revision": "98bda8b366dcb99a4c3b11445e6615674d2ded0d",
+        "runtime_sha256": "8f369b0dd7eddb233756c712c0e998a9f5b06842f132e6c00c00e8823ecb73ef",
+        "fixture_revision": "315fe5d79f5ec1d932519ee6d1ad6d6170c5abd2",
+        "outcome": "recovery_timeout",
+        "normal": {
+          "planned": 3,
+          "submitted": 3,
+          "claimed": 3,
+          "completed": 3,
+          "read_back": 3,
+          "skipped": null,
+          "window_ms": 4748.392,
+          "readbacks_per_second": 0.632,
+          "task_success_per_planned": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1
+          },
+          "task_success_per_submitted": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1
+          },
+          "submit_to_readback_median_ms": 1663.619,
+          "worker_boot_ids": [
+            "d81e6ba8-d185-4a76-b3bd-2dccf2f62fac"
+          ],
+          "readbacks": [
+            {
+              "event": "readback",
+              "phase": "normal",
+              "elapsed_ms": 11553.467,
+              "run_id": "1f404903-631f-45d1-8ca5-638735e93061",
+              "session_id": "316d31ed-4ecd-4c3a-8e98-61e76a11c7cc",
+              "agent_pid": 37325,
+              "answer": "验收汇总金额 380 分。",
+              "redis_stream_entries": 11,
+              "submit_to_readback_ms": 1704.921
+            },
+            {
+              "event": "readback",
+              "phase": "normal",
+              "elapsed_ms": 13255.664,
+              "run_id": "687394ba-6b2e-435f-b1af-bcdb36732235",
+              "session_id": "cade49f0-cae7-430a-a3be-e746bcc64ecd",
+              "agent_pid": 37325,
+              "answer": "验收汇总金额 380 分。",
+              "redis_stream_entries": 11,
+              "submit_to_readback_ms": 1663.619
+            },
+            {
+              "event": "readback",
+              "phase": "normal",
+              "elapsed_ms": 14572.693,
+              "run_id": "a7ccd790-9eab-4463-81b3-a0d1d95421bd",
+              "session_id": "c8e89b0c-df92-4bcb-a6c5-4b62908c9318",
+              "agent_pid": 37325,
+              "answer": "验收汇总金额 380 分。",
+              "redis_stream_entries": 11,
+              "submit_to_readback_ms": 1284.852
+            }
+          ]
+        },
+        "after_fault": {
+          "planned": 3,
+          "submitted": 0,
+          "claimed": 0,
+          "completed": 0,
+          "read_back": 0,
+          "skipped": "readiness_never_recovered",
+          "window_ms": null,
+          "readbacks_per_second": null,
+          "task_success_per_planned": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0
+          },
+          "task_success_per_submitted": null,
+          "submit_to_readback_median_ms": null,
+          "worker_boot_ids": [],
+          "readbacks": []
+        },
+        "recovery_ms_from_blocker_release": null,
+        "original_owner": {
+          "event": "original_owner",
+          "phase": "fault",
+          "elapsed_ms": 14630.309,
+          "agent_pid": 37325,
+          "backend_pid": 72,
+          "locks": [
+            {
+              "pid": 72,
+              "mode": "ShareLock",
+              "granted": true
+            }
+          ]
+        },
+        "replacement_owner": null,
+        "degraded_locks": {
+          "event": "degraded_locks",
+          "phase": "fault",
+          "elapsed_ms": 18383.375,
+          "locks": [
+            {
+              "pid": 102,
+              "mode": "ExclusiveLock",
+              "granted": false
+            },
+            {
+              "pid": 72,
+              "mode": "ShareLock",
+              "granted": true
+            }
+          ],
+          "blocker_granted": false,
+          "old_owner_still_granted": true
+        },
+        "recovery_timeout": {
+          "event": "recovery_timeout",
+          "phase": "recover",
+          "elapsed_ms": 25564.956,
+          "seconds": 7,
+          "locks": [
+            {
+              "pid": 72,
+              "mode": "ShareLock",
+              "granted": true
+            }
+          ],
+          "old_owner_alive": true
+        },
+        "submit_while_unready": {
+          "event": "submit_while_unready",
+          "phase": "recover",
+          "elapsed_ms": 25736.677,
+          "status": 503,
+          "run_id": null
+        },
+        "heartbeat_error": {
+          "event": "heartbeat_error",
+          "phase": "fault",
+          "elapsed_ms": 15217.983,
+          "agent_pid": 37325,
+          "backend_pid": 72,
+          "sqlstate": "22012",
+          "invalidated": false,
+          "since_start_ms": 15189.898
+        },
+        "dependency_probes": [
+          {
+            "event": "dependency_probe",
+            "phase": "normal",
+            "elapsed_ms": 9818.66,
+            "agent_pid": 37325,
+            "process_alive": true,
+            "pg_select_one": true,
+            "redis_ping": true,
+            "health_status": 200
+          },
+          {
+            "event": "dependency_probe",
+            "phase": "fault",
+            "elapsed_ms": 15354.663,
+            "agent_pid": 37325,
+            "process_alive": true,
+            "pg_select_one": true,
+            "redis_ping": true,
+            "health_status": 200
+          },
+          {
+            "event": "dependency_probe",
+            "phase": "recover",
+            "elapsed_ms": 25662.841,
+            "agent_pid": 37325,
+            "process_alive": true,
+            "pg_select_one": true,
+            "redis_ping": true,
+            "health_status": 200
+          }
+        ],
+        "failure": null,
+        "readiness_timeline": [
+          {
+            "event": "http",
+            "phase": "setup",
+            "elapsed_ms": 9190.974,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 200
+          },
+          {
+            "event": "http",
+            "phase": "normal",
+            "elapsed_ms": 9790.292,
+            "method": "GET",
+            "path": "/healthz",
+            "status": 200
+          },
+          {
+            "event": "http",
+            "phase": "fault",
+            "elapsed_ms": 15312.238,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "fault",
+            "elapsed_ms": 15321.475,
+            "method": "GET",
+            "path": "/healthz",
+            "status": 200
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 18596.458,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 18733.204,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 18865.917,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 18991.696,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 19132.442,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 19285.13,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 19430.674,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 19621.332,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 19774.744,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 19911.689,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 20121.889,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 20364.393,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 20538.296,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 20662.475,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 20798.594,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 20940.648,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 21065.14,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 21203.264,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 21363.856,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 21505,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 21647.707,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 21791.818,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 21924.562,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 22070.191,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 22232.198,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 22364.334,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 22843.178,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 22997.528,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 23164.704,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 23346.427,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 23509.86,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 23708.693,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 23850.417,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 23986.481,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 24210.737,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 24361.118,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 24937.418,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 25464.677,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 25622.43,
+            "method": "GET",
+            "path": "/healthz",
+            "status": 200
+          }
+        ]
+      },
+      "original/terminate": {
+        "evidence": {
+          "path": "public/http/original-terminate.json",
+          "raw_sha256": "832929922474ab40b0e2f217fcb68eed922ed4c4032397fb2ea0831b1af8ba0c"
+        },
+        "fault": "terminate",
+        "revision": "98bda8b366dcb99a4c3b11445e6615674d2ded0d",
+        "runtime_sha256": "8f369b0dd7eddb233756c712c0e998a9f5b06842f132e6c00c00e8823ecb73ef",
+        "fixture_revision": "315fe5d79f5ec1d932519ee6d1ad6d6170c5abd2",
+        "outcome": "passed",
+        "normal": {
+          "planned": 3,
+          "submitted": 3,
+          "claimed": 3,
+          "completed": 3,
+          "read_back": 3,
+          "skipped": null,
+          "window_ms": 3490.307,
+          "readbacks_per_second": 0.86,
+          "task_success_per_planned": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1
+          },
+          "task_success_per_submitted": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1
+          },
+          "submit_to_readback_median_ms": 1150.806,
+          "worker_boot_ids": [
+            "6534d322-763b-4b53-8899-8df12d28be90"
+          ],
+          "readbacks": [
+            {
+              "event": "readback",
+              "phase": "normal",
+              "elapsed_ms": 11280.792,
+              "run_id": "37513553-d12c-45fc-8888-2c57ad4c9fbd",
+              "session_id": "5e11bbe3-95d9-4c96-b409-00151370259f",
+              "agent_pid": 37211,
+              "answer": "验收汇总金额 380 分。",
+              "redis_stream_entries": 11,
+              "submit_to_readback_ms": 1423.453
+            },
+            {
+              "event": "readback",
+              "phase": "normal",
+              "elapsed_ms": 12457.972,
+              "run_id": "fdb2b4fe-4302-4936-bba1-786441e979b4",
+              "session_id": "1f684b01-0e33-4610-929d-48c855f97efb",
+              "agent_pid": 37211,
+              "answer": "验收汇总金额 380 分。",
+              "redis_stream_entries": 11,
+              "submit_to_readback_ms": 1150.806
+            },
+            {
+              "event": "readback",
+              "phase": "normal",
+              "elapsed_ms": 13321.555,
+              "run_id": "f935022a-422f-4517-a009-bcd227bf4258",
+              "session_id": "7223322c-95ea-4b24-9054-457e1519894e",
+              "agent_pid": 37211,
+              "answer": "验收汇总金额 380 分。",
+              "redis_stream_entries": 11,
+              "submit_to_readback_ms": 837.963
+            }
+          ]
+        },
+        "after_fault": {
+          "planned": 3,
+          "submitted": 3,
+          "claimed": 3,
+          "completed": 3,
+          "read_back": 3,
+          "skipped": null,
+          "window_ms": 3308.295,
+          "readbacks_per_second": 0.907,
+          "task_success_per_planned": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1
+          },
+          "task_success_per_submitted": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1
+          },
+          "submit_to_readback_median_ms": 1092.373,
+          "worker_boot_ids": [
+            "6534d322-763b-4b53-8899-8df12d28be90"
+          ],
+          "readbacks": [
+            {
+              "event": "readback",
+              "phase": "after_fault",
+              "elapsed_ms": 15492.342,
+              "run_id": "3c039a7b-4d18-48db-9f2e-2a874af98583",
+              "session_id": "4719500a-537e-4ede-8112-a39c51ff163e",
+              "agent_pid": 37211,
+              "answer": "验收汇总金额 380 分。",
+              "redis_stream_entries": 11,
+              "submit_to_readback_ms": 1254.057
+            },
+            {
+              "event": "readback",
+              "phase": "after_fault",
+              "elapsed_ms": 16618.984,
+              "run_id": "f9e6a174-6ad6-4ad9-8d1a-9a5dca56b7dc",
+              "session_id": "53a46512-5008-4f1d-8c5c-2ce3ff12abc1",
+              "agent_pid": 37211,
+              "answer": "验收汇总金额 380 分。",
+              "redis_stream_entries": 11,
+              "submit_to_readback_ms": 1092.373
+            },
+            {
+              "event": "readback",
+              "phase": "after_fault",
+              "elapsed_ms": 17505.71,
+              "run_id": "49a1edd1-16de-4bf8-8fdf-69d2b896d32b",
+              "session_id": "77e3195f-9506-4be4-8a86-98e56b859f02",
+              "agent_pid": 37211,
+              "answer": "验收汇总金额 380 分。",
+              "redis_stream_entries": 11,
+              "submit_to_readback_ms": 857.083
+            }
+          ]
+        },
+        "recovery_ms_from_blocker_release": 386.651,
+        "original_owner": {
+          "event": "original_owner",
+          "phase": "fault",
+          "elapsed_ms": 13375.186,
+          "agent_pid": 37211,
+          "backend_pid": 71,
+          "locks": [
+            {
+              "pid": 71,
+              "mode": "ShareLock",
+              "granted": true
+            }
+          ]
+        },
+        "replacement_owner": {
+          "event": "replacement_owner",
+          "phase": "recover",
+          "elapsed_ms": 14147.588,
+          "agent_pid": 37211,
+          "backend_pid": 99,
+          "old_backend_pid": 71,
+          "old_backend_alive": false,
+          "locks": [
+            {
+              "pid": 99,
+              "mode": "ShareLock",
+              "granted": true
+            }
+          ]
+        },
+        "degraded_locks": {
+          "event": "degraded_locks",
+          "phase": "fault",
+          "elapsed_ms": 13727.415,
+          "locks": [
+            {
+              "pid": 97,
+              "mode": "ExclusiveLock",
+              "granted": true
+            }
+          ],
+          "blocker_granted": true,
+          "old_owner_still_granted": false
+        },
+        "recovery_timeout": null,
+        "submit_while_unready": null,
+        "heartbeat_error": null,
+        "dependency_probes": [
+          {
+            "event": "dependency_probe",
+            "phase": "normal",
+            "elapsed_ms": 9828.456,
+            "agent_pid": 37211,
+            "process_alive": true,
+            "pg_select_one": true,
+            "redis_ping": true,
+            "health_status": 200
+          },
+          {
+            "event": "dependency_probe",
+            "phase": "fault",
+            "elapsed_ms": 13708.459,
+            "agent_pid": 37211,
+            "process_alive": true,
+            "pg_select_one": true,
+            "redis_ping": true,
+            "health_status": 200
+          },
+          {
+            "event": "dependency_probe",
+            "phase": "recover",
+            "elapsed_ms": 14208.946,
+            "agent_pid": 37211,
+            "process_alive": true,
+            "pg_select_one": true,
+            "redis_ping": true,
+            "health_status": 200
+          }
+        ],
+        "failure": null,
+        "readiness_timeline": [
+          {
+            "event": "http",
+            "phase": "setup",
+            "elapsed_ms": 9261.178,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 200
+          },
+          {
+            "event": "http",
+            "phase": "normal",
+            "elapsed_ms": 9800.568,
+            "method": "GET",
+            "path": "/healthz",
+            "status": 200
+          },
+          {
+            "event": "http",
+            "phase": "fault",
+            "elapsed_ms": 13582.924,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 200
+          },
+          {
+            "event": "http",
+            "phase": "fault",
+            "elapsed_ms": 13671.173,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "fault",
+            "elapsed_ms": 13680.226,
+            "method": "GET",
+            "path": "/healthz",
+            "status": 200
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 13810.734,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 13899.628,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 13989.192,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 14068.936,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 14140.721,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 200
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 14177.551,
+            "method": "GET",
+            "path": "/healthz",
+            "status": 200
+          }
+        ]
+      },
+      "minimal/heartbeat-sql": {
+        "evidence": {
+          "path": "public/http/minimal-heartbeat-sql.json",
+          "raw_sha256": "ed7e5086a861bb097d957451d572f5fcab064bd83c76f72d27cd53d63b4134a7"
+        },
+        "fault": "heartbeat-sql",
+        "revision": "fd72ba7b81897e521529a3b7c4fd7555fc892d89",
+        "runtime_sha256": "55466d0ecb03d1d759bfc2e672b2a6d2fba05e1db5240712b87f24a5254471ce",
+        "fixture_revision": "315fe5d79f5ec1d932519ee6d1ad6d6170c5abd2",
+        "outcome": "passed",
+        "normal": {
+          "planned": 3,
+          "submitted": 3,
+          "claimed": 3,
+          "completed": 3,
+          "read_back": 3,
+          "skipped": null,
+          "window_ms": 4724.56,
+          "readbacks_per_second": 0.635,
+          "task_success_per_planned": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1
+          },
+          "task_success_per_submitted": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1
+          },
+          "submit_to_readback_median_ms": 1459.451,
+          "worker_boot_ids": [
+            "352669be-3943-4e45-95c5-00610f015361"
+          ],
+          "readbacks": [
+            {
+              "event": "readback",
+              "phase": "normal",
+              "elapsed_ms": 11202.345,
+              "run_id": "f975f7b7-031b-4914-b656-b87b670dd7af",
+              "session_id": "e7baf6ed-a131-49fb-81cb-1e5527ef9d4b",
+              "agent_pid": 37521,
+              "answer": "验收汇总金额 380 分。",
+              "redis_stream_entries": 11,
+              "submit_to_readback_ms": 1439.716
+            },
+            {
+              "event": "readback",
+              "phase": "normal",
+              "elapsed_ms": 12959.07,
+              "run_id": "5ff106f1-920d-47a4-9e35-d3c71b3625ee",
+              "session_id": "37abd762-0d2a-42d3-9b85-e8bb6704fac2",
+              "agent_pid": 37521,
+              "answer": "验收汇总金额 380 分。",
+              "redis_stream_entries": 11,
+              "submit_to_readback_ms": 1725.548
+            },
+            {
+              "event": "readback",
+              "phase": "normal",
+              "elapsed_ms": 14447.709,
+              "run_id": "21b3e866-7b8e-4a3e-9733-5a9f257f3a81",
+              "session_id": "16bba980-7aee-442b-8d11-91e77585da27",
+              "agent_pid": 37521,
+              "answer": "验收汇总金额 380 分。",
+              "redis_stream_entries": 11,
+              "submit_to_readback_ms": 1459.451
+            }
+          ]
+        },
+        "after_fault": {
+          "planned": 3,
+          "submitted": 3,
+          "claimed": 3,
+          "completed": 3,
+          "read_back": 3,
+          "skipped": null,
+          "window_ms": 6874.409,
+          "readbacks_per_second": 0.436,
+          "task_success_per_planned": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1
+          },
+          "task_success_per_submitted": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1
+          },
+          "submit_to_readback_median_ms": 2483.965,
+          "worker_boot_ids": [
+            "352669be-3943-4e45-95c5-00610f015361"
+          ],
+          "readbacks": [
+            {
+              "event": "readback",
+              "phase": "after_fault",
+              "elapsed_ms": 18101.699,
+              "run_id": "0874814c-38d1-47ce-9b21-948703491485",
+              "session_id": "e13f0f48-f9a3-4ac6-8bea-e26e9d7a083e",
+              "agent_pid": 37521,
+              "answer": "验收汇总金额 380 分。",
+              "redis_stream_entries": 11,
+              "submit_to_readback_ms": 2570.451
+            },
+            {
+              "event": "readback",
+              "phase": "after_fault",
+              "elapsed_ms": 20619.599,
+              "run_id": "8bf1adea-9a96-45fa-8bdc-c1ba6771e86a",
+              "session_id": "de9adfc3-1d9e-40ac-b088-d4a110bdb93c",
+              "agent_pid": 37521,
+              "answer": "验收汇总金额 380 分。",
+              "redis_stream_entries": 11,
+              "submit_to_readback_ms": 2483.965
+            },
+            {
+              "event": "readback",
+              "phase": "after_fault",
+              "elapsed_ms": 22373.556,
+              "run_id": "c42c2b08-4f91-48b5-a9de-68513e4ec570",
+              "session_id": "08aadd27-ad8a-4c17-8c47-894c8080931a",
+              "agent_pid": 37521,
+              "answer": "验收汇总金额 380 分。",
+              "redis_stream_entries": 11,
+              "submit_to_readback_ms": 1719.388
+            }
+          ]
+        },
+        "recovery_ms_from_blocker_release": 278.716,
+        "original_owner": {
+          "event": "original_owner",
+          "phase": "fault",
+          "elapsed_ms": 14529.263,
+          "agent_pid": 37521,
+          "backend_pid": 71,
+          "locks": [
+            {
+              "pid": 71,
+              "mode": "ShareLock",
+              "granted": true
+            }
+          ]
+        },
+        "replacement_owner": {
+          "event": "replacement_owner",
+          "phase": "recover",
+          "elapsed_ms": 15454.215,
+          "agent_pid": 37521,
+          "backend_pid": 73,
+          "old_backend_pid": 71,
+          "old_backend_alive": false,
+          "locks": [
+            {
+              "pid": 73,
+              "mode": "ShareLock",
+              "granted": true
+            }
+          ]
+        },
+        "degraded_locks": {
+          "event": "degraded_locks",
+          "phase": "fault",
+          "elapsed_ms": 15135.09,
+          "locks": [
+            {
+              "pid": 100,
+              "mode": "ExclusiveLock",
+              "granted": true
+            }
+          ],
+          "blocker_granted": true,
+          "old_owner_still_granted": false
+        },
+        "recovery_timeout": null,
+        "submit_while_unready": null,
+        "heartbeat_error": {
+          "event": "heartbeat_error",
+          "phase": "fault",
+          "elapsed_ms": 14916.623,
+          "agent_pid": 37521,
+          "backend_pid": 71,
+          "sqlstate": "22012",
+          "invalidated": false,
+          "since_start_ms": 14868.381
+        },
+        "dependency_probes": [
+          {
+            "event": "dependency_probe",
+            "phase": "normal",
+            "elapsed_ms": 9735.045,
+            "agent_pid": 37521,
+            "process_alive": true,
+            "pg_select_one": true,
+            "redis_ping": true,
+            "health_status": 200
+          },
+          {
+            "event": "dependency_probe",
+            "phase": "fault",
+            "elapsed_ms": 15083.3,
+            "agent_pid": 37521,
+            "process_alive": true,
+            "pg_select_one": true,
+            "redis_ping": true,
+            "health_status": 200
+          },
+          {
+            "event": "dependency_probe",
+            "phase": "recover",
+            "elapsed_ms": 15504.362,
+            "agent_pid": 37521,
+            "process_alive": true,
+            "pg_select_one": true,
+            "redis_ping": true,
+            "health_status": 200
+          }
+        ],
+        "failure": null,
+        "readiness_timeline": [
+          {
+            "event": "http",
+            "phase": "setup",
+            "elapsed_ms": 8938.822,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 200
+          },
+          {
+            "event": "http",
+            "phase": "normal",
+            "elapsed_ms": 9699.472,
+            "method": "GET",
+            "path": "/healthz",
+            "status": 200
+          },
+          {
+            "event": "http",
+            "phase": "fault",
+            "elapsed_ms": 15016.704,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "fault",
+            "elapsed_ms": 15020.936,
+            "method": "GET",
+            "path": "/healthz",
+            "status": 200
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 15285.151,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 15444.048,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 200
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 15483.017,
+            "method": "GET",
+            "path": "/healthz",
+            "status": 200
+          }
+        ]
+      },
+      "minimal/terminate": {
+        "evidence": {
+          "path": "public/http/minimal-terminate.json",
+          "raw_sha256": "9f93c57b97ffc2447a89728a275cf9b53f15af00ef8b3c3c229febb6b1e0bef9"
+        },
+        "fault": "terminate",
+        "revision": "fd72ba7b81897e521529a3b7c4fd7555fc892d89",
+        "runtime_sha256": "55466d0ecb03d1d759bfc2e672b2a6d2fba05e1db5240712b87f24a5254471ce",
+        "fixture_revision": "315fe5d79f5ec1d932519ee6d1ad6d6170c5abd2",
+        "outcome": "passed",
+        "normal": {
+          "planned": 3,
+          "submitted": 3,
+          "claimed": 3,
+          "completed": 3,
+          "read_back": 3,
+          "skipped": null,
+          "window_ms": 3437.005,
+          "readbacks_per_second": 0.873,
+          "task_success_per_planned": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1
+          },
+          "task_success_per_submitted": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1
+          },
+          "submit_to_readback_median_ms": 1119.961,
+          "worker_boot_ids": [
+            "52884905-1c3d-4a2e-a5b9-994eb641bec7"
+          ],
+          "readbacks": [
+            {
+              "event": "readback",
+              "phase": "normal",
+              "elapsed_ms": 11420.205,
+              "run_id": "a105480b-9c5a-4797-ab34-3548ede15679",
+              "session_id": "2852f6ee-de0c-484b-961f-c6fbb1f21759",
+              "agent_pid": 37418,
+              "answer": "验收汇总金额 380 分。",
+              "redis_stream_entries": 11,
+              "submit_to_readback_ms": 1421.434
+            },
+            {
+              "event": "readback",
+              "phase": "normal",
+              "elapsed_ms": 12255.357,
+              "run_id": "d47a4f46-badc-4fdc-9fb2-f719f4d7f536",
+              "session_id": "7a199586-9a47-40c0-83dc-e12355c728e3",
+              "agent_pid": 37418,
+              "answer": "验收汇总金额 380 分。",
+              "redis_stream_entries": 11,
+              "submit_to_readback_ms": 795.286
+            },
+            {
+              "event": "readback",
+              "phase": "normal",
+              "elapsed_ms": 13407.527,
+              "run_id": "8ff5abce-96d7-47a5-b3fd-f3a04af4aa7e",
+              "session_id": "574bcfce-c207-4344-8ebc-62ab83dcaf29",
+              "agent_pid": 37418,
+              "answer": "验收汇总金额 380 分。",
+              "redis_stream_entries": 11,
+              "submit_to_readback_ms": 1119.961
+            }
+          ]
+        },
+        "after_fault": {
+          "planned": 3,
+          "submitted": 3,
+          "claimed": 3,
+          "completed": 3,
+          "read_back": 3,
+          "skipped": null,
+          "window_ms": 3400.744,
+          "readbacks_per_second": 0.882,
+          "task_success_per_planned": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1
+          },
+          "task_success_per_submitted": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1
+          },
+          "submit_to_readback_median_ms": 1080.857,
+          "worker_boot_ids": [
+            "52884905-1c3d-4a2e-a5b9-994eb641bec7"
+          ],
+          "readbacks": [
+            {
+              "event": "readback",
+              "phase": "after_fault",
+              "elapsed_ms": 15524.371,
+              "run_id": "526b1a1e-8b6b-440c-a925-44523d285700",
+              "session_id": "8fdb78f3-58ed-4e53-9990-ba6f1c136f3c",
+              "agent_pid": 37418,
+              "answer": "验收汇总金额 380 分。",
+              "redis_stream_entries": 11,
+              "submit_to_readback_ms": 1250.734
+            },
+            {
+              "event": "readback",
+              "phase": "after_fault",
+              "elapsed_ms": 16530.689,
+              "run_id": "579a4ed8-b2c2-4ece-a75a-f633a8f9e18e",
+              "session_id": "2967a173-fb45-4312-9b4f-0529b4d2f908",
+              "agent_pid": 37418,
+              "answer": "验收汇总金额 380 分。",
+              "redis_stream_entries": 11,
+              "submit_to_readback_ms": 972.549
+            },
+            {
+              "event": "readback",
+              "phase": "after_fault",
+              "elapsed_ms": 17645.716,
+              "run_id": "09a80870-92a8-411a-81cf-f39acb87be0f",
+              "session_id": "fd8457f5-d122-47a9-b6ba-b975699f5ed5",
+              "agent_pid": 37418,
+              "answer": "验收汇总金额 380 分。",
+              "redis_stream_entries": 11,
+              "submit_to_readback_ms": 1080.857
+            }
+          ]
+        },
+        "recovery_ms_from_blocker_release": 313.997,
+        "original_owner": {
+          "event": "original_owner",
+          "phase": "fault",
+          "elapsed_ms": 13490.677,
+          "agent_pid": 37418,
+          "backend_pid": 71,
+          "locks": [
+            {
+              "pid": 71,
+              "mode": "ShareLock",
+              "granted": true
+            }
+          ]
+        },
+        "replacement_owner": {
+          "event": "replacement_owner",
+          "phase": "recover",
+          "elapsed_ms": 14164.553,
+          "agent_pid": 37418,
+          "backend_pid": 98,
+          "old_backend_pid": 71,
+          "old_backend_alive": false,
+          "locks": [
+            {
+              "pid": 98,
+              "mode": "ShareLock",
+              "granted": true
+            }
+          ]
+        },
+        "degraded_locks": {
+          "event": "degraded_locks",
+          "phase": "fault",
+          "elapsed_ms": 13813.889,
+          "locks": [
+            {
+              "pid": 97,
+              "mode": "ExclusiveLock",
+              "granted": true
+            }
+          ],
+          "blocker_granted": true,
+          "old_owner_still_granted": false
+        },
+        "recovery_timeout": null,
+        "submit_while_unready": null,
+        "heartbeat_error": null,
+        "dependency_probes": [
+          {
+            "event": "dependency_probe",
+            "phase": "normal",
+            "elapsed_ms": 9976.15,
+            "agent_pid": 37418,
+            "process_alive": true,
+            "pg_select_one": true,
+            "redis_ping": true,
+            "health_status": 200
+          },
+          {
+            "event": "dependency_probe",
+            "phase": "fault",
+            "elapsed_ms": 13784.401,
+            "agent_pid": 37418,
+            "process_alive": true,
+            "pg_select_one": true,
+            "redis_ping": true,
+            "health_status": 200
+          },
+          {
+            "event": "dependency_probe",
+            "phase": "recover",
+            "elapsed_ms": 14244.13,
+            "agent_pid": 37418,
+            "process_alive": true,
+            "pg_select_one": true,
+            "redis_ping": true,
+            "health_status": 200
+          }
+        ],
+        "failure": null,
+        "readiness_timeline": [
+          {
+            "event": "http",
+            "phase": "setup",
+            "elapsed_ms": 9334.21,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 200
+          },
+          {
+            "event": "http",
+            "phase": "normal",
+            "elapsed_ms": 9956.795,
+            "method": "GET",
+            "path": "/healthz",
+            "status": 200
+          },
+          {
+            "event": "http",
+            "phase": "fault",
+            "elapsed_ms": 13745.202,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "fault",
+            "elapsed_ms": 13755.679,
+            "method": "GET",
+            "path": "/healthz",
+            "status": 200
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 13908.576,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 14005.429,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 14084.925,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 503
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 14160.693,
+            "method": "GET",
+            "path": "/readyz",
+            "status": 200
+          },
+          {
+            "event": "http",
+            "phase": "recover",
+            "elapsed_ms": 14223.013,
+            "method": "GET",
+            "path": "/healthz",
+            "status": 200
+          }
+        ]
+      }
+    },
+    "task_totals": {
+      "original": {
+        "normal": {
+          "task_success_per_planned": {
+            "numerator": 6,
+            "denominator": 6,
+            "rate": 1
+          },
+          "task_success_per_submitted": {
+            "numerator": 6,
+            "denominator": 6,
+            "rate": 1
+          },
+          "submit_to_readback_median_ms": 1354.153
+        },
+        "after_fault": {
+          "task_success_per_planned": {
+            "numerator": 3,
+            "denominator": 6,
+            "rate": 0.5
+          },
+          "task_success_per_submitted": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1
+          },
+          "submit_to_readback_median_ms": 1092.373
+        }
+      },
+      "minimal": {
+        "normal": {
+          "task_success_per_planned": {
+            "numerator": 6,
+            "denominator": 6,
+            "rate": 1
+          },
+          "task_success_per_submitted": {
+            "numerator": 6,
+            "denominator": 6,
+            "rate": 1
+          },
+          "submit_to_readback_median_ms": 1430.575
+        },
+        "after_fault": {
+          "task_success_per_planned": {
+            "numerator": 6,
+            "denominator": 6,
+            "rate": 1
+          },
+          "task_success_per_submitted": {
+            "numerator": 6,
+            "denominator": 6,
+            "rate": 1
+          },
+          "submit_to_readback_median_ms": 1485.061
+        }
+      }
+    }
+  }
+}

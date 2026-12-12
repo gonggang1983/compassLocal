@@ -1,0 +1,6986 @@
+{
+  "format_version": 1,
+  "label": "candidate",
+  "trials": [
+    {
+      "case": "normal",
+      "ac": "AC-01/AC-03",
+      "mode": "exclusive",
+      "repetition": 1,
+      "status": "pass",
+      "duration_ms": 19.648,
+      "check_results": {
+        "ready_owner_admits": true,
+        "matching_granted_lock": true,
+        "business_query_independent_under_one_slot": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "after_start": {
+          "ready": true,
+          "admitted": true,
+          "has_owner": true,
+          "recovered": true
+        },
+        "owner_pid": 217,
+        "pool_slots_held": 0,
+        "business_pid": 218,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [
+          218
+        ],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 10.153
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 10.161
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 10.274
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 17.307
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 17.314
+        }
+      ],
+      "error_count": 0,
+      "warnings": {},
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "contention",
+      "ac": "AC-01",
+      "mode": "exclusive",
+      "repetition": 1,
+      "status": "pass",
+      "duration_ms": 35.582,
+      "check_results": {
+        "blocked_not_ready_or_admitted": true,
+        "pool_reclaimed": true,
+        "no_app_lock": true,
+        "expected_contention_signal": true,
+        "recovered_after_blocker_release": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "while_blocked": {
+          "ready": false,
+          "admitted": false,
+          "has_owner": false,
+          "recovered": false
+        },
+        "recovery_ms": 15.544,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 25.708
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 25.718
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 25.942
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 34.237
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 34.24
+        }
+      ],
+      "error_count": 0,
+      "warnings": {
+        "runtime.readiness_unavailable": 1
+      },
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "acquire_sql_error",
+      "ac": "AC-01",
+      "mode": "exclusive",
+      "repetition": 1,
+      "status": "pass",
+      "duration_ms": 22.088,
+      "check_results": {
+        "injected_sqlstate_observed": true,
+        "unavailable_after_exception": true,
+        "pool_reclaimed": true,
+        "uncertain_lock_discarded": true,
+        "physical_backend_closed": true,
+        "reacquires_after_exception_without_external_cleanup": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "acquire": {
+          "status": "raised",
+          "error": "9h9h",
+          "sqlstate": "22012"
+        },
+        "fault_owner_pids": [
+          222
+        ],
+        "locks_after_fault": [],
+        "recovery_ms": 9.673,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 20.805
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 20.812
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 20.933
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 21.005
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 21.009
+        }
+      ],
+      "error_count": 2,
+      "warnings": {},
+      "errors": {
+        "db:22012": 1,
+        "raised:acquire:9h9h": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "heartbeat_sql_error",
+      "ac": "AC-02",
+      "mode": "exclusive",
+      "repetition": 1,
+      "status": "pass",
+      "duration_ms": 535.231,
+      "check_results": {
+        "started": true,
+        "readiness_and_admission_fenced": true,
+        "active_control_stop_requested_before_recovery": true,
+        "non_disconnect_fault_keeps_real_connection_until_discard": true,
+        "physical_backend_closed": true,
+        "same_runtime_new_owner_and_ready": true,
+        "recovery_callback_reentered": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "old_pid": 224,
+        "fault_to_unready_ms": 15.208,
+        "under_fault": {
+          "ready": false,
+          "admitted": false,
+          "has_owner": false,
+          "recovered": false
+        },
+        "recovery_ms": 506.055,
+        "after_recovery": {
+          "ready": true,
+          "admitted": true,
+          "has_owner": true,
+          "recovered": true
+        },
+        "replacement_pid": 225,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 11.847
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 11.855
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 11.956
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 12.804
+        },
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 520.358
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 520.367
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 520.455
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 533.878
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 533.881
+        }
+      ],
+      "error_count": 1,
+      "warnings": {
+        "runtime.owner_heartbeat_failed": 1
+      },
+      "errors": {
+        "db:22012": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "heartbeat_disconnect",
+      "ac": "AC-02",
+      "mode": "exclusive",
+      "repetition": 1,
+      "status": "pass",
+      "duration_ms": 1031.584,
+      "check_results": {
+        "started": true,
+        "blocker_queued": true,
+        "terminated_tracked_owner": true,
+        "readiness_and_admission_fenced": true,
+        "active_control_stop_requested_before_recovery": true,
+        "same_runtime_new_owner_and_ready": true,
+        "recovery_callback_reentered": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "old_pid": 226,
+        "fault_to_unready_ms": 486.214,
+        "under_fault": {
+          "ready": false,
+          "admitted": false,
+          "has_owner": true,
+          "recovered": false
+        },
+        "recovery_ms": 512.448,
+        "after_recovery": {
+          "ready": true,
+          "admitted": true,
+          "has_owner": true,
+          "recovered": true
+        },
+        "replacement_pid": 228,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 8.956
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 8.964
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 9.09
+        },
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 15.313
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 15.412
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 517.515
+        },
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 1025.86
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 1025.869
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 1025.957
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 1030.222
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 1030.225
+        }
+      ],
+      "error_count": 1,
+      "warnings": {
+        "runtime.owner_heartbeat_failed": 1
+      },
+      "errors": {
+        "db:57P01": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "release_sql_error",
+      "ac": "AC-03",
+      "mode": "exclusive",
+      "repetition": 1,
+      "status": "pass",
+      "duration_ms": 11.119,
+      "check_results": {
+        "started": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "expected_fault_observed": true,
+        "mode_correct": true,
+        "bounded_unlock_warning": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "owner_pid": 229,
+        "unlock_sql": "SELECT pg_advisory_unlock(985001)",
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 9.171
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 9.183
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 9.298
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 9.409
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 9.411
+        },
+        {
+          "event": "unlock_injected",
+          "at_ms": 9.543
+        }
+      ],
+      "error_count": 1,
+      "warnings": {
+        "runtime.owner_unlock_failed": 1
+      },
+      "errors": {
+        "db:22012": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "release_unconfirmed",
+      "ac": "AC-03",
+      "mode": "exclusive",
+      "repetition": 1,
+      "status": "pass",
+      "duration_ms": 10.109,
+      "check_results": {
+        "started": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "expected_fault_observed": true,
+        "mode_correct": true,
+        "bounded_unlock_warning": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "owner_pid": 230,
+        "unlock_sql": "SELECT pg_advisory_unlock(985001)",
+        "first_unlock": true,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 8.502
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 8.509
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 8.613
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 8.723
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 8.725
+        },
+        {
+          "event": "unlock_injected",
+          "at_ms": 8.857
+        }
+      ],
+      "error_count": 0,
+      "warnings": {
+        "runtime.owner_unlock_failed": 1
+      },
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "cancel_startup",
+      "ac": "AC-02",
+      "mode": "exclusive",
+      "repetition": 1,
+      "status": "pass",
+      "duration_ms": 96.658,
+      "check_results": {
+        "waits_for_owner_sql_despite_cancellation": true,
+        "no_early_unlock_or_ready": true,
+        "cancel_propagates": true,
+        "owner_cleared_and_unready": true,
+        "lock_released_after_worker": true,
+        "sql_finished_before_unlock": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "cancel_requests_accepted": [
+          true,
+          true
+        ],
+        "while_sql_gated": {
+          "task_done": false,
+          "unlock_entered": 0,
+          "ready": false,
+          "locks": []
+        },
+        "cancel_outcome": {
+          "status": "cancelled"
+        },
+        "gated_pid": 231,
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "owner_sql_gated",
+          "at_ms": 9.174
+        },
+        {
+          "event": "owner_sql_gate_released",
+          "at_ms": 92.48
+        },
+        {
+          "event": "owner_sql_completed",
+          "at_ms": 93.178
+        },
+        {
+          "event": "unlock_entered",
+          "at_ms": 93.766
+        }
+      ],
+      "error_count": 0,
+      "warnings": {},
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "cancel_shutdown",
+      "ac": "AC-02",
+      "mode": "exclusive",
+      "repetition": 1,
+      "status": "pass",
+      "duration_ms": 135.438,
+      "check_results": {
+        "started": true,
+        "waits_for_owner_sql_despite_cancellation": true,
+        "no_early_unlock_or_ready": true,
+        "cancel_propagates": true,
+        "owner_cleared_and_unready": true,
+        "lock_released_after_worker": true,
+        "sql_finished_before_unlock": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "cancel_requests_accepted": [
+          true,
+          true
+        ],
+        "while_sql_gated": {
+          "task_done": false,
+          "unlock_entered": 0,
+          "ready": false,
+          "locks": [
+            [
+              232,
+              "ExclusiveLock",
+              true
+            ]
+          ]
+        },
+        "cancel_outcome": {
+          "status": "cancelled"
+        },
+        "gated_pid": 232,
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 10.625
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 10.633
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 10.77
+        },
+        {
+          "event": "owner_sql_gated",
+          "at_ms": 11.071
+        },
+        {
+          "event": "owner_sql_gate_released",
+          "at_ms": 133.523
+        },
+        {
+          "event": "owner_sql_completed",
+          "at_ms": 133.892
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 134.135
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 134.139
+        },
+        {
+          "event": "unlock_entered",
+          "at_ms": 134.321
+        }
+      ],
+      "error_count": 0,
+      "warnings": {},
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "normal",
+      "ac": "AC-01/AC-03",
+      "mode": "shared",
+      "repetition": 1,
+      "status": "pass",
+      "duration_ms": 18.366,
+      "check_results": {
+        "ready_owner_admits": true,
+        "matching_granted_lock": true,
+        "business_query_independent_under_one_slot": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "after_start": {
+          "ready": true,
+          "admitted": true,
+          "has_owner": true,
+          "recovered": true
+        },
+        "owner_pid": 233,
+        "pool_slots_held": 0,
+        "business_pid": 234,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [
+          234
+        ],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 10.035
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 10.164
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 10.237
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 16.904
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 16.911
+        }
+      ],
+      "error_count": 0,
+      "warnings": {},
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "contention",
+      "ac": "AC-01",
+      "mode": "shared",
+      "repetition": 1,
+      "status": "pass",
+      "duration_ms": 38.405,
+      "check_results": {
+        "blocked_not_ready_or_admitted": true,
+        "pool_reclaimed": true,
+        "no_app_lock": true,
+        "expected_contention_signal": true,
+        "recovered_after_blocker_release": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "while_blocked": {
+          "ready": false,
+          "admitted": false,
+          "has_owner": false,
+          "recovered": false
+        },
+        "recovery_ms": 15.539,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 28.754
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 28.858
+        },
+        {
+          "event": "distributed_stub",
+          "at_ms": 28.86
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 28.92
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 37.162
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 37.164
+        }
+      ],
+      "error_count": 0,
+      "warnings": {
+        "runtime.readiness_unavailable": 1
+      },
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "acquire_sql_error",
+      "ac": "AC-01",
+      "mode": "shared",
+      "repetition": 1,
+      "status": "pass",
+      "duration_ms": 18.541,
+      "check_results": {
+        "injected_sqlstate_observed": true,
+        "unavailable_after_exception": true,
+        "pool_reclaimed": true,
+        "uncertain_lock_discarded": true,
+        "physical_backend_closed": true,
+        "reacquires_after_exception_without_external_cleanup": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "acquire": {
+          "status": "raised",
+          "error": "9h9h",
+          "sqlstate": "22012"
+        },
+        "fault_owner_pids": [
+          238
+        ],
+        "locks_after_fault": [],
+        "recovery_ms": 5.473,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 17.353
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 17.466
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 17.555
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 17.621
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 17.623
+        }
+      ],
+      "error_count": 2,
+      "warnings": {},
+      "errors": {
+        "db:22012": 1,
+        "raised:acquire:9h9h": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "heartbeat_sql_error",
+      "ac": "AC-02",
+      "mode": "shared",
+      "repetition": 1,
+      "status": "pass",
+      "duration_ms": 527.591,
+      "check_results": {
+        "started": true,
+        "readiness_and_admission_fenced": true,
+        "active_control_stop_requested_before_recovery": true,
+        "non_disconnect_fault_keeps_real_connection_until_discard": true,
+        "physical_backend_closed": true,
+        "same_runtime_new_owner_and_ready": true,
+        "recovery_callback_reentered": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "old_pid": 240,
+        "fault_to_unready_ms": 15.602,
+        "under_fault": {
+          "ready": false,
+          "admitted": false,
+          "has_owner": false,
+          "recovered": false
+        },
+        "recovery_ms": 499.363,
+        "after_recovery": {
+          "ready": true,
+          "admitted": true,
+          "has_owner": true,
+          "recovered": true
+        },
+        "replacement_pid": 241,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 10.541
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 10.705
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 10.811
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 11.876
+        },
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 520.869
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 520.995
+        },
+        {
+          "event": "distributed_stub",
+          "at_ms": 521
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 521.109
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 526.418
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 526.42
+        }
+      ],
+      "error_count": 1,
+      "warnings": {
+        "runtime.owner_heartbeat_failed": 1
+      },
+      "errors": {
+        "db:22012": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "heartbeat_disconnect",
+      "ac": "AC-02",
+      "mode": "shared",
+      "repetition": 1,
+      "status": "pass",
+      "duration_ms": 1043.815,
+      "check_results": {
+        "started": true,
+        "blocker_queued": true,
+        "terminated_tracked_owner": true,
+        "readiness_and_admission_fenced": true,
+        "active_control_stop_requested_before_recovery": true,
+        "same_runtime_new_owner_and_ready": true,
+        "recovery_callback_reentered": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "old_pid": 242,
+        "fault_to_unready_ms": 494.492,
+        "under_fault": {
+          "ready": false,
+          "admitted": false,
+          "has_owner": false,
+          "recovered": false
+        },
+        "recovery_ms": 516.731,
+        "after_recovery": {
+          "ready": true,
+          "admitted": true,
+          "has_owner": true,
+          "recovered": true
+        },
+        "replacement_pid": 244,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 8.804
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 8.913
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 8.986
+        },
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 15.292
+        },
+        {
+          "event": "distributed_stub",
+          "at_ms": 15.522
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 15.733
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 517.361
+        },
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 1026.144
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 1026.245
+        },
+        {
+          "event": "distributed_stub",
+          "at_ms": 1026.247
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 1026.369
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 1042.145
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 1042.148
+        }
+      ],
+      "error_count": 1,
+      "warnings": {
+        "runtime.owner_heartbeat_failed": 1
+      },
+      "errors": {
+        "db:57P01": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "release_sql_error",
+      "ac": "AC-03",
+      "mode": "shared",
+      "repetition": 1,
+      "status": "pass",
+      "duration_ms": 11.953,
+      "check_results": {
+        "started": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "expected_fault_observed": true,
+        "mode_correct": true,
+        "bounded_unlock_warning": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "owner_pid": 245,
+        "unlock_sql": "SELECT pg_advisory_unlock_shared(985001)",
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 10.105
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 10.227
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 10.298
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 10.408
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 10.41
+        },
+        {
+          "event": "unlock_injected",
+          "at_ms": 10.543
+        }
+      ],
+      "error_count": 1,
+      "warnings": {
+        "runtime.owner_unlock_failed": 1
+      },
+      "errors": {
+        "db:22012": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "release_unconfirmed",
+      "ac": "AC-03",
+      "mode": "shared",
+      "repetition": 1,
+      "status": "pass",
+      "duration_ms": 10.375,
+      "check_results": {
+        "started": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "expected_fault_observed": true,
+        "mode_correct": true,
+        "bounded_unlock_warning": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "owner_pid": 246,
+        "unlock_sql": "SELECT pg_advisory_unlock_shared(985001)",
+        "first_unlock": true,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 8.576
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 8.697
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 8.815
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 8.923
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 8.925
+        },
+        {
+          "event": "unlock_injected",
+          "at_ms": 9.057
+        }
+      ],
+      "error_count": 0,
+      "warnings": {
+        "runtime.owner_unlock_failed": 1
+      },
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "cancel_startup",
+      "ac": "AC-02",
+      "mode": "shared",
+      "repetition": 1,
+      "status": "pass",
+      "duration_ms": 95.25,
+      "check_results": {
+        "waits_for_owner_sql_despite_cancellation": true,
+        "no_early_unlock_or_ready": true,
+        "cancel_propagates": true,
+        "owner_cleared_and_unready": true,
+        "lock_released_after_worker": true,
+        "sql_finished_before_unlock": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "cancel_requests_accepted": [
+          true,
+          true
+        ],
+        "while_sql_gated": {
+          "task_done": false,
+          "unlock_entered": 0,
+          "ready": false,
+          "locks": []
+        },
+        "cancel_outcome": {
+          "status": "cancelled"
+        },
+        "gated_pid": 247,
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "owner_sql_gated",
+          "at_ms": 8.911
+        },
+        {
+          "event": "owner_sql_gate_released",
+          "at_ms": 92.194
+        },
+        {
+          "event": "owner_sql_completed",
+          "at_ms": 92.727
+        },
+        {
+          "event": "unlock_entered",
+          "at_ms": 93.541
+        }
+      ],
+      "error_count": 0,
+      "warnings": {},
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "cancel_shutdown",
+      "ac": "AC-02",
+      "mode": "shared",
+      "repetition": 1,
+      "status": "pass",
+      "duration_ms": 138.262,
+      "check_results": {
+        "started": true,
+        "waits_for_owner_sql_despite_cancellation": true,
+        "no_early_unlock_or_ready": true,
+        "cancel_propagates": true,
+        "owner_cleared_and_unready": true,
+        "lock_released_after_worker": true,
+        "sql_finished_before_unlock": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "cancel_requests_accepted": [
+          true,
+          true
+        ],
+        "while_sql_gated": {
+          "task_done": false,
+          "unlock_entered": 0,
+          "ready": false,
+          "locks": [
+            [
+              248,
+              "ShareLock",
+              true
+            ]
+          ]
+        },
+        "cancel_outcome": {
+          "status": "cancelled"
+        },
+        "gated_pid": 248,
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 11.559
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 11.715
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 11.816
+        },
+        {
+          "event": "owner_sql_gated",
+          "at_ms": 12.099
+        },
+        {
+          "event": "owner_sql_gate_released",
+          "at_ms": 135.442
+        },
+        {
+          "event": "owner_sql_completed",
+          "at_ms": 135.887
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 136.174
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 136.178
+        },
+        {
+          "event": "unlock_entered",
+          "at_ms": 136.543
+        }
+      ],
+      "error_count": 0,
+      "warnings": {},
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "normal",
+      "ac": "AC-01/AC-03",
+      "mode": "exclusive",
+      "repetition": 2,
+      "status": "pass",
+      "duration_ms": 20.149,
+      "check_results": {
+        "ready_owner_admits": true,
+        "matching_granted_lock": true,
+        "business_query_independent_under_one_slot": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "after_start": {
+          "ready": true,
+          "admitted": true,
+          "has_owner": true,
+          "recovered": true
+        },
+        "owner_pid": 249,
+        "pool_slots_held": 0,
+        "business_pid": 250,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [
+          250
+        ],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 12.162
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 12.17
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 12.301
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 18.73
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 18.738
+        }
+      ],
+      "error_count": 0,
+      "warnings": {},
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "contention",
+      "ac": "AC-01",
+      "mode": "exclusive",
+      "repetition": 2,
+      "status": "pass",
+      "duration_ms": 38.3,
+      "check_results": {
+        "blocked_not_ready_or_admitted": true,
+        "pool_reclaimed": true,
+        "no_app_lock": true,
+        "expected_contention_signal": true,
+        "recovered_after_blocker_release": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "while_blocked": {
+          "ready": false,
+          "admitted": false,
+          "has_owner": false,
+          "recovered": false
+        },
+        "recovery_ms": 16.001,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 26.429
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 26.437
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 26.56
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 36.879
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 36.882
+        }
+      ],
+      "error_count": 0,
+      "warnings": {
+        "runtime.readiness_unavailable": 1
+      },
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "acquire_sql_error",
+      "ac": "AC-01",
+      "mode": "exclusive",
+      "repetition": 2,
+      "status": "pass",
+      "duration_ms": 19.019,
+      "check_results": {
+        "injected_sqlstate_observed": true,
+        "unavailable_after_exception": true,
+        "pool_reclaimed": true,
+        "uncertain_lock_discarded": true,
+        "physical_backend_closed": true,
+        "reacquires_after_exception_without_external_cleanup": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "acquire": {
+          "status": "raised",
+          "error": "9h9h",
+          "sqlstate": "22012"
+        },
+        "fault_owner_pids": [
+          254
+        ],
+        "locks_after_fault": [],
+        "recovery_ms": 7.365,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 17.68
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 17.688
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 17.886
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 17.962
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 17.963
+        }
+      ],
+      "error_count": 2,
+      "warnings": {},
+      "errors": {
+        "db:22012": 1,
+        "raised:acquire:9h9h": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "heartbeat_sql_error",
+      "ac": "AC-02",
+      "mode": "exclusive",
+      "repetition": 2,
+      "status": "pass",
+      "duration_ms": 527.463,
+      "check_results": {
+        "started": true,
+        "readiness_and_admission_fenced": true,
+        "active_control_stop_requested_before_recovery": true,
+        "non_disconnect_fault_keeps_real_connection_until_discard": true,
+        "physical_backend_closed": true,
+        "same_runtime_new_owner_and_ready": true,
+        "recovery_callback_reentered": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "old_pid": 256,
+        "fault_to_unready_ms": 16.249,
+        "under_fault": {
+          "ready": false,
+          "admitted": false,
+          "has_owner": false,
+          "recovered": false
+        },
+        "recovery_ms": 498.617,
+        "after_recovery": {
+          "ready": true,
+          "admitted": true,
+          "has_owner": true,
+          "recovered": true
+        },
+        "replacement_pid": 257,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 10.202
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 10.21
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 10.369
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 11.177
+        },
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 518.554
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 518.576
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 518.695
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 526.124
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 526.126
+        }
+      ],
+      "error_count": 1,
+      "warnings": {
+        "runtime.owner_heartbeat_failed": 1
+      },
+      "errors": {
+        "db:22012": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "heartbeat_disconnect",
+      "ac": "AC-02",
+      "mode": "exclusive",
+      "repetition": 2,
+      "status": "pass",
+      "duration_ms": 1044.809,
+      "check_results": {
+        "started": true,
+        "blocker_queued": true,
+        "terminated_tracked_owner": true,
+        "readiness_and_admission_fenced": true,
+        "active_control_stop_requested_before_recovery": true,
+        "same_runtime_new_owner_and_ready": true,
+        "recovery_callback_reentered": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "old_pid": 258,
+        "fault_to_unready_ms": 493.356,
+        "under_fault": {
+          "ready": false,
+          "admitted": false,
+          "has_owner": false,
+          "recovered": false
+        },
+        "recovery_ms": 515.594,
+        "after_recovery": {
+          "ready": true,
+          "admitted": true,
+          "has_owner": true,
+          "recovered": true
+        },
+        "replacement_pid": 261,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 9.066
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 9.074
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 9.192
+        },
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 17.996
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 18.104
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 520.589
+        },
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 1028.62
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 1028.629
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 1028.782
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 1043.304
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 1043.307
+        }
+      ],
+      "error_count": 1,
+      "warnings": {
+        "runtime.owner_heartbeat_failed": 1
+      },
+      "errors": {
+        "db:57P01": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "release_sql_error",
+      "ac": "AC-03",
+      "mode": "exclusive",
+      "repetition": 2,
+      "status": "pass",
+      "duration_ms": 11.953,
+      "check_results": {
+        "started": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "expected_fault_observed": true,
+        "mode_correct": true,
+        "bounded_unlock_warning": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "owner_pid": 262,
+        "unlock_sql": "SELECT pg_advisory_unlock(985001)",
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 9.681
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 9.69
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 9.832
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 9.958
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 9.96
+        },
+        {
+          "event": "unlock_injected",
+          "at_ms": 10.128
+        }
+      ],
+      "error_count": 1,
+      "warnings": {
+        "runtime.owner_unlock_failed": 1
+      },
+      "errors": {
+        "db:22012": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "release_unconfirmed",
+      "ac": "AC-03",
+      "mode": "exclusive",
+      "repetition": 2,
+      "status": "pass",
+      "duration_ms": 10.969,
+      "check_results": {
+        "started": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "expected_fault_observed": true,
+        "mode_correct": true,
+        "bounded_unlock_warning": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "owner_pid": 263,
+        "unlock_sql": "SELECT pg_advisory_unlock(985001)",
+        "first_unlock": true,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 9.093
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 9.101
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 9.209
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 9.332
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 9.334
+        },
+        {
+          "event": "unlock_injected",
+          "at_ms": 9.474
+        }
+      ],
+      "error_count": 0,
+      "warnings": {
+        "runtime.owner_unlock_failed": 1
+      },
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "cancel_startup",
+      "ac": "AC-02",
+      "mode": "exclusive",
+      "repetition": 2,
+      "status": "pass",
+      "duration_ms": 95.719,
+      "check_results": {
+        "waits_for_owner_sql_despite_cancellation": true,
+        "no_early_unlock_or_ready": true,
+        "cancel_propagates": true,
+        "owner_cleared_and_unready": true,
+        "lock_released_after_worker": true,
+        "sql_finished_before_unlock": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "cancel_requests_accepted": [
+          true,
+          true
+        ],
+        "while_sql_gated": {
+          "task_done": false,
+          "unlock_entered": 0,
+          "ready": false,
+          "locks": []
+        },
+        "cancel_outcome": {
+          "status": "cancelled"
+        },
+        "gated_pid": 264,
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "owner_sql_gated",
+          "at_ms": 10.797
+        },
+        {
+          "event": "owner_sql_gate_released",
+          "at_ms": 93.701
+        },
+        {
+          "event": "owner_sql_completed",
+          "at_ms": 94.077
+        },
+        {
+          "event": "unlock_entered",
+          "at_ms": 94.509
+        }
+      ],
+      "error_count": 0,
+      "warnings": {},
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "cancel_shutdown",
+      "ac": "AC-02",
+      "mode": "exclusive",
+      "repetition": 2,
+      "status": "pass",
+      "duration_ms": 139.185,
+      "check_results": {
+        "started": true,
+        "waits_for_owner_sql_despite_cancellation": true,
+        "no_early_unlock_or_ready": true,
+        "cancel_propagates": true,
+        "owner_cleared_and_unready": true,
+        "lock_released_after_worker": true,
+        "sql_finished_before_unlock": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "cancel_requests_accepted": [
+          true,
+          true
+        ],
+        "while_sql_gated": {
+          "task_done": false,
+          "unlock_entered": 0,
+          "ready": false,
+          "locks": [
+            [
+              265,
+              "ExclusiveLock",
+              true
+            ]
+          ]
+        },
+        "cancel_outcome": {
+          "status": "cancelled"
+        },
+        "gated_pid": 265,
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 11.938
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 11.946
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 12.063
+        },
+        {
+          "event": "owner_sql_gated",
+          "at_ms": 12.366
+        },
+        {
+          "event": "owner_sql_gate_released",
+          "at_ms": 135.612
+        },
+        {
+          "event": "owner_sql_completed",
+          "at_ms": 136.273
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 137.05
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 137.064
+        },
+        {
+          "event": "unlock_entered",
+          "at_ms": 137.623
+        }
+      ],
+      "error_count": 0,
+      "warnings": {},
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "normal",
+      "ac": "AC-01/AC-03",
+      "mode": "shared",
+      "repetition": 2,
+      "status": "pass",
+      "duration_ms": 25.613,
+      "check_results": {
+        "ready_owner_admits": true,
+        "matching_granted_lock": true,
+        "business_query_independent_under_one_slot": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "after_start": {
+          "ready": true,
+          "admitted": true,
+          "has_owner": true,
+          "recovered": true
+        },
+        "owner_pid": 266,
+        "pool_slots_held": 0,
+        "business_pid": 267,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [
+          267
+        ],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 14.001
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 14.374
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 14.583
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 23.788
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 23.797
+        }
+      ],
+      "error_count": 0,
+      "warnings": {},
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "contention",
+      "ac": "AC-01",
+      "mode": "shared",
+      "repetition": 2,
+      "status": "pass",
+      "duration_ms": 35.955,
+      "check_results": {
+        "blocked_not_ready_or_admitted": true,
+        "pool_reclaimed": true,
+        "no_app_lock": true,
+        "expected_contention_signal": true,
+        "recovered_after_blocker_release": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "while_blocked": {
+          "ready": false,
+          "admitted": false,
+          "has_owner": false,
+          "recovered": false
+        },
+        "recovery_ms": 16.473,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 23.637
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 23.727
+        },
+        {
+          "event": "distributed_stub",
+          "at_ms": 23.729
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 23.8
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 34.468
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 34.471
+        }
+      ],
+      "error_count": 0,
+      "warnings": {
+        "runtime.readiness_unavailable": 1
+      },
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "acquire_sql_error",
+      "ac": "AC-01",
+      "mode": "shared",
+      "repetition": 2,
+      "status": "pass",
+      "duration_ms": 21.557,
+      "check_results": {
+        "injected_sqlstate_observed": true,
+        "unavailable_after_exception": true,
+        "pool_reclaimed": true,
+        "uncertain_lock_discarded": true,
+        "physical_backend_closed": true,
+        "reacquires_after_exception_without_external_cleanup": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "acquire": {
+          "status": "raised",
+          "error": "9h9h",
+          "sqlstate": "22012"
+        },
+        "fault_owner_pids": [
+          271
+        ],
+        "locks_after_fault": [],
+        "recovery_ms": 8.291,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 20.105
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 20.324
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 20.405
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 20.477
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 20.48
+        }
+      ],
+      "error_count": 2,
+      "warnings": {},
+      "errors": {
+        "db:22012": 1,
+        "raised:acquire:9h9h": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "heartbeat_sql_error",
+      "ac": "AC-02",
+      "mode": "shared",
+      "repetition": 2,
+      "status": "pass",
+      "duration_ms": 524.409,
+      "check_results": {
+        "started": true,
+        "readiness_and_admission_fenced": true,
+        "active_control_stop_requested_before_recovery": true,
+        "non_disconnect_fault_keeps_real_connection_until_discard": true,
+        "physical_backend_closed": true,
+        "same_runtime_new_owner_and_ready": true,
+        "recovery_callback_reentered": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "old_pid": 273,
+        "fault_to_unready_ms": 16.246,
+        "under_fault": {
+          "ready": false,
+          "admitted": false,
+          "has_owner": false,
+          "recovered": false
+        },
+        "recovery_ms": 497.149,
+        "after_recovery": {
+          "ready": true,
+          "admitted": true,
+          "has_owner": true,
+          "recovered": true
+        },
+        "replacement_pid": 274,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 8.987
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 9.101
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 9.174
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 9.887
+        },
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 517.941
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 518.031
+        },
+        {
+          "event": "distributed_stub",
+          "at_ms": 518.032
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 518.102
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 523.346
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 523.349
+        }
+      ],
+      "error_count": 1,
+      "warnings": {
+        "runtime.owner_heartbeat_failed": 1
+      },
+      "errors": {
+        "db:22012": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "heartbeat_disconnect",
+      "ac": "AC-02",
+      "mode": "shared",
+      "repetition": 2,
+      "status": "pass",
+      "duration_ms": 1039.798,
+      "check_results": {
+        "started": true,
+        "blocker_queued": true,
+        "terminated_tracked_owner": true,
+        "readiness_and_admission_fenced": true,
+        "active_control_stop_requested_before_recovery": true,
+        "same_runtime_new_owner_and_ready": true,
+        "recovery_callback_reentered": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "old_pid": 275,
+        "fault_to_unready_ms": 496.481,
+        "under_fault": {
+          "ready": false,
+          "admitted": false,
+          "has_owner": false,
+          "recovered": false
+        },
+        "recovery_ms": 511.016,
+        "after_recovery": {
+          "ready": true,
+          "admitted": true,
+          "has_owner": true,
+          "recovered": true
+        },
+        "replacement_pid": 277,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 9.142
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 9.247
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 9.325
+        },
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 14.718
+        },
+        {
+          "event": "distributed_stub",
+          "at_ms": 14.862
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 14.972
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 516.456
+        },
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 1025.561
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 1025.687
+        },
+        {
+          "event": "distributed_stub",
+          "at_ms": 1025.692
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 1025.78
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 1038.285
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 1038.288
+        }
+      ],
+      "error_count": 1,
+      "warnings": {
+        "runtime.owner_heartbeat_failed": 1
+      },
+      "errors": {
+        "db:57P01": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "release_sql_error",
+      "ac": "AC-03",
+      "mode": "shared",
+      "repetition": 2,
+      "status": "pass",
+      "duration_ms": 12.016,
+      "check_results": {
+        "started": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "expected_fault_observed": true,
+        "mode_correct": true,
+        "bounded_unlock_warning": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "owner_pid": 278,
+        "unlock_sql": "SELECT pg_advisory_unlock_shared(985001)",
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 10.162
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 10.3
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 10.377
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 10.499
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 10.501
+        },
+        {
+          "event": "unlock_injected",
+          "at_ms": 10.653
+        }
+      ],
+      "error_count": 1,
+      "warnings": {
+        "runtime.owner_unlock_failed": 1
+      },
+      "errors": {
+        "db:22012": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "release_unconfirmed",
+      "ac": "AC-03",
+      "mode": "shared",
+      "repetition": 2,
+      "status": "pass",
+      "duration_ms": 13.261,
+      "check_results": {
+        "started": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "expected_fault_observed": true,
+        "mode_correct": true,
+        "bounded_unlock_warning": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "owner_pid": 279,
+        "unlock_sql": "SELECT pg_advisory_unlock_shared(985001)",
+        "first_unlock": true,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 10.115
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 10.298
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 10.488
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 10.62
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 10.622
+        },
+        {
+          "event": "unlock_injected",
+          "at_ms": 10.885
+        }
+      ],
+      "error_count": 0,
+      "warnings": {
+        "runtime.owner_unlock_failed": 1
+      },
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "cancel_startup",
+      "ac": "AC-02",
+      "mode": "shared",
+      "repetition": 2,
+      "status": "pass",
+      "duration_ms": 101.763,
+      "check_results": {
+        "waits_for_owner_sql_despite_cancellation": true,
+        "no_early_unlock_or_ready": true,
+        "cancel_propagates": true,
+        "owner_cleared_and_unready": true,
+        "lock_released_after_worker": true,
+        "sql_finished_before_unlock": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "cancel_requests_accepted": [
+          true,
+          true
+        ],
+        "while_sql_gated": {
+          "task_done": false,
+          "unlock_entered": 0,
+          "ready": false,
+          "locks": []
+        },
+        "cancel_outcome": {
+          "status": "cancelled"
+        },
+        "gated_pid": 280,
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "owner_sql_gated",
+          "at_ms": 13.73
+        },
+        {
+          "event": "owner_sql_gate_released",
+          "at_ms": 96.321
+        },
+        {
+          "event": "owner_sql_completed",
+          "at_ms": 96.713
+        },
+        {
+          "event": "unlock_entered",
+          "at_ms": 97.151
+        }
+      ],
+      "error_count": 0,
+      "warnings": {},
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "cancel_shutdown",
+      "ac": "AC-02",
+      "mode": "shared",
+      "repetition": 2,
+      "status": "pass",
+      "duration_ms": 140.419,
+      "check_results": {
+        "started": true,
+        "waits_for_owner_sql_despite_cancellation": true,
+        "no_early_unlock_or_ready": true,
+        "cancel_propagates": true,
+        "owner_cleared_and_unready": true,
+        "lock_released_after_worker": true,
+        "sql_finished_before_unlock": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "cancel_requests_accepted": [
+          true,
+          true
+        ],
+        "while_sql_gated": {
+          "task_done": false,
+          "unlock_entered": 0,
+          "ready": false,
+          "locks": [
+            [
+              281,
+              "ShareLock",
+              true
+            ]
+          ]
+        },
+        "cancel_outcome": {
+          "status": "cancelled"
+        },
+        "gated_pid": 281,
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 13.765
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 13.882
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 13.962
+        },
+        {
+          "event": "owner_sql_gated",
+          "at_ms": 14.225
+        },
+        {
+          "event": "owner_sql_gate_released",
+          "at_ms": 137.921
+        },
+        {
+          "event": "owner_sql_completed",
+          "at_ms": 138.384
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 138.744
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 138.75
+        },
+        {
+          "event": "unlock_entered",
+          "at_ms": 138.99
+        }
+      ],
+      "error_count": 0,
+      "warnings": {},
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "normal",
+      "ac": "AC-01/AC-03",
+      "mode": "exclusive",
+      "repetition": 3,
+      "status": "pass",
+      "duration_ms": 17.506,
+      "check_results": {
+        "ready_owner_admits": true,
+        "matching_granted_lock": true,
+        "business_query_independent_under_one_slot": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "after_start": {
+          "ready": true,
+          "admitted": true,
+          "has_owner": true,
+          "recovered": true
+        },
+        "owner_pid": 282,
+        "pool_slots_held": 0,
+        "business_pid": 283,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [
+          283
+        ],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 10.45
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 10.457
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 10.602
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 16.277
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 16.283
+        }
+      ],
+      "error_count": 0,
+      "warnings": {},
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "contention",
+      "ac": "AC-01",
+      "mode": "exclusive",
+      "repetition": 3,
+      "status": "pass",
+      "duration_ms": 47.19,
+      "check_results": {
+        "blocked_not_ready_or_admitted": true,
+        "pool_reclaimed": true,
+        "no_app_lock": true,
+        "expected_contention_signal": true,
+        "recovered_after_blocker_release": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "while_blocked": {
+          "ready": false,
+          "admitted": false,
+          "has_owner": false,
+          "recovered": false
+        },
+        "recovery_ms": 31.301,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 42.855
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 42.863
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 42.954
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 46.234
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 46.236
+        }
+      ],
+      "error_count": 0,
+      "warnings": {
+        "runtime.readiness_unavailable": 1
+      },
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "acquire_sql_error",
+      "ac": "AC-01",
+      "mode": "exclusive",
+      "repetition": 3,
+      "status": "pass",
+      "duration_ms": 18.338,
+      "check_results": {
+        "injected_sqlstate_observed": true,
+        "unavailable_after_exception": true,
+        "pool_reclaimed": true,
+        "uncertain_lock_discarded": true,
+        "physical_backend_closed": true,
+        "reacquires_after_exception_without_external_cleanup": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "acquire": {
+          "status": "raised",
+          "error": "9h9h",
+          "sqlstate": "22012"
+        },
+        "fault_owner_pids": [
+          287
+        ],
+        "locks_after_fault": [],
+        "recovery_ms": 5.565,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 17.256
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 17.263
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 17.363
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 17.428
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 17.43
+        }
+      ],
+      "error_count": 2,
+      "warnings": {},
+      "errors": {
+        "db:22012": 1,
+        "raised:acquire:9h9h": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "heartbeat_sql_error",
+      "ac": "AC-02",
+      "mode": "exclusive",
+      "repetition": 3,
+      "status": "pass",
+      "duration_ms": 526.014,
+      "check_results": {
+        "started": true,
+        "readiness_and_admission_fenced": true,
+        "active_control_stop_requested_before_recovery": true,
+        "non_disconnect_fault_keeps_real_connection_until_discard": true,
+        "physical_backend_closed": true,
+        "same_runtime_new_owner_and_ready": true,
+        "recovery_callback_reentered": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "old_pid": 289,
+        "fault_to_unready_ms": 16.245,
+        "under_fault": {
+          "ready": false,
+          "admitted": false,
+          "has_owner": false,
+          "recovered": false
+        },
+        "recovery_ms": 497.148,
+        "after_recovery": {
+          "ready": true,
+          "admitted": true,
+          "has_owner": true,
+          "recovered": true
+        },
+        "replacement_pid": 290,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 10.183
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 10.19
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 10.322
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 11.054
+        },
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 519.109
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 519.122
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 519.312
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 524.616
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 524.619
+        }
+      ],
+      "error_count": 1,
+      "warnings": {
+        "runtime.owner_heartbeat_failed": 1
+      },
+      "errors": {
+        "db:22012": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "heartbeat_disconnect",
+      "ac": "AC-02",
+      "mode": "exclusive",
+      "repetition": 3,
+      "status": "pass",
+      "duration_ms": 1040.56,
+      "check_results": {
+        "started": true,
+        "blocker_queued": true,
+        "terminated_tracked_owner": true,
+        "readiness_and_admission_fenced": true,
+        "active_control_stop_requested_before_recovery": true,
+        "same_runtime_new_owner_and_ready": true,
+        "recovery_callback_reentered": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "old_pid": 291,
+        "fault_to_unready_ms": 489.154,
+        "under_fault": {
+          "ready": false,
+          "admitted": false,
+          "has_owner": false,
+          "recovered": false
+        },
+        "recovery_ms": 516.663,
+        "after_recovery": {
+          "ready": true,
+          "admitted": true,
+          "has_owner": true,
+          "recovered": true
+        },
+        "replacement_pid": 293,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 11.687
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 11.694
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 11.851
+        },
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 17.404
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 17.493
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 518.967
+        },
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 1028.628
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 1028.635
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 1028.792
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 1039.1
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 1039.104
+        }
+      ],
+      "error_count": 1,
+      "warnings": {
+        "runtime.owner_heartbeat_failed": 1
+      },
+      "errors": {
+        "db:57P01": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "release_sql_error",
+      "ac": "AC-03",
+      "mode": "exclusive",
+      "repetition": 3,
+      "status": "pass",
+      "duration_ms": 11.901,
+      "check_results": {
+        "started": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "expected_fault_observed": true,
+        "mode_correct": true,
+        "bounded_unlock_warning": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "owner_pid": 294,
+        "unlock_sql": "SELECT pg_advisory_unlock(985001)",
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 10.246
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 10.254
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 10.352
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 10.464
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 10.466
+        },
+        {
+          "event": "unlock_injected",
+          "at_ms": 10.599
+        }
+      ],
+      "error_count": 1,
+      "warnings": {
+        "runtime.owner_unlock_failed": 1
+      },
+      "errors": {
+        "db:22012": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "release_unconfirmed",
+      "ac": "AC-03",
+      "mode": "exclusive",
+      "repetition": 3,
+      "status": "pass",
+      "duration_ms": 11.828,
+      "check_results": {
+        "started": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "expected_fault_observed": true,
+        "mode_correct": true,
+        "bounded_unlock_warning": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "owner_pid": 295,
+        "unlock_sql": "SELECT pg_advisory_unlock(985001)",
+        "first_unlock": true,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 9.567
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 9.575
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 9.735
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 9.862
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 9.864
+        },
+        {
+          "event": "unlock_injected",
+          "at_ms": 9.999
+        }
+      ],
+      "error_count": 0,
+      "warnings": {
+        "runtime.owner_unlock_failed": 1
+      },
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "cancel_startup",
+      "ac": "AC-02",
+      "mode": "exclusive",
+      "repetition": 3,
+      "status": "pass",
+      "duration_ms": 93.865,
+      "check_results": {
+        "waits_for_owner_sql_despite_cancellation": true,
+        "no_early_unlock_or_ready": true,
+        "cancel_propagates": true,
+        "owner_cleared_and_unready": true,
+        "lock_released_after_worker": true,
+        "sql_finished_before_unlock": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "cancel_requests_accepted": [
+          true,
+          true
+        ],
+        "while_sql_gated": {
+          "task_done": false,
+          "unlock_entered": 0,
+          "ready": false,
+          "locks": []
+        },
+        "cancel_outcome": {
+          "status": "cancelled"
+        },
+        "gated_pid": 296,
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "owner_sql_gated",
+          "at_ms": 8.922
+        },
+        {
+          "event": "owner_sql_gate_released",
+          "at_ms": 91.604
+        },
+        {
+          "event": "owner_sql_completed",
+          "at_ms": 92.015
+        },
+        {
+          "event": "unlock_entered",
+          "at_ms": 92.474
+        }
+      ],
+      "error_count": 0,
+      "warnings": {},
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "cancel_shutdown",
+      "ac": "AC-02",
+      "mode": "exclusive",
+      "repetition": 3,
+      "status": "pass",
+      "duration_ms": 136.099,
+      "check_results": {
+        "started": true,
+        "waits_for_owner_sql_despite_cancellation": true,
+        "no_early_unlock_or_ready": true,
+        "cancel_propagates": true,
+        "owner_cleared_and_unready": true,
+        "lock_released_after_worker": true,
+        "sql_finished_before_unlock": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "cancel_requests_accepted": [
+          true,
+          true
+        ],
+        "while_sql_gated": {
+          "task_done": false,
+          "unlock_entered": 0,
+          "ready": false,
+          "locks": [
+            [
+              297,
+              "ExclusiveLock",
+              true
+            ]
+          ]
+        },
+        "cancel_outcome": {
+          "status": "cancelled"
+        },
+        "gated_pid": 297,
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 9.509
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 9.516
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 9.615
+        },
+        {
+          "event": "owner_sql_gated",
+          "at_ms": 9.866
+        },
+        {
+          "event": "owner_sql_gate_released",
+          "at_ms": 134.097
+        },
+        {
+          "event": "owner_sql_completed",
+          "at_ms": 134.436
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 134.682
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 134.687
+        },
+        {
+          "event": "unlock_entered",
+          "at_ms": 134.877
+        }
+      ],
+      "error_count": 0,
+      "warnings": {},
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "normal",
+      "ac": "AC-01/AC-03",
+      "mode": "shared",
+      "repetition": 3,
+      "status": "pass",
+      "duration_ms": 16.911,
+      "check_results": {
+        "ready_owner_admits": true,
+        "matching_granted_lock": true,
+        "business_query_independent_under_one_slot": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "after_start": {
+          "ready": true,
+          "admitted": true,
+          "has_owner": true,
+          "recovered": true
+        },
+        "owner_pid": 298,
+        "pool_slots_held": 0,
+        "business_pid": 299,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [
+          299
+        ],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 9.25
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 9.355
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 9.429
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 15.546
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 15.553
+        }
+      ],
+      "error_count": 0,
+      "warnings": {},
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "contention",
+      "ac": "AC-01",
+      "mode": "shared",
+      "repetition": 3,
+      "status": "pass",
+      "duration_ms": 35.098,
+      "check_results": {
+        "blocked_not_ready_or_admitted": true,
+        "pool_reclaimed": true,
+        "no_app_lock": true,
+        "expected_contention_signal": true,
+        "recovered_after_blocker_release": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "while_blocked": {
+          "ready": false,
+          "admitted": false,
+          "has_owner": false,
+          "recovered": false
+        },
+        "recovery_ms": 16.207,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 23.313
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 23.416
+        },
+        {
+          "event": "distributed_stub",
+          "at_ms": 23.419
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 23.503
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 33.862
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 33.864
+        }
+      ],
+      "error_count": 0,
+      "warnings": {
+        "runtime.readiness_unavailable": 1
+      },
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "acquire_sql_error",
+      "ac": "AC-01",
+      "mode": "shared",
+      "repetition": 3,
+      "status": "pass",
+      "duration_ms": 15.829,
+      "check_results": {
+        "injected_sqlstate_observed": true,
+        "unavailable_after_exception": true,
+        "pool_reclaimed": true,
+        "uncertain_lock_discarded": true,
+        "physical_backend_closed": true,
+        "reacquires_after_exception_without_external_cleanup": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "acquire": {
+          "status": "raised",
+          "error": "9h9h",
+          "sqlstate": "22012"
+        },
+        "fault_owner_pids": [
+          303
+        ],
+        "locks_after_fault": [],
+        "recovery_ms": 5.315,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 14.735
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 14.835
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 14.914
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 14.978
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 14.98
+        }
+      ],
+      "error_count": 2,
+      "warnings": {},
+      "errors": {
+        "db:22012": 1,
+        "raised:acquire:9h9h": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "heartbeat_sql_error",
+      "ac": "AC-02",
+      "mode": "shared",
+      "repetition": 3,
+      "status": "pass",
+      "duration_ms": 531.392,
+      "check_results": {
+        "started": true,
+        "readiness_and_admission_fenced": true,
+        "active_control_stop_requested_before_recovery": true,
+        "non_disconnect_fault_keeps_real_connection_until_discard": true,
+        "physical_backend_closed": true,
+        "same_runtime_new_owner_and_ready": true,
+        "recovery_callback_reentered": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "old_pid": 305,
+        "fault_to_unready_ms": 16.271,
+        "under_fault": {
+          "ready": false,
+          "admitted": false,
+          "has_owner": false,
+          "recovered": false
+        },
+        "recovery_ms": 502.722,
+        "after_recovery": {
+          "ready": true,
+          "admitted": true,
+          "has_owner": true,
+          "recovered": true
+        },
+        "replacement_pid": 306,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 9.935
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 10.047
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 10.121
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 10.849
+        },
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 519.141
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 519.258
+        },
+        {
+          "event": "distributed_stub",
+          "at_ms": 519.259
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 519.319
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 529.849
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 529.851
+        }
+      ],
+      "error_count": 1,
+      "warnings": {
+        "runtime.owner_heartbeat_failed": 1
+      },
+      "errors": {
+        "db:22012": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "heartbeat_disconnect",
+      "ac": "AC-02",
+      "mode": "shared",
+      "repetition": 3,
+      "status": "pass",
+      "duration_ms": 1040.745,
+      "check_results": {
+        "started": true,
+        "blocker_queued": true,
+        "terminated_tracked_owner": true,
+        "readiness_and_admission_fenced": true,
+        "active_control_stop_requested_before_recovery": true,
+        "same_runtime_new_owner_and_ready": true,
+        "recovery_callback_reentered": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "old_pid": 307,
+        "fault_to_unready_ms": 493.743,
+        "under_fault": {
+          "ready": false,
+          "admitted": false,
+          "has_owner": false,
+          "recovered": false
+        },
+        "recovery_ms": 512.939,
+        "after_recovery": {
+          "ready": true,
+          "admitted": true,
+          "has_owner": true,
+          "recovered": true
+        },
+        "replacement_pid": 309,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 9.286
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 9.394
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 9.469
+        },
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 15.852
+        },
+        {
+          "event": "distributed_stub",
+          "at_ms": 15.953
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 16.032
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 517.761
+        },
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 1024.855
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 1024.946
+        },
+        {
+          "event": "distributed_stub",
+          "at_ms": 1024.948
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 1025.017
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 1039.358
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 1039.366
+        }
+      ],
+      "error_count": 1,
+      "warnings": {
+        "runtime.owner_heartbeat_failed": 1
+      },
+      "errors": {
+        "db:57P01": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "release_sql_error",
+      "ac": "AC-03",
+      "mode": "shared",
+      "repetition": 3,
+      "status": "pass",
+      "duration_ms": 12.717,
+      "check_results": {
+        "started": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "expected_fault_observed": true,
+        "mode_correct": true,
+        "bounded_unlock_warning": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "owner_pid": 310,
+        "unlock_sql": "SELECT pg_advisory_unlock_shared(985001)",
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 9.069
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 9.245
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 9.353
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 9.479
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 9.482
+        },
+        {
+          "event": "unlock_injected",
+          "at_ms": 9.789
+        }
+      ],
+      "error_count": 1,
+      "warnings": {
+        "runtime.owner_unlock_failed": 1
+      },
+      "errors": {
+        "db:22012": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "release_unconfirmed",
+      "ac": "AC-03",
+      "mode": "shared",
+      "repetition": 3,
+      "status": "pass",
+      "duration_ms": 11.055,
+      "check_results": {
+        "started": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "expected_fault_observed": true,
+        "mode_correct": true,
+        "bounded_unlock_warning": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "owner_pid": 311,
+        "unlock_sql": "SELECT pg_advisory_unlock_shared(985001)",
+        "first_unlock": true,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 8.927
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 9.109
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 9.225
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 9.339
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 9.341
+        },
+        {
+          "event": "unlock_injected",
+          "at_ms": 9.489
+        }
+      ],
+      "error_count": 0,
+      "warnings": {
+        "runtime.owner_unlock_failed": 1
+      },
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "cancel_startup",
+      "ac": "AC-02",
+      "mode": "shared",
+      "repetition": 3,
+      "status": "pass",
+      "duration_ms": 93.361,
+      "check_results": {
+        "waits_for_owner_sql_despite_cancellation": true,
+        "no_early_unlock_or_ready": true,
+        "cancel_propagates": true,
+        "owner_cleared_and_unready": true,
+        "lock_released_after_worker": true,
+        "sql_finished_before_unlock": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "cancel_requests_accepted": [
+          true,
+          true
+        ],
+        "while_sql_gated": {
+          "task_done": false,
+          "unlock_entered": 0,
+          "ready": false,
+          "locks": []
+        },
+        "cancel_outcome": {
+          "status": "cancelled"
+        },
+        "gated_pid": 312,
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "owner_sql_gated",
+          "at_ms": 9.229
+        },
+        {
+          "event": "owner_sql_gate_released",
+          "at_ms": 91.312
+        },
+        {
+          "event": "owner_sql_completed",
+          "at_ms": 91.736
+        },
+        {
+          "event": "unlock_entered",
+          "at_ms": 92.215
+        }
+      ],
+      "error_count": 0,
+      "warnings": {},
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "cancel_shutdown",
+      "ac": "AC-02",
+      "mode": "shared",
+      "repetition": 3,
+      "status": "pass",
+      "duration_ms": 134.76,
+      "check_results": {
+        "started": true,
+        "waits_for_owner_sql_despite_cancellation": true,
+        "no_early_unlock_or_ready": true,
+        "cancel_propagates": true,
+        "owner_cleared_and_unready": true,
+        "lock_released_after_worker": true,
+        "sql_finished_before_unlock": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "cancel_requests_accepted": [
+          true,
+          true
+        ],
+        "while_sql_gated": {
+          "task_done": false,
+          "unlock_entered": 0,
+          "ready": false,
+          "locks": [
+            [
+              313,
+              "ShareLock",
+              true
+            ]
+          ]
+        },
+        "cancel_outcome": {
+          "status": "cancelled"
+        },
+        "gated_pid": 313,
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 8.739
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 8.856
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 8.961
+        },
+        {
+          "event": "owner_sql_gated",
+          "at_ms": 9.217
+        },
+        {
+          "event": "owner_sql_gate_released",
+          "at_ms": 132.525
+        },
+        {
+          "event": "owner_sql_completed",
+          "at_ms": 132.843
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 133.08
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 133.084
+        },
+        {
+          "event": "unlock_entered",
+          "at_ms": 133.265
+        }
+      ],
+      "error_count": 0,
+      "warnings": {},
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "normal",
+      "ac": "AC-01/AC-03",
+      "mode": "exclusive",
+      "repetition": 4,
+      "status": "pass",
+      "duration_ms": 16.398,
+      "check_results": {
+        "ready_owner_admits": true,
+        "matching_granted_lock": true,
+        "business_query_independent_under_one_slot": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "after_start": {
+          "ready": true,
+          "admitted": true,
+          "has_owner": true,
+          "recovered": true
+        },
+        "owner_pid": 314,
+        "pool_slots_held": 0,
+        "business_pid": 315,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [
+          315
+        ],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 9.544
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 9.551
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 9.66
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 15.194
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 15.199
+        }
+      ],
+      "error_count": 0,
+      "warnings": {},
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "contention",
+      "ac": "AC-01",
+      "mode": "exclusive",
+      "repetition": 4,
+      "status": "pass",
+      "duration_ms": 40.894,
+      "check_results": {
+        "blocked_not_ready_or_admitted": true,
+        "pool_reclaimed": true,
+        "no_app_lock": true,
+        "expected_contention_signal": true,
+        "recovered_after_blocker_release": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "while_blocked": {
+          "ready": false,
+          "admitted": false,
+          "has_owner": false,
+          "recovered": false
+        },
+        "recovery_ms": 15.734,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 33.438
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 33.447
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 33.588
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 39.811
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 39.813
+        }
+      ],
+      "error_count": 0,
+      "warnings": {
+        "runtime.readiness_unavailable": 1
+      },
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "acquire_sql_error",
+      "ac": "AC-01",
+      "mode": "exclusive",
+      "repetition": 4,
+      "status": "pass",
+      "duration_ms": 19.817,
+      "check_results": {
+        "injected_sqlstate_observed": true,
+        "unavailable_after_exception": true,
+        "pool_reclaimed": true,
+        "uncertain_lock_discarded": true,
+        "physical_backend_closed": true,
+        "reacquires_after_exception_without_external_cleanup": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "acquire": {
+          "status": "raised",
+          "error": "9h9h",
+          "sqlstate": "22012"
+        },
+        "fault_owner_pids": [
+          319
+        ],
+        "locks_after_fault": [],
+        "recovery_ms": 5.937,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 18.685
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 18.692
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 18.797
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 18.865
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 18.867
+        }
+      ],
+      "error_count": 2,
+      "warnings": {},
+      "errors": {
+        "db:22012": 1,
+        "raised:acquire:9h9h": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "heartbeat_sql_error",
+      "ac": "AC-02",
+      "mode": "exclusive",
+      "repetition": 4,
+      "status": "pass",
+      "duration_ms": 528.614,
+      "check_results": {
+        "started": true,
+        "readiness_and_admission_fenced": true,
+        "active_control_stop_requested_before_recovery": true,
+        "non_disconnect_fault_keeps_real_connection_until_discard": true,
+        "physical_backend_closed": true,
+        "same_runtime_new_owner_and_ready": true,
+        "recovery_callback_reentered": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "old_pid": 321,
+        "fault_to_unready_ms": 15.454,
+        "under_fault": {
+          "ready": false,
+          "admitted": false,
+          "has_owner": false,
+          "recovered": false
+        },
+        "recovery_ms": 495.935,
+        "after_recovery": {
+          "ready": true,
+          "admitted": true,
+          "has_owner": true,
+          "recovered": true
+        },
+        "replacement_pid": 322,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 14.987
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 14.996
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 15.164
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 16.145
+        },
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 524.968
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 524.976
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 525.077
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 527.303
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 527.304
+        }
+      ],
+      "error_count": 1,
+      "warnings": {
+        "runtime.owner_heartbeat_failed": 1
+      },
+      "errors": {
+        "db:22012": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "heartbeat_disconnect",
+      "ac": "AC-02",
+      "mode": "exclusive",
+      "repetition": 4,
+      "status": "pass",
+      "duration_ms": 1034.632,
+      "check_results": {
+        "started": true,
+        "blocker_queued": true,
+        "terminated_tracked_owner": true,
+        "readiness_and_admission_fenced": true,
+        "active_control_stop_requested_before_recovery": true,
+        "same_runtime_new_owner_and_ready": true,
+        "recovery_callback_reentered": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "old_pid": 323,
+        "fault_to_unready_ms": 488.84,
+        "under_fault": {
+          "ready": false,
+          "admitted": false,
+          "has_owner": false,
+          "recovered": false
+        },
+        "recovery_ms": 512.221,
+        "after_recovery": {
+          "ready": true,
+          "admitted": true,
+          "has_owner": true,
+          "recovered": true
+        },
+        "replacement_pid": 325,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 8.99
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 8.997
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 9.184
+        },
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 15.495
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 15.607
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 517.013
+        },
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 1024.257
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 1024.265
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 1024.353
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 1031.851
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 1031.857
+        }
+      ],
+      "error_count": 1,
+      "warnings": {
+        "runtime.owner_heartbeat_failed": 1
+      },
+      "errors": {
+        "db:57P01": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "release_sql_error",
+      "ac": "AC-03",
+      "mode": "exclusive",
+      "repetition": 4,
+      "status": "pass",
+      "duration_ms": 15.311,
+      "check_results": {
+        "started": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "expected_fault_observed": true,
+        "mode_correct": true,
+        "bounded_unlock_warning": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "owner_pid": 326,
+        "unlock_sql": "SELECT pg_advisory_unlock(985001)",
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 13.599
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 13.608
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 13.754
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 13.887
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 13.89
+        },
+        {
+          "event": "unlock_injected",
+          "at_ms": 14.051
+        }
+      ],
+      "error_count": 1,
+      "warnings": {
+        "runtime.owner_unlock_failed": 1
+      },
+      "errors": {
+        "db:22012": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "release_unconfirmed",
+      "ac": "AC-03",
+      "mode": "exclusive",
+      "repetition": 4,
+      "status": "pass",
+      "duration_ms": 17.327,
+      "check_results": {
+        "started": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "expected_fault_observed": true,
+        "mode_correct": true,
+        "bounded_unlock_warning": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "owner_pid": 327,
+        "unlock_sql": "SELECT pg_advisory_unlock(985001)",
+        "first_unlock": true,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 15.366
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 15.374
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 15.519
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 15.653
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 15.655
+        },
+        {
+          "event": "unlock_injected",
+          "at_ms": 15.827
+        }
+      ],
+      "error_count": 0,
+      "warnings": {
+        "runtime.owner_unlock_failed": 1
+      },
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "cancel_startup",
+      "ac": "AC-02",
+      "mode": "exclusive",
+      "repetition": 4,
+      "status": "pass",
+      "duration_ms": 92.759,
+      "check_results": {
+        "waits_for_owner_sql_despite_cancellation": true,
+        "no_early_unlock_or_ready": true,
+        "cancel_propagates": true,
+        "owner_cleared_and_unready": true,
+        "lock_released_after_worker": true,
+        "sql_finished_before_unlock": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "cancel_requests_accepted": [
+          true,
+          true
+        ],
+        "while_sql_gated": {
+          "task_done": false,
+          "unlock_entered": 0,
+          "ready": false,
+          "locks": []
+        },
+        "cancel_outcome": {
+          "status": "cancelled"
+        },
+        "gated_pid": 328,
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "owner_sql_gated",
+          "at_ms": 8.599
+        },
+        {
+          "event": "owner_sql_gate_released",
+          "at_ms": 90.68
+        },
+        {
+          "event": "owner_sql_completed",
+          "at_ms": 91.104
+        },
+        {
+          "event": "unlock_entered",
+          "at_ms": 91.571
+        }
+      ],
+      "error_count": 0,
+      "warnings": {},
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "cancel_shutdown",
+      "ac": "AC-02",
+      "mode": "exclusive",
+      "repetition": 4,
+      "status": "pass",
+      "duration_ms": 136.031,
+      "check_results": {
+        "started": true,
+        "waits_for_owner_sql_despite_cancellation": true,
+        "no_early_unlock_or_ready": true,
+        "cancel_propagates": true,
+        "owner_cleared_and_unready": true,
+        "lock_released_after_worker": true,
+        "sql_finished_before_unlock": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "cancel_requests_accepted": [
+          true,
+          true
+        ],
+        "while_sql_gated": {
+          "task_done": false,
+          "unlock_entered": 0,
+          "ready": false,
+          "locks": [
+            [
+              329,
+              "ExclusiveLock",
+              true
+            ]
+          ]
+        },
+        "cancel_outcome": {
+          "status": "cancelled"
+        },
+        "gated_pid": 329,
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 8.961
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 8.969
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 9.08
+        },
+        {
+          "event": "owner_sql_gated",
+          "at_ms": 9.376
+        },
+        {
+          "event": "owner_sql_gate_released",
+          "at_ms": 132.899
+        },
+        {
+          "event": "owner_sql_completed",
+          "at_ms": 133.321
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 133.594
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 133.598
+        },
+        {
+          "event": "unlock_entered",
+          "at_ms": 133.8
+        }
+      ],
+      "error_count": 0,
+      "warnings": {},
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "normal",
+      "ac": "AC-01/AC-03",
+      "mode": "shared",
+      "repetition": 4,
+      "status": "pass",
+      "duration_ms": 17.477,
+      "check_results": {
+        "ready_owner_admits": true,
+        "matching_granted_lock": true,
+        "business_query_independent_under_one_slot": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "after_start": {
+          "ready": true,
+          "admitted": true,
+          "has_owner": true,
+          "recovered": true
+        },
+        "owner_pid": 330,
+        "pool_slots_held": 0,
+        "business_pid": 331,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [
+          331
+        ],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 9.243
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 9.379
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 9.458
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 15.802
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 15.809
+        }
+      ],
+      "error_count": 0,
+      "warnings": {},
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "contention",
+      "ac": "AC-01",
+      "mode": "shared",
+      "repetition": 4,
+      "status": "pass",
+      "duration_ms": 33.709,
+      "check_results": {
+        "blocked_not_ready_or_admitted": true,
+        "pool_reclaimed": true,
+        "no_app_lock": true,
+        "expected_contention_signal": true,
+        "recovered_after_blocker_release": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "while_blocked": {
+          "ready": false,
+          "admitted": false,
+          "has_owner": false,
+          "recovered": false
+        },
+        "recovery_ms": 16.493,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 21.344
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 21.445
+        },
+        {
+          "event": "distributed_stub",
+          "at_ms": 21.446
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 21.555
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 32.057
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 32.06
+        }
+      ],
+      "error_count": 0,
+      "warnings": {
+        "runtime.readiness_unavailable": 1
+      },
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "acquire_sql_error",
+      "ac": "AC-01",
+      "mode": "shared",
+      "repetition": 4,
+      "status": "pass",
+      "duration_ms": 17.658,
+      "check_results": {
+        "injected_sqlstate_observed": true,
+        "unavailable_after_exception": true,
+        "pool_reclaimed": true,
+        "uncertain_lock_discarded": true,
+        "physical_backend_closed": true,
+        "reacquires_after_exception_without_external_cleanup": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "acquire": {
+          "status": "raised",
+          "error": "9h9h",
+          "sqlstate": "22012"
+        },
+        "fault_owner_pids": [
+          335
+        ],
+        "locks_after_fault": [],
+        "recovery_ms": 6.513,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 16.541
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 16.649
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 16.726
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 16.795
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 16.796
+        }
+      ],
+      "error_count": 2,
+      "warnings": {},
+      "errors": {
+        "db:22012": 1,
+        "raised:acquire:9h9h": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "heartbeat_sql_error",
+      "ac": "AC-02",
+      "mode": "shared",
+      "repetition": 4,
+      "status": "pass",
+      "duration_ms": 528.574,
+      "check_results": {
+        "started": true,
+        "readiness_and_admission_fenced": true,
+        "active_control_stop_requested_before_recovery": true,
+        "non_disconnect_fault_keeps_real_connection_until_discard": true,
+        "physical_backend_closed": true,
+        "same_runtime_new_owner_and_ready": true,
+        "recovery_callback_reentered": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "old_pid": 337,
+        "fault_to_unready_ms": 16.105,
+        "under_fault": {
+          "ready": false,
+          "admitted": false,
+          "has_owner": false,
+          "recovered": false
+        },
+        "recovery_ms": 498.825,
+        "after_recovery": {
+          "ready": true,
+          "admitted": true,
+          "has_owner": true,
+          "recovered": true
+        },
+        "replacement_pid": 338,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 10.327
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 10.665
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 10.925
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 12.511
+        },
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 520.946
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 521.064
+        },
+        {
+          "event": "distributed_stub",
+          "at_ms": 521.066
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 521.134
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 526.705
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 526.71
+        }
+      ],
+      "error_count": 1,
+      "warnings": {
+        "runtime.owner_heartbeat_failed": 1
+      },
+      "errors": {
+        "db:22012": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "heartbeat_disconnect",
+      "ac": "AC-02",
+      "mode": "shared",
+      "repetition": 4,
+      "status": "pass",
+      "duration_ms": 1035.392,
+      "check_results": {
+        "started": true,
+        "blocker_queued": true,
+        "terminated_tracked_owner": true,
+        "readiness_and_admission_fenced": true,
+        "active_control_stop_requested_before_recovery": true,
+        "same_runtime_new_owner_and_ready": true,
+        "recovery_callback_reentered": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "old_pid": 339,
+        "fault_to_unready_ms": 487.814,
+        "under_fault": {
+          "ready": false,
+          "admitted": false,
+          "has_owner": false,
+          "recovered": false
+        },
+        "recovery_ms": 513.158,
+        "after_recovery": {
+          "ready": true,
+          "admitted": true,
+          "has_owner": true,
+          "recovered": true
+        },
+        "replacement_pid": 341,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 9.88
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 9.99
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 10.06
+        },
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 16.288
+        },
+        {
+          "event": "distributed_stub",
+          "at_ms": 16.426
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 16.517
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 518.071
+        },
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 1025.069
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 1025.187
+        },
+        {
+          "event": "distributed_stub",
+          "at_ms": 1025.191
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 1025.334
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 1033.766
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 1033.768
+        }
+      ],
+      "error_count": 1,
+      "warnings": {
+        "runtime.owner_heartbeat_failed": 1
+      },
+      "errors": {
+        "db:57P01": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "release_sql_error",
+      "ac": "AC-03",
+      "mode": "shared",
+      "repetition": 4,
+      "status": "pass",
+      "duration_ms": 10.989,
+      "check_results": {
+        "started": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "expected_fault_observed": true,
+        "mode_correct": true,
+        "bounded_unlock_warning": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "owner_pid": 342,
+        "unlock_sql": "SELECT pg_advisory_unlock_shared(985001)",
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 9.327
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 9.444
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 9.518
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 9.635
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 9.637
+        },
+        {
+          "event": "unlock_injected",
+          "at_ms": 9.779
+        }
+      ],
+      "error_count": 1,
+      "warnings": {
+        "runtime.owner_unlock_failed": 1
+      },
+      "errors": {
+        "db:22012": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "release_unconfirmed",
+      "ac": "AC-03",
+      "mode": "shared",
+      "repetition": 4,
+      "status": "pass",
+      "duration_ms": 13.993,
+      "check_results": {
+        "started": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "expected_fault_observed": true,
+        "mode_correct": true,
+        "bounded_unlock_warning": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "owner_pid": 343,
+        "unlock_sql": "SELECT pg_advisory_unlock_shared(985001)",
+        "first_unlock": true,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 11.957
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 12.079
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 12.164
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 12.29
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 12.292
+        },
+        {
+          "event": "unlock_injected",
+          "at_ms": 12.443
+        }
+      ],
+      "error_count": 0,
+      "warnings": {
+        "runtime.owner_unlock_failed": 1
+      },
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "cancel_startup",
+      "ac": "AC-02",
+      "mode": "shared",
+      "repetition": 4,
+      "status": "pass",
+      "duration_ms": 96.942,
+      "check_results": {
+        "waits_for_owner_sql_despite_cancellation": true,
+        "no_early_unlock_or_ready": true,
+        "cancel_propagates": true,
+        "owner_cleared_and_unready": true,
+        "lock_released_after_worker": true,
+        "sql_finished_before_unlock": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "cancel_requests_accepted": [
+          true,
+          true
+        ],
+        "while_sql_gated": {
+          "task_done": false,
+          "unlock_entered": 0,
+          "ready": false,
+          "locks": []
+        },
+        "cancel_outcome": {
+          "status": "cancelled"
+        },
+        "gated_pid": 344,
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "owner_sql_gated",
+          "at_ms": 11.818
+        },
+        {
+          "event": "owner_sql_gate_released",
+          "at_ms": 93.395
+        },
+        {
+          "event": "owner_sql_completed",
+          "at_ms": 93.768
+        },
+        {
+          "event": "unlock_entered",
+          "at_ms": 94.221
+        }
+      ],
+      "error_count": 0,
+      "warnings": {},
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "cancel_shutdown",
+      "ac": "AC-02",
+      "mode": "shared",
+      "repetition": 4,
+      "status": "pass",
+      "duration_ms": 145.996,
+      "check_results": {
+        "started": true,
+        "waits_for_owner_sql_despite_cancellation": true,
+        "no_early_unlock_or_ready": true,
+        "cancel_propagates": true,
+        "owner_cleared_and_unready": true,
+        "lock_released_after_worker": true,
+        "sql_finished_before_unlock": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "cancel_requests_accepted": [
+          true,
+          true
+        ],
+        "while_sql_gated": {
+          "task_done": false,
+          "unlock_entered": 0,
+          "ready": false,
+          "locks": [
+            [
+              345,
+              "ShareLock",
+              true
+            ]
+          ]
+        },
+        "cancel_outcome": {
+          "status": "cancelled"
+        },
+        "gated_pid": 345,
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 19.01
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 19.264
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 19.495
+        },
+        {
+          "event": "owner_sql_gated",
+          "at_ms": 20.287
+        },
+        {
+          "event": "owner_sql_gate_released",
+          "at_ms": 143.477
+        },
+        {
+          "event": "owner_sql_completed",
+          "at_ms": 144.161
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 144.414
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 144.419
+        },
+        {
+          "event": "unlock_entered",
+          "at_ms": 144.615
+        }
+      ],
+      "error_count": 0,
+      "warnings": {},
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "normal",
+      "ac": "AC-01/AC-03",
+      "mode": "exclusive",
+      "repetition": 5,
+      "status": "pass",
+      "duration_ms": 18.066,
+      "check_results": {
+        "ready_owner_admits": true,
+        "matching_granted_lock": true,
+        "business_query_independent_under_one_slot": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "after_start": {
+          "ready": true,
+          "admitted": true,
+          "has_owner": true,
+          "recovered": true
+        },
+        "owner_pid": 346,
+        "pool_slots_held": 0,
+        "business_pid": 347,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [
+          347
+        ],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 10.544
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 10.552
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 10.774
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 16.681
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 16.688
+        }
+      ],
+      "error_count": 0,
+      "warnings": {},
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "contention",
+      "ac": "AC-01",
+      "mode": "exclusive",
+      "repetition": 5,
+      "status": "pass",
+      "duration_ms": 40.069,
+      "check_results": {
+        "blocked_not_ready_or_admitted": true,
+        "pool_reclaimed": true,
+        "no_app_lock": true,
+        "expected_contention_signal": true,
+        "recovered_after_blocker_release": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "while_blocked": {
+          "ready": false,
+          "admitted": false,
+          "has_owner": false,
+          "recovered": false
+        },
+        "recovery_ms": 16.1,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 30.867
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 30.878
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 31.04
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 38.419
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 38.422
+        }
+      ],
+      "error_count": 0,
+      "warnings": {
+        "runtime.readiness_unavailable": 1
+      },
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "acquire_sql_error",
+      "ac": "AC-01",
+      "mode": "exclusive",
+      "repetition": 5,
+      "status": "pass",
+      "duration_ms": 24.17,
+      "check_results": {
+        "injected_sqlstate_observed": true,
+        "unavailable_after_exception": true,
+        "pool_reclaimed": true,
+        "uncertain_lock_discarded": true,
+        "physical_backend_closed": true,
+        "reacquires_after_exception_without_external_cleanup": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "acquire": {
+          "status": "raised",
+          "error": "9h9h",
+          "sqlstate": "22012"
+        },
+        "fault_owner_pids": [
+          351
+        ],
+        "locks_after_fault": [],
+        "recovery_ms": 7.597,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 21.789
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 21.798
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 22.035
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 22.122
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 22.124
+        }
+      ],
+      "error_count": 2,
+      "warnings": {},
+      "errors": {
+        "db:22012": 1,
+        "raised:acquire:9h9h": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "heartbeat_sql_error",
+      "ac": "AC-02",
+      "mode": "exclusive",
+      "repetition": 5,
+      "status": "pass",
+      "duration_ms": 528.691,
+      "check_results": {
+        "started": true,
+        "readiness_and_admission_fenced": true,
+        "active_control_stop_requested_before_recovery": true,
+        "non_disconnect_fault_keeps_real_connection_until_discard": true,
+        "physical_backend_closed": true,
+        "same_runtime_new_owner_and_ready": true,
+        "recovery_callback_reentered": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "old_pid": 353,
+        "fault_to_unready_ms": 16.168,
+        "under_fault": {
+          "ready": false,
+          "admitted": false,
+          "has_owner": false,
+          "recovered": false
+        },
+        "recovery_ms": 496.075,
+        "after_recovery": {
+          "ready": true,
+          "admitted": true,
+          "has_owner": true,
+          "recovered": true
+        },
+        "replacement_pid": 354,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 14.067
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 14.073
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 14.304
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 16.227
+        },
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 523.967
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 523.976
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 524.11
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 527.316
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 527.319
+        }
+      ],
+      "error_count": 1,
+      "warnings": {
+        "runtime.owner_heartbeat_failed": 1
+      },
+      "errors": {
+        "db:22012": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "heartbeat_disconnect",
+      "ac": "AC-02",
+      "mode": "exclusive",
+      "repetition": 5,
+      "status": "pass",
+      "duration_ms": 1038.438,
+      "check_results": {
+        "started": true,
+        "blocker_queued": true,
+        "terminated_tracked_owner": true,
+        "readiness_and_admission_fenced": true,
+        "active_control_stop_requested_before_recovery": true,
+        "same_runtime_new_owner_and_ready": true,
+        "recovery_callback_reentered": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "old_pid": 355,
+        "fault_to_unready_ms": 500.175,
+        "under_fault": {
+          "ready": false,
+          "admitted": false,
+          "has_owner": false,
+          "recovered": false
+        },
+        "recovery_ms": 505.498,
+        "after_recovery": {
+          "ready": true,
+          "admitted": true,
+          "has_owner": true,
+          "recovered": true
+        },
+        "replacement_pid": 357,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 9.66
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 9.667
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 10.023
+        },
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 16.422
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 16.563
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 521.156
+        },
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 1028.986
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 1028.993
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 1029.077
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 1037.325
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 1037.327
+        }
+      ],
+      "error_count": 1,
+      "warnings": {
+        "runtime.owner_heartbeat_failed": 1
+      },
+      "errors": {
+        "db:57P01": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "release_sql_error",
+      "ac": "AC-03",
+      "mode": "exclusive",
+      "repetition": 5,
+      "status": "pass",
+      "duration_ms": 11.347,
+      "check_results": {
+        "started": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "expected_fault_observed": true,
+        "mode_correct": true,
+        "bounded_unlock_warning": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "owner_pid": 358,
+        "unlock_sql": "SELECT pg_advisory_unlock(985001)",
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 9.569
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 9.577
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 9.718
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 9.841
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 9.843
+        },
+        {
+          "event": "unlock_injected",
+          "at_ms": 10.003
+        }
+      ],
+      "error_count": 1,
+      "warnings": {
+        "runtime.owner_unlock_failed": 1
+      },
+      "errors": {
+        "db:22012": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "release_unconfirmed",
+      "ac": "AC-03",
+      "mode": "exclusive",
+      "repetition": 5,
+      "status": "pass",
+      "duration_ms": 10.854,
+      "check_results": {
+        "started": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "expected_fault_observed": true,
+        "mode_correct": true,
+        "bounded_unlock_warning": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "owner_pid": 359,
+        "unlock_sql": "SELECT pg_advisory_unlock(985001)",
+        "first_unlock": true,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 9.152
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 9.167
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 9.272
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 9.392
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 9.394
+        },
+        {
+          "event": "unlock_injected",
+          "at_ms": 9.575
+        }
+      ],
+      "error_count": 0,
+      "warnings": {
+        "runtime.owner_unlock_failed": 1
+      },
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "cancel_startup",
+      "ac": "AC-02",
+      "mode": "exclusive",
+      "repetition": 5,
+      "status": "pass",
+      "duration_ms": 92.657,
+      "check_results": {
+        "waits_for_owner_sql_despite_cancellation": true,
+        "no_early_unlock_or_ready": true,
+        "cancel_propagates": true,
+        "owner_cleared_and_unready": true,
+        "lock_released_after_worker": true,
+        "sql_finished_before_unlock": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "cancel_requests_accepted": [
+          true,
+          true
+        ],
+        "while_sql_gated": {
+          "task_done": false,
+          "unlock_entered": 0,
+          "ready": false,
+          "locks": []
+        },
+        "cancel_outcome": {
+          "status": "cancelled"
+        },
+        "gated_pid": 360,
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "owner_sql_gated",
+          "at_ms": 9.106
+        },
+        {
+          "event": "owner_sql_gate_released",
+          "at_ms": 90.39
+        },
+        {
+          "event": "owner_sql_completed",
+          "at_ms": 90.799
+        },
+        {
+          "event": "unlock_entered",
+          "at_ms": 91.339
+        }
+      ],
+      "error_count": 0,
+      "warnings": {},
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "cancel_shutdown",
+      "ac": "AC-02",
+      "mode": "exclusive",
+      "repetition": 5,
+      "status": "pass",
+      "duration_ms": 135.174,
+      "check_results": {
+        "started": true,
+        "waits_for_owner_sql_despite_cancellation": true,
+        "no_early_unlock_or_ready": true,
+        "cancel_propagates": true,
+        "owner_cleared_and_unready": true,
+        "lock_released_after_worker": true,
+        "sql_finished_before_unlock": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "cancel_requests_accepted": [
+          true,
+          true
+        ],
+        "while_sql_gated": {
+          "task_done": false,
+          "unlock_entered": 0,
+          "ready": false,
+          "locks": [
+            [
+              361,
+              "ExclusiveLock",
+              true
+            ]
+          ]
+        },
+        "cancel_outcome": {
+          "status": "cancelled"
+        },
+        "gated_pid": 361,
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 10.982
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 10.989
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 11.137
+        },
+        {
+          "event": "owner_sql_gated",
+          "at_ms": 11.45
+        },
+        {
+          "event": "owner_sql_gate_released",
+          "at_ms": 133.138
+        },
+        {
+          "event": "owner_sql_completed",
+          "at_ms": 133.45
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 133.685
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 133.689
+        },
+        {
+          "event": "unlock_entered",
+          "at_ms": 133.868
+        }
+      ],
+      "error_count": 0,
+      "warnings": {},
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "normal",
+      "ac": "AC-01/AC-03",
+      "mode": "shared",
+      "repetition": 5,
+      "status": "pass",
+      "duration_ms": 17.287,
+      "check_results": {
+        "ready_owner_admits": true,
+        "matching_granted_lock": true,
+        "business_query_independent_under_one_slot": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "after_start": {
+          "ready": true,
+          "admitted": true,
+          "has_owner": true,
+          "recovered": true
+        },
+        "owner_pid": 362,
+        "pool_slots_held": 0,
+        "business_pid": 363,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [
+          363
+        ],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 9.86
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 9.989
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 10.104
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 15.945
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 15.952
+        }
+      ],
+      "error_count": 0,
+      "warnings": {},
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "contention",
+      "ac": "AC-01",
+      "mode": "shared",
+      "repetition": 5,
+      "status": "pass",
+      "duration_ms": 36.89,
+      "check_results": {
+        "blocked_not_ready_or_admitted": true,
+        "pool_reclaimed": true,
+        "no_app_lock": true,
+        "expected_contention_signal": true,
+        "recovered_after_blocker_release": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "while_blocked": {
+          "ready": false,
+          "admitted": false,
+          "has_owner": false,
+          "recovered": false
+        },
+        "recovery_ms": 15.747,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 24.517
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 24.609
+        },
+        {
+          "event": "distributed_stub",
+          "at_ms": 24.611
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 24.68
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 35.015
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 35.019
+        }
+      ],
+      "error_count": 0,
+      "warnings": {
+        "runtime.readiness_unavailable": 1
+      },
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "acquire_sql_error",
+      "ac": "AC-01",
+      "mode": "shared",
+      "repetition": 5,
+      "status": "pass",
+      "duration_ms": 19.849,
+      "check_results": {
+        "injected_sqlstate_observed": true,
+        "unavailable_after_exception": true,
+        "pool_reclaimed": true,
+        "uncertain_lock_discarded": true,
+        "physical_backend_closed": true,
+        "reacquires_after_exception_without_external_cleanup": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "acquire": {
+          "status": "raised",
+          "error": "9h9h",
+          "sqlstate": "22012"
+        },
+        "fault_owner_pids": [
+          367
+        ],
+        "locks_after_fault": [],
+        "recovery_ms": 6.39,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 18.553
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 18.69
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 18.773
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 18.843
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 18.845
+        }
+      ],
+      "error_count": 2,
+      "warnings": {},
+      "errors": {
+        "db:22012": 1,
+        "raised:acquire:9h9h": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "heartbeat_sql_error",
+      "ac": "AC-02",
+      "mode": "shared",
+      "repetition": 5,
+      "status": "pass",
+      "duration_ms": 535.788,
+      "check_results": {
+        "started": true,
+        "readiness_and_admission_fenced": true,
+        "active_control_stop_requested_before_recovery": true,
+        "non_disconnect_fault_keeps_real_connection_until_discard": true,
+        "physical_backend_closed": true,
+        "same_runtime_new_owner_and_ready": true,
+        "recovery_callback_reentered": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "old_pid": 369,
+        "fault_to_unready_ms": 16.034,
+        "under_fault": {
+          "ready": false,
+          "admitted": false,
+          "has_owner": false,
+          "recovered": false
+        },
+        "recovery_ms": 505.331,
+        "after_recovery": {
+          "ready": true,
+          "admitted": true,
+          "has_owner": true,
+          "recovered": true
+        },
+        "replacement_pid": 370,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 11.507
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 11.634
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 11.702
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 13.158
+        },
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 522.358
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 522.461
+        },
+        {
+          "event": "distributed_stub",
+          "at_ms": 522.463
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 522.539
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 533.802
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 533.806
+        }
+      ],
+      "error_count": 1,
+      "warnings": {
+        "runtime.owner_heartbeat_failed": 1
+      },
+      "errors": {
+        "db:22012": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "heartbeat_disconnect",
+      "ac": "AC-02",
+      "mode": "shared",
+      "repetition": 5,
+      "status": "pass",
+      "duration_ms": 1039.399,
+      "check_results": {
+        "started": true,
+        "blocker_queued": true,
+        "terminated_tracked_owner": true,
+        "readiness_and_admission_fenced": true,
+        "active_control_stop_requested_before_recovery": true,
+        "same_runtime_new_owner_and_ready": true,
+        "recovery_callback_reentered": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "old_pid": 371,
+        "fault_to_unready_ms": 498.698,
+        "under_fault": {
+          "ready": false,
+          "admitted": false,
+          "has_owner": false,
+          "recovered": false
+        },
+        "recovery_ms": 505.004,
+        "after_recovery": {
+          "ready": true,
+          "admitted": true,
+          "has_owner": true,
+          "recovered": true
+        },
+        "replacement_pid": 373,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 11.718
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 11.826
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 11.891
+        },
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 18.133
+        },
+        {
+          "event": "distributed_stub",
+          "at_ms": 18.268
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 18.347
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 520.059
+        },
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 1027.135
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 1027.259
+        },
+        {
+          "event": "distributed_stub",
+          "at_ms": 1027.261
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 1027.329
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 1037.649
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 1037.652
+        }
+      ],
+      "error_count": 1,
+      "warnings": {
+        "runtime.owner_heartbeat_failed": 1
+      },
+      "errors": {
+        "db:57P01": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "release_sql_error",
+      "ac": "AC-03",
+      "mode": "shared",
+      "repetition": 5,
+      "status": "pass",
+      "duration_ms": 12.836,
+      "check_results": {
+        "started": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "expected_fault_observed": true,
+        "mode_correct": true,
+        "bounded_unlock_warning": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "owner_pid": 374,
+        "unlock_sql": "SELECT pg_advisory_unlock_shared(985001)",
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 10.219
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 10.357
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 10.422
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 10.544
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 10.546
+        },
+        {
+          "event": "unlock_injected",
+          "at_ms": 10.714
+        }
+      ],
+      "error_count": 1,
+      "warnings": {
+        "runtime.owner_unlock_failed": 1
+      },
+      "errors": {
+        "db:22012": 1
+      },
+      "fixture_error": null
+    },
+    {
+      "case": "release_unconfirmed",
+      "ac": "AC-03",
+      "mode": "shared",
+      "repetition": 5,
+      "status": "pass",
+      "duration_ms": 14.119,
+      "check_results": {
+        "started": true,
+        "close_returned": true,
+        "readiness_revoked_and_owner_cleared": true,
+        "downstream_cleanup_called": true,
+        "lock_released": true,
+        "expected_fault_observed": true,
+        "mode_correct": true,
+        "bounded_unlock_warning": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "owner_pid": 375,
+        "unlock_sql": "SELECT pg_advisory_unlock_shared(985001)",
+        "first_unlock": true,
+        "close": {
+          "status": "returned"
+        },
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 11.559
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 11.782
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 12.04
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 12.172
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 12.174
+        },
+        {
+          "event": "unlock_injected",
+          "at_ms": 12.531
+        }
+      ],
+      "error_count": 0,
+      "warnings": {
+        "runtime.owner_unlock_failed": 1
+      },
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "cancel_startup",
+      "ac": "AC-02",
+      "mode": "shared",
+      "repetition": 5,
+      "status": "pass",
+      "duration_ms": 92.764,
+      "check_results": {
+        "waits_for_owner_sql_despite_cancellation": true,
+        "no_early_unlock_or_ready": true,
+        "cancel_propagates": true,
+        "owner_cleared_and_unready": true,
+        "lock_released_after_worker": true,
+        "sql_finished_before_unlock": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "cancel_requests_accepted": [
+          true,
+          true
+        ],
+        "while_sql_gated": {
+          "task_done": false,
+          "unlock_entered": 0,
+          "ready": false,
+          "locks": []
+        },
+        "cancel_outcome": {
+          "status": "cancelled"
+        },
+        "gated_pid": 376,
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "owner_sql_gated",
+          "at_ms": 9.023
+        },
+        {
+          "event": "owner_sql_gate_released",
+          "at_ms": 90.212
+        },
+        {
+          "event": "owner_sql_completed",
+          "at_ms": 90.734
+        },
+        {
+          "event": "unlock_entered",
+          "at_ms": 91.234
+        }
+      ],
+      "error_count": 0,
+      "warnings": {},
+      "errors": {},
+      "fixture_error": null
+    },
+    {
+      "case": "cancel_shutdown",
+      "ac": "AC-02",
+      "mode": "shared",
+      "repetition": 5,
+      "status": "pass",
+      "duration_ms": 133.686,
+      "check_results": {
+        "started": true,
+        "waits_for_owner_sql_despite_cancellation": true,
+        "no_early_unlock_or_ready": true,
+        "cancel_propagates": true,
+        "owner_cleared_and_unready": true,
+        "lock_released_after_worker": true,
+        "sql_finished_before_unlock": true,
+        "physical_backend_closed": true,
+        "fixture_isolated_cleanup": true
+      },
+      "observations": {
+        "cancel_requests_accepted": [
+          true,
+          true
+        ],
+        "while_sql_gated": {
+          "task_done": false,
+          "unlock_entered": 0,
+          "ready": false,
+          "locks": [
+            [
+              377,
+              "ShareLock",
+              true
+            ]
+          ]
+        },
+        "cancel_outcome": {
+          "status": "cancelled"
+        },
+        "gated_pid": 377,
+        "sessions_before_fixture_cleanup": [],
+        "locks_before_fixture_cleanup": []
+      },
+      "events": [
+        {
+          "event": "redis_ready_stub",
+          "at_ms": 9.709
+        },
+        {
+          "event": "recovery_stub",
+          "at_ms": 9.851
+        },
+        {
+          "event": "publisher_tick_stub",
+          "at_ms": 9.929
+        },
+        {
+          "event": "owner_sql_gated",
+          "at_ms": 10.204
+        },
+        {
+          "event": "owner_sql_gate_released",
+          "at_ms": 131.738
+        },
+        {
+          "event": "owner_sql_completed",
+          "at_ms": 132.117
+        },
+        {
+          "event": "control_stop:shutdown",
+          "at_ms": 132.369
+        },
+        {
+          "event": "redis_close_stub",
+          "at_ms": 132.373
+        },
+        {
+          "event": "unlock_entered",
+          "at_ms": 132.567
+        }
+      ],
+      "error_count": 0,
+      "warnings": {},
+      "errors": {},
+      "fixture_error": null
+    }
+  ],
+  "summary": [
+    {
+      "case": "normal",
+      "mode": "exclusive",
+      "trials": 5,
+      "outcomes": {
+        "pass": 5
+      },
+      "success_rate": 1,
+      "error_count": 0,
+      "warning_count": 0,
+      "duration_ms": {
+        "min": 16.398,
+        "median": 18.066,
+        "max": 20.149
+      },
+      "convergence": {
+        "observed": 0,
+        "recovered": 0,
+        "median_ms": null
+      }
+    },
+    {
+      "case": "contention",
+      "mode": "exclusive",
+      "trials": 5,
+      "outcomes": {
+        "pass": 5
+      },
+      "success_rate": 1,
+      "error_count": 0,
+      "warning_count": 5,
+      "duration_ms": {
+        "min": 35.582,
+        "median": 40.069,
+        "max": 47.19
+      },
+      "convergence": {
+        "observed": 5,
+        "recovered": 5,
+        "median_ms": 16.001
+      }
+    },
+    {
+      "case": "acquire_sql_error",
+      "mode": "exclusive",
+      "trials": 5,
+      "outcomes": {
+        "pass": 5
+      },
+      "success_rate": 1,
+      "error_count": 10,
+      "warning_count": 0,
+      "duration_ms": {
+        "min": 18.338,
+        "median": 19.817,
+        "max": 24.17
+      },
+      "convergence": {
+        "observed": 5,
+        "recovered": 5,
+        "median_ms": 7.365
+      }
+    },
+    {
+      "case": "heartbeat_sql_error",
+      "mode": "exclusive",
+      "trials": 5,
+      "outcomes": {
+        "pass": 5
+      },
+      "success_rate": 1,
+      "error_count": 5,
+      "warning_count": 5,
+      "duration_ms": {
+        "min": 526.014,
+        "median": 528.614,
+        "max": 535.231
+      },
+      "convergence": {
+        "observed": 5,
+        "recovered": 5,
+        "median_ms": 497.148
+      }
+    },
+    {
+      "case": "heartbeat_disconnect",
+      "mode": "exclusive",
+      "trials": 5,
+      "outcomes": {
+        "pass": 5
+      },
+      "success_rate": 1,
+      "error_count": 5,
+      "warning_count": 5,
+      "duration_ms": {
+        "min": 1031.584,
+        "median": 1038.438,
+        "max": 1044.809
+      },
+      "convergence": {
+        "observed": 5,
+        "recovered": 5,
+        "median_ms": 512.448
+      }
+    },
+    {
+      "case": "release_sql_error",
+      "mode": "exclusive",
+      "trials": 5,
+      "outcomes": {
+        "pass": 5
+      },
+      "success_rate": 1,
+      "error_count": 5,
+      "warning_count": 5,
+      "duration_ms": {
+        "min": 11.119,
+        "median": 11.901,
+        "max": 15.311
+      },
+      "convergence": {
+        "observed": 0,
+        "recovered": 0,
+        "median_ms": null
+      }
+    },
+    {
+      "case": "release_unconfirmed",
+      "mode": "exclusive",
+      "trials": 5,
+      "outcomes": {
+        "pass": 5
+      },
+      "success_rate": 1,
+      "error_count": 0,
+      "warning_count": 5,
+      "duration_ms": {
+        "min": 10.109,
+        "median": 10.969,
+        "max": 17.327
+      },
+      "convergence": {
+        "observed": 0,
+        "recovered": 0,
+        "median_ms": null
+      }
+    },
+    {
+      "case": "cancel_startup",
+      "mode": "exclusive",
+      "trials": 5,
+      "outcomes": {
+        "pass": 5
+      },
+      "success_rate": 1,
+      "error_count": 0,
+      "warning_count": 0,
+      "duration_ms": {
+        "min": 92.657,
+        "median": 93.865,
+        "max": 96.658
+      },
+      "convergence": {
+        "observed": 0,
+        "recovered": 0,
+        "median_ms": null
+      }
+    },
+    {
+      "case": "cancel_shutdown",
+      "mode": "exclusive",
+      "trials": 5,
+      "outcomes": {
+        "pass": 5
+      },
+      "success_rate": 1,
+      "error_count": 0,
+      "warning_count": 0,
+      "duration_ms": {
+        "min": 135.174,
+        "median": 136.031,
+        "max": 139.185
+      },
+      "convergence": {
+        "observed": 0,
+        "recovered": 0,
+        "median_ms": null
+      }
+    },
+    {
+      "case": "normal",
+      "mode": "shared",
+      "trials": 5,
+      "outcomes": {
+        "pass": 5
+      },
+      "success_rate": 1,
+      "error_count": 0,
+      "warning_count": 0,
+      "duration_ms": {
+        "min": 16.911,
+        "median": 17.477,
+        "max": 25.613
+      },
+      "convergence": {
+        "observed": 0,
+        "recovered": 0,
+        "median_ms": null
+      }
+    },
+    {
+      "case": "contention",
+      "mode": "shared",
+      "trials": 5,
+      "outcomes": {
+        "pass": 5
+      },
+      "success_rate": 1,
+      "error_count": 0,
+      "warning_count": 5,
+      "duration_ms": {
+        "min": 33.709,
+        "median": 35.955,
+        "max": 38.405
+      },
+      "convergence": {
+        "observed": 5,
+        "recovered": 5,
+        "median_ms": 16.207
+      }
+    },
+    {
+      "case": "acquire_sql_error",
+      "mode": "shared",
+      "trials": 5,
+      "outcomes": {
+        "pass": 5
+      },
+      "success_rate": 1,
+      "error_count": 10,
+      "warning_count": 0,
+      "duration_ms": {
+        "min": 15.829,
+        "median": 18.541,
+        "max": 21.557
+      },
+      "convergence": {
+        "observed": 5,
+        "recovered": 5,
+        "median_ms": 6.39
+      }
+    },
+    {
+      "case": "heartbeat_sql_error",
+      "mode": "shared",
+      "trials": 5,
+      "outcomes": {
+        "pass": 5
+      },
+      "success_rate": 1,
+      "error_count": 5,
+      "warning_count": 5,
+      "duration_ms": {
+        "min": 524.409,
+        "median": 528.574,
+        "max": 535.788
+      },
+      "convergence": {
+        "observed": 5,
+        "recovered": 5,
+        "median_ms": 499.363
+      }
+    },
+    {
+      "case": "heartbeat_disconnect",
+      "mode": "shared",
+      "trials": 5,
+      "outcomes": {
+        "pass": 5
+      },
+      "success_rate": 1,
+      "error_count": 5,
+      "warning_count": 5,
+      "duration_ms": {
+        "min": 1035.392,
+        "median": 1039.798,
+        "max": 1043.815
+      },
+      "convergence": {
+        "observed": 5,
+        "recovered": 5,
+        "median_ms": 512.939
+      }
+    },
+    {
+      "case": "release_sql_error",
+      "mode": "shared",
+      "trials": 5,
+      "outcomes": {
+        "pass": 5
+      },
+      "success_rate": 1,
+      "error_count": 5,
+      "warning_count": 5,
+      "duration_ms": {
+        "min": 10.989,
+        "median": 12.016,
+        "max": 12.836
+      },
+      "convergence": {
+        "observed": 0,
+        "recovered": 0,
+        "median_ms": null
+      }
+    },
+    {
+      "case": "release_unconfirmed",
+      "mode": "shared",
+      "trials": 5,
+      "outcomes": {
+        "pass": 5
+      },
+      "success_rate": 1,
+      "error_count": 0,
+      "warning_count": 5,
+      "duration_ms": {
+        "min": 10.375,
+        "median": 13.261,
+        "max": 14.119
+      },
+      "convergence": {
+        "observed": 0,
+        "recovered": 0,
+        "median_ms": null
+      }
+    },
+    {
+      "case": "cancel_startup",
+      "mode": "shared",
+      "trials": 5,
+      "outcomes": {
+        "pass": 5
+      },
+      "success_rate": 1,
+      "error_count": 0,
+      "warning_count": 0,
+      "duration_ms": {
+        "min": 92.764,
+        "median": 95.25,
+        "max": 101.763
+      },
+      "convergence": {
+        "observed": 0,
+        "recovered": 0,
+        "median_ms": null
+      }
+    },
+    {
+      "case": "cancel_shutdown",
+      "mode": "shared",
+      "trials": 5,
+      "outcomes": {
+        "pass": 5
+      },
+      "success_rate": 1,
+      "error_count": 0,
+      "warning_count": 0,
+      "duration_ms": {
+        "min": 133.686,
+        "median": 138.262,
+        "max": 145.996
+      },
+      "convergence": {
+        "observed": 0,
+        "recovered": 0,
+        "median_ms": null
+      }
+    }
+  ],
+  "status": "completed",
+  "scope": "owner_lifecycle_only_no_http_run_or_redis",
+  "environment": {
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.13.16",
+    "started_at_utc": "2026-12-12T04:29:10.501876+00:00",
+    "harness_sha256": "51100fed2e1b9996bd7f74aa3fd5e69fa62902ab3d770c066aa2d07a12ad271e",
+    "SQLAlchemy": "2.1.4",
+    "psycopg": "3.3.6",
+    "libpq": 180006,
+    "postgresql": "PostgreSQL 17.10 (Debian 17.10-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+    "ended_at_utc": "2026-12-12T04:29:33.259515+00:00"
+  },
+  "source": {
+    "revision": "fd72ba7b81897e521529a3b7c4fd7555fc892d89",
+    "mode": "git",
+    "owner_file_sha256": "55466d0ecb03d1d759bfc2e672b2a6d2fba05e1db5240712b87f24a5254471ce",
+    "owner_file_clean": true,
+    "agent_src_dirty": false
+  }
+}

@@ -33,12 +33,10 @@
 
 - 第二轮 `py -3.12 -B -` 物理关闭对照与回归探针均退出 0。用 SQLite 驱动子类计数实际 `close()`，通过 SQLAlchemy `do_execute` 与 `handle_error` 注入被认定为 disconnect 的真实 DBAPI 异常，在最终源码中观察锁查询、心跳及解锁三个分支各关闭一次；另注入被池层吞掉的 `dialect.do_close()` 异常，确认 `closed=False` 回退补做一次 raw close，驱动最终关闭。SQLite 包装只负责提供 advisory lock 的布尔替身，不覆盖 PostgreSQL 锁语义。
 
-**待验证（合入前完成）：**
+**原评审取证清单（历史；以本页结论和下方复核为准）：**
 
 1. 已静态读取新增[所有权专项](../../../apps/agent/tests/test_runtime_owner_lifecycle.py)，当时未跟踪、Git blob 指纹 `93fc94313025823480310431f24060b35fd8c451`。夹具对获取错误、两种解锁模式、非真结果和异常逐条检查调用及脱敏日志，并用线程/异步事件断言心跳撤标、释放、重新获取、启动/停机重复取消及停止后不复亮；心跳专项也断言底层引用失效及 facade 吞掉关闭异常时尝试 DBAPI close。关闭用例要求 `runtime.close()` 在 owner unlock/close 异常时仍返回；其直接调用 Runtime，未执行真实 `lifespan` 下游清理；测试桩的 `physical_close` 也不能证明 PostgreSQL 物理池隔离。专项已执行（见补验）；仍需 Agent 全量 lint/typecheck/test 门禁，并在合入前补证 owner 清理失败时 `lifespan` 后续清理继续。
 2. 使用 [锁定版本 SQLAlchemy 2.1.4](../../../uv.lock#L1585-L1591)、psycopg 和隔离 PostgreSQL，核对池槽立即可再借、旧 owner backend PID 不从业务池返回、物理连接关闭后在无其他持有者时独占探针可取锁。仅另一共享连接取得锁不证明旧锁已释放。还需检查完整日志：应用的 owner warning 为固定摘要，但本机 SQLAlchemy 2.0.43 在吞掉驱动 close 异常时自行输出带原始错误的 traceback。若锁定版本/部署日志也输出此内容，应在合入前配置限定范围的脱敏或关闭日志来源，不能以只断言应用 logger 通过替代 FR-03。
 3. 按 [TC-01](../test/TEST_PLAN.md#tc-01同一-agent-的-owner-会话失效后重新就绪并处理新-run)用真实 PostgreSQL/Redis 验证 `distributed=True` 同一 Agent 实例 `/readyz` 200 → 503 → 200，再从原有 HTTP 入口提交新 Run，确认实际领取、既有终态及消息读回。[既有故障集成](../../../apps/agent/tests/test_durable_runtime_faults.py#L70-L156)覆盖替代 owner 和 Run 恢复为 paused，不覆盖该业务链路。
 
-评审后补验：CPython 3.13.16 下所有权专项 21 例通过；同实例 E2E 成功收集、未执行。四个改动文件的 Ruff lint、规范化 LF 格式及目标 Linux/Python 3.13 的 Pyright 检查通过。SQLAlchemy 2.1.4 的 SQLite QueuePool 探针复现了 detach 后 invalidate 未直接关闭底层句柄。实际 FastAPI lifespan 的注入回归也已通过（owner 解锁失败后 registry、model tasks 和 observer 继续关闭）；仍欠正式 Agent 全量门禁和真实 PostgreSQL/Redis E2E，详见[实施记录](../IMPLEMENTATION.md)。
-
-**优先下一步：** “请对 Feature 964 最新工作区先执行所有权专项和 Agent 门禁，再在隔离 PostgreSQL/Redis 环境补验锁定版本池隔离与 TC-01。把结果和对应代码指纹交回代码评审，确认合入条件。”
+**当前复核：** 第 31 课版本的全量 Agent 非容器套件、Pyright、FastAPI 停机回归及真实 PostgreSQL/Redis TC-01 已执行并通过，详见[实施记录](../IMPLEMENTATION.md)。作业二另在指定第 23 课基线上做同源量化，结果及边界见[作业二报告](../test/evaluation/REPORT.md)。应用日志与第三方日志口径分开；公开附件仅包含白名单脱敏证据。

@@ -14,11 +14,11 @@
 | ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | AC-01、AC-03；AC-02 的心跳释放和在途 SQL 停机串行 | [所有权连接专项](../../../apps/agent/tests/test_runtime_owner_lifecycle.py)。开发检查入口： `uv run --locked pytest -q apps/agent/tests/test_runtime_owner_lifecycle.py` 和 `pnpm lint -F agent`、`pnpm typecheck -F agent`、`pnpm test -F agent`。 | 引用开发结果，不另写业务用例。补测锁竞争/查询异常的回收、两锁模式的关闭及异常/未确认解锁时的废弃与后续清理、安全日志，以及心跳失败后清除旧 owner 与在途 SQL 先结束后解锁/关闭。单元证据不代替真实服务验收。                                                        |
 | AC-02 的真实依赖故障回归                          | [test_durable_runtime_faults.py](../../../apps/agent/tests/test_durable_runtime_faults.py#L70)，已纳入 [Agent `test:integration`](../../../apps/agent/package.json#L17)。                                                                           | 真实 PostgreSQL owner 会话终止、Redis AOF/拒写和 replacement runtime 恢复；检查 Runtime 内部 readiness，使用内部 store 提交。未覆盖对同一存活 HTTP 实例观察降级与恢复后新 Run 实际领取。                                                                           |
-| AC-02 的真实任务领取与结果交付回归                | [副本与 Scheduler E2E](../../../apps/agent/tests/replica_e2e/runtime_e2e.py#L161)；[CI 独立入口](../../../.github/workflows/compass.yml#L53)。                                                                                                      | 自建隔离真实 PostgreSQL/Redis，复用正式 HTTP 路由和消费者，受控替身仅用于上游/执行内容；已有领取、跨副本接管、`completed/done` 和消息回读证据采集。本次新增 `assert_same_instance_owner_recovery` 覆盖同实例故障与恢复领取，保留既有跨副本接管测试；仍待真实运行。 |
+| AC-02 的真实任务领取与结果交付回归                | [副本与 Scheduler E2E](../../../apps/agent/tests/replica_e2e/runtime_e2e.py#L161)；[CI 独立入口](../../../.github/workflows/compass.yml#L53)。                                                                                                      | 自建隔离真实 PostgreSQL/Redis，复用正式 HTTP 路由和消费者，受控替身仅用于上游/执行内容；已有领取、跨副本接管、`completed/done` 和消息回读证据采集。本次新增 `assert_same_instance_owner_recovery` 覆盖同实例故障与恢复领取，保留既有跨副本接管测试；已在 WSL/Docker 跑通，见[实施记录](../IMPLEMENTATION.md#2026-12-12-本地发布与真实环境验收)。 |
 
-以上为代码入口核对，尚无本次版本的通过证据。[常规 smoke](../../../scripts/smoke.mjs#L46) 检查健康、就绪和演示样本，不领取 Run。
+当前结果以[实施记录](../IMPLEMENTATION.md)和[作业二对照评测](evaluation/REPORT.md)为准。[常规 smoke](../../../scripts/smoke.mjs#L46) 检查健康、就绪和演示样本，不领取 Run。
 
-## 待验业务用例
+## 业务验收用例
 
 ### TC-01：同一 Agent 的 owner 会话失效后重新就绪并处理新 Run
 
@@ -35,6 +35,6 @@
 
 ## 待确认与补齐事项
 
-- **当前宿主阻塞**：当前未发现 Docker CLI 或根 `.env`，未安装可用 WSL 环境；已在项目 `work/` 下引导隔离的 uv 与 Python 3.13 供开发检查，不提供真实 PostgreSQL/Redis 验收环境。优先切换到具备 [Node 24、pnpm 11.3、uv 0.13.0、Python 3.13 与 Docker](../../../README.md#本地启动) 的隔离 Linux/WSL2 环境或受控 CI；本计划不安装依赖或启动服务。
-- **优先复用独立 CI 入口作回归与环境预检**：在仓库根、已准备锁定依赖的环境运行 `PYTHONPATH=apps/agent/tests/replica_e2e uv run --locked pytest -q apps/agent/tests/replica_e2e/runtime_e2e.py`（POSIX shell）。夹具调用 Docker 创建隔离 PG/Redis，自置临时凭据、运行密钥及授权替身，并调用供应/迁移入口，不要求根 `.env`。本迭代已将 TC-01 自动化加入该入口（`assert_same_instance_owner_recovery`）；当前没有真实运行结果。
+- **历史环境限制已解除**：早期 Windows 宿主无法访问 Docker；后续在隔离 WSL2/Docker 环境执行，结果见[实施记录](../IMPLEMENTATION.md)。
+- **优先复用独立 CI 入口作回归与环境预检**：在仓库根、已准备锁定依赖的环境运行 `PYTHONPATH=apps/agent/tests/replica_e2e uv run --locked pytest -q apps/agent/tests/replica_e2e/runtime_e2e.py`（POSIX shell）。夹具调用 Docker 创建隔离 PG/Redis，自置临时凭据、运行密钥及授权替身，并调用供应/迁移入口，不要求根 `.env`。本迭代已将 TC-01 自动化加入该入口（`assert_same_instance_owner_recovery`）；真实结果见[作业二对照评测](evaluation/REPORT.md)。
 - **运行已登记的故障专项或本地环境时**：故障专项可用 `uv run --locked pytest -q apps/agent/tests/test_durable_runtime_faults.py -k owner_connection_loss`，需 `AGENT_TEST_ADMIN_URL`、`AGENT_TEST_DATABASE_URL`、`AGENT_TEST_MIGRATION_DATABASE_URL`（后两者同名、以 `compass_agent_test_` 开头的库目标），还需 Docker 建隔离 Redis。若走根开发入口，私下从 [环境模板](../../../.env.example) 注入测试配置；`pnpm db:up` 只启 PostgreSQL，Redis 必须另备隔离实例，并提供 `COMPASS_REDIS_URL`、相应密码、`COMPASS_RUNTIME_STATE_KEY`、服务令牌、授权回查及模型配置所需项。按 [Agent 数据库说明](../../../apps/agent/db/main/README.md) 用 `pnpm db:provision -F agent`、`pnpm db:migrate -F agent` 准备现有 schema，再由 `pnpm dev -F agent` 或上述测试宿主运行。避免使用共享环境做故障注入。

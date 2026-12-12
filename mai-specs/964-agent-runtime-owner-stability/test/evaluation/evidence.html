@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feature 964 · 对照评测证据</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#172237;font:16px/1.55 system-ui,sans-serif}main{max-width:1280px;margin:auto;padding:40px 32px}.kicker{color:#3959a3;letter-spacing:.1em;font-size:.8rem;font-weight:700}h1{font-size:2.35rem;margin:.12em 0}.subtitle{color:#526179;margin:0 0 22px}h2{font-size:1.25rem;margin:0 0 12px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}.card{padding:15px 20px;border-radius:10px;background:#fff;border:1px solid #dce3f0}.card strong{display:block;color:#1b3f8a;font-size:1.45rem;margin-top:6px}.table{overflow:auto;background:#fff;border:1px solid #dce3f0;border-radius:10px}table{border-collapse:collapse;width:100%;min-width:860px}th,td{text-align:left;padding:11px 13px;border-bottom:1px solid #e4eaf3;vertical-align:top}thead th{background:#e8eef9;font-size:.87rem;color:#314669;white-space:nowrap}tbody th{white-space:nowrap}tbody tr:last-child>*{border-bottom:0}.proof{font-size:.82rem;overflow-wrap:anywhere;min-width:185px}a{color:#184c9a}.note{font-size:.85rem;color:#526179}footer{margin-top:16px;color:#526179;font-size:.83rem}@media(max-width:650px){main{padding:22px 14px}.cards{grid-template-columns:1fr}h1{font-size:1.7rem}}
+</style>
+</head>
+<body><main>
+<div class="kicker">第 23 课 · 作业二</div><h1>Feature 964 · 对照评测证据</h1>
+<p class="subtitle">基线 98bda8b → 候选 fd72ba7 · PostgreSQL 17 · HTTP 有效对照 4/4</p>
+<h2>Owner 层：行为证据</h2>
+<div class="cards"><div class="card">单槽业务查询<strong>0/10 → 10/10</strong></div><div class="card">Owner 异常收敛<strong>20/40 → 40/40</strong></div><div class="card">期限内残留 Owner 后端<strong>70/70 → 0/70</strong></div></div>
+<h2>HTTP 层：任务收到、领取、完成并读回</h2>
+<div class="table"><table><thead><tr><th>版本 / 故障</th><th>/readyz</th><th>PG owner PID</th><th>正常成功/计划</th><th>故障后成功/计划</th><th>解阻 → 就绪</th><th>时间线关联证据</th></tr></thead><tbody><tr><th scope="row"><a href="./public/http/original-terminate.json">基线 · 强制断连</a></th><td>200 → 503 → 200</td><td>71 → 99（旧会话已关闭）</td><td>3/3（100%）</td><td>3/3（100%）</td><td>386.651 ms</td><td class="proof">同 Agent PID 37211；Run 3c039a7b-4d18-48db-9f2e-2a874af98583 · Stream 11 条</td></tr>
+<tr><th scope="row"><a href="./public/http/original-heartbeat-sql.json">基线 · 非断连心跳 SQL</a></th><td>200 → 503</td><td>72（旧会话仍在）</td><td>3/3（100%）</td><td>0/3（0%）</td><td>7 s 超时</td><td class="proof">SQLSTATE 22012（invalidated=false）；提交返回 503</td></tr>
+<tr><th scope="row"><a href="./public/http/minimal-terminate.json">候选 · 强制断连</a></th><td>200 → 503 → 200</td><td>71 → 98（旧会话已关闭）</td><td>3/3（100%）</td><td>3/3（100%）</td><td>313.997 ms</td><td class="proof">同 Agent PID 37418；Run 526b1a1e-8b6b-440c-a925-44523d285700 · Stream 11 条</td></tr>
+<tr><th scope="row"><a href="./public/http/minimal-heartbeat-sql.json">候选 · 非断连心跳 SQL</a></th><td>200 → 503 → 200</td><td>71 → 73（旧会话已关闭）</td><td>3/3（100%）</td><td>3/3（100%）</td><td>278.716 ms</td><td class="proof">SQLSTATE 22012（invalidated=false）；同 Agent PID 37521；Run 0874814c-38d1-47ce-9b21-948703491485 · Stream 11 条</td></tr></tbody></table></div>
+<p class="note">故障注入时 /healthz 与 PostgreSQL、Redis 探针是否保持正常见完整证据。故障后分母包含 readiness 未恢复而无法提交的预定任务；样本为夹具固定结果，未覆盖真实模型推理。</p>
+<footer><a href="./REPORT.md">评测报告</a> · <a href="./aggregate.json">原始数据 SHA-256 与机器可读汇总</a> · 表中每行可打开完整 HTTP 时间线。</footer>
+</main></body></html>
