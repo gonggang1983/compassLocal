@@ -12,12 +12,14 @@ import psycopg
 import pytest
 from compass_agent.models.errors import ModelError
 from compass_agent.runtime.control import RunRegistry
+from compass_agent.runtime.deployment import LEGACY_OWNER_LOCK
 from compass_agent.runtime.durable_service import DurableRuntime
 from compass_agent.runtime.entities import AgentOutbox
 from compass_agent.settings import Settings
 from pydantic import SecretStr
-from sqlalchemy import select
+from sqlalchemy import create_engine, select, text
 from sqlalchemy.orm import Session
+from sqlalchemy.pool import QueuePool
 
 from .test_database_tools_integration import db
 from .test_database_tools_integration import targets as targets
@@ -158,6 +160,60 @@ def test_aof_sigkill_oom_and_owner_connection_loss_stop_dispatch_and_recover(
             await runtime.close()
             if replacement:
                 await replacement.close()
+
+    try:
+        asyncio.run(scenario())
+    finally:
+        engine.dispose()
+
+
+@pytest.mark.parametrize(
+    ("distributed", "lock_mode"), [(False, "ExclusiveLock"), (True, "ShareLock")]
+)
+def test_owner_lock_uses_detached_backend_and_closes_on_shutdown(targets, distributed, lock_mode):
+    url, _ = targets("owner")
+    engine = create_engine(url, pool_size=1, max_overflow=0, pool_timeout=1)
+    pool = engine.pool
+    assert isinstance(pool, QueuePool)
+
+    async def scenario():
+        runtime = DurableRuntime(engine, Settings(), RunRegistry(), distributed=distributed)
+        try:
+            # Exercise owner acquisition without starting Redis or the maintenance tickers.
+            runtime.acquire_owner()
+            assert runtime.owner is not None
+            owner_pid = runtime.owner.exec_driver_sql("SELECT pg_backend_pid()").scalar_one()
+            assert pool.checkedout() == 0
+            with engine.connect() as business:
+                assert pool.checkedout() == 1
+                assert business.exec_driver_sql("SELECT pg_backend_pid()").scalar_one() != owner_pid
+                lock = business.execute(
+                    text(
+                        "SELECT mode FROM pg_locks WHERE pid = :pid AND granted "
+                        "AND locktype = 'advisory' AND objsubid = 1 "
+                        "AND ((classid::bigint << 32) | objid::bigint) = :key"
+                    ),
+                    {"pid": owner_pid, "key": LEGACY_OWNER_LOCK},
+                ).scalar_one()
+                assert lock == lock_mode
+        finally:
+            await runtime.close()
+
+        with engine.connect() as business:
+            assert business.exec_driver_sql("SELECT pg_backend_pid()").scalar_one() != owner_pid
+            # libpq close does not wait for the server to finish dropping the backend.
+            backend = text("SELECT 1 FROM pg_stat_activity WHERE pid = :pid")
+            async with asyncio.timeout(5):
+                while business.execute(backend, {"pid": owner_pid}).scalar():
+                    business.rollback()
+                    await asyncio.sleep(0.05)
+            assert (
+                business.execute(
+                    text("SELECT pg_try_advisory_xact_lock(CAST(:key AS bigint))"),
+                    {"key": LEGACY_OWNER_LOCK},
+                ).scalar_one()
+                is True
+            )
 
     try:
         asyncio.run(scenario())

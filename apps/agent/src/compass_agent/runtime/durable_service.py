@@ -2,10 +2,11 @@
 
 import asyncio
 import logging
-from collections.abc import Awaitable, Callable
+from collections.abc import Awaitable, Callable, Coroutine
 from copy import deepcopy
 from threading import Lock
 from traceback import extract_tb
+from typing import Any
 from uuid import UUID, uuid4, uuid5
 
 import httpx
@@ -38,6 +39,24 @@ from compass_agent.runtime.store import TERMINAL, RuntimeStore
 from compass_agent.schemas import TrustedContext
 
 logger = logging.getLogger(__name__)
+
+
+async def _drain_on_cancel(operation: Coroutine[Any, Any, None]) -> None:
+    """Do not race connection cleanup against synchronous work left by to_thread."""
+    task = asyncio.create_task(operation)
+    cancelled = False
+    while not task.done():
+        try:
+            await asyncio.shield(task)
+        except asyncio.CancelledError:
+            cancelled = True
+        except Exception:
+            break
+    if cancelled:
+        if not task.cancelled():
+            task.exception()
+        raise asyncio.CancelledError
+    task.result()
 
 
 class CurrentAccess:
@@ -218,6 +237,7 @@ class DurableRuntime:
                 settings, self.store.scheduler.overrides, self.store.metric_catalog
             )
         self.owner = None
+        self._owner_dbapi = None
         self.tasks: dict[UUID, asyncio.Task] = {}
         self.pending_starts = {}
         self.controls = {}
@@ -305,13 +325,67 @@ class DurableRuntime:
             raise ModelError("runtime_owner_unavailable", 503)
 
     def acquire_owner(self):
-        connection = self.store.engine.connect().execution_options(isolation_level="AUTOCOMMIT")
+        connection = self.store.engine.connect()
         lock = "pg_try_advisory_lock_shared" if self.store.distributed else "pg_try_advisory_lock"
-        if not connection.scalar(text(f"SELECT {lock}({LEGACY_OWNER_LOCK})")):
-            connection.close()
-            raise ModelError("runtime_owner_unavailable", 503)
+        detached_dbapi = None
+        try:
+            connection.execution_options(isolation_level="AUTOCOMMIT")
+            dbapi = connection.connection.dbapi_connection
+            # A session with an uncertain advisory lock must never re-enter the application pool.
+            connection.detach()
+            detached_dbapi = dbapi
+            if connection.scalar(text(f"SELECT {lock}({LEGACY_OWNER_LOCK})")) is not True:
+                raise ModelError("runtime_owner_unavailable", 503)
+        except Exception:
+            self._close_owner_connection(connection, detached_dbapi)
+            raise
         self.owner = connection
-        self.owner_healthy = not self.store.distributed
+        self._owner_dbapi = detached_dbapi
+        self.owner_healthy = not self.store.distributed and not self.stop_consumers.is_set()
+
+    @staticmethod
+    def _close_owner_connection(connection, detached_dbapi):
+        # A detached SQLAlchemy connection can drop its DBAPI reference on invalidation.
+        needs_physical_close = detached_dbapi is not None and connection.invalidated
+        try:
+            connection.close()
+        except Exception as error:
+            logger.warning("runtime.owner_close_failed reason=%s", type(error).__name__)
+            needs_physical_close = detached_dbapi is not None
+        if detached_dbapi is None:
+            return
+        try:
+            # psycopg exposes whether close reached the physical session, even when the pool
+            # caught a driver-side close error instead of propagating it.
+            if needs_physical_close or getattr(detached_dbapi, "closed", True) is False:
+                detached_dbapi.close()
+        except Exception as error:
+            logger.warning("runtime.owner_dbapi_close_failed reason=%s", type(error).__name__)
+
+    def _release_owner(self, *, unlock=False):
+        connection, self.owner = self.owner, None
+        dbapi, self._owner_dbapi = self._owner_dbapi, None
+        self.owner_healthy = False
+        if connection is None:
+            return
+        try:
+            if unlock and not connection.invalidated:
+                function = (
+                    "pg_advisory_unlock_shared" if self.store.distributed else "pg_advisory_unlock"
+                )
+                if connection.scalar(text(f"SELECT {function}({LEGACY_OWNER_LOCK})")) is not True:
+                    logger.warning("runtime.owner_unlock_failed reason=unconfirmed")
+        except Exception as error:
+            logger.warning("runtime.owner_unlock_failed reason=%s", type(error).__name__)
+        finally:
+            self._close_owner_connection(connection, dbapi)
+
+    def _check_owner(self):
+        owner = self.owner
+        assert owner is not None
+        if owner.invalidated:
+            raise ModelError("runtime_owner_unavailable", 503)
+        owner.execute(text("SELECT 1"))
 
     def check_policy(self):
         with self.store.engine.begin() as tx:
@@ -351,7 +425,7 @@ class DurableRuntime:
             return
         try:
             self.store.private.seal(self.boot_id, "readiness", {})
-            await asyncio.to_thread(self.acquire_owner)
+            await _drain_on_cancel(asyncio.to_thread(self.acquire_owner))
             await self.streams.ready()
             if self.store.distributed:
                 await asyncio.to_thread(self.check_policy)
@@ -360,6 +434,10 @@ class DurableRuntime:
             await asyncio.to_thread(self.hitl.expire)
             await self.publisher.tick()
             self.store.ready = True
+        except asyncio.CancelledError:
+            self.store.ready = False
+            await _drain_on_cancel(asyncio.to_thread(self._release_owner, unlock=True))
+            raise
         except Exception as error:
             self.store.ready = False
             code = error.code if isinstance(error, ModelError) else type(error).__name__
@@ -380,22 +458,25 @@ class DurableRuntime:
             await asyncio.sleep(0.05)
 
     async def maintain(self):
-        while not self.closing:
+        while not self.stop_consumers.is_set() and not self.closing:
             try:
-                if self.owner is not None and self.owner.invalidated:
-                    self.owner_healthy = False
+                if self.owner is None:
+                    await _drain_on_cancel(asyncio.to_thread(self.acquire_owner))
+                try:
+                    await _drain_on_cancel(asyncio.to_thread(self._check_owner))
+                except Exception as error:
+                    self.store.ready = self.owner_healthy = self.recovered = False
+                    logger.warning("runtime.owner_heartbeat_failed reason=%s", type(error).__name__)
                     for control in tuple(self.controls.values()):
                         control.request_stop("shutdown")
-                    await asyncio.to_thread(self.owner.close)
-                    self.owner = None
-                    self.recovered = False
-                if self.owner is None:
-                    await asyncio.to_thread(self.acquire_owner)
-                assert self.owner is not None
-                await asyncio.to_thread(self.owner.execute, text("SELECT 1"))
+                    await _drain_on_cancel(asyncio.to_thread(self._release_owner))
+                    await asyncio.sleep(0.5)
+                    continue
                 await self.streams.ready()
                 if self.store.distributed:
                     await asyncio.to_thread(self.check_policy)
+                if self.stop_consumers.is_set():
+                    return
                 self.owner_healthy = True
                 if not self.recovered:
                     await self.recover()
@@ -405,12 +486,12 @@ class DurableRuntime:
                     await self.recover_scheduled()
                 await asyncio.to_thread(self.hitl.expire)
                 await self.publisher.tick()
-                self.store.ready = True
+                if not self.stop_consumers.is_set():
+                    self.store.ready = True
             except Exception:
                 self.store.ready = False
                 self.owner_healthy = False
-                if self.owner is None or self.owner.invalidated:
-                    self.owner_healthy = False
+                if self.owner is None:
                     for control in tuple(self.controls.values()):
                         control.request_stop("shutdown")
             await asyncio.sleep(0.5)
@@ -799,33 +880,30 @@ class DurableRuntime:
 
     async def close(self):
         self.stop_consumers.set()
-        if self.consumers:
-            _, pending = await asyncio.wait(self.consumers, timeout=8)
-            for task in pending:
-                task.cancel()
-            await asyncio.gather(*self.consumers, return_exceptions=True)
-        self.closing = True
         self.store.ready = False
-        tickers = [task for task in (self.ticker, self.progress_ticker) if task]
-        for task in tickers:
-            task.cancel()
-        await asyncio.gather(*tickers, return_exceptions=True)
-        for control in tuple(self.controls.values()):
-            control.request_stop("shutdown")
-        if self.tasks:
-            done, pending = await asyncio.wait(self.tasks.values(), timeout=8)
-            for task in pending:
+        await _drain_on_cancel(self._close())
+
+    async def _close(self):
+        try:
+            if self.consumers:
+                _, pending = await asyncio.wait(self.consumers, timeout=8)
+                for task in pending:
+                    task.cancel()
+                await asyncio.gather(*self.consumers, return_exceptions=True)
+        finally:
+            self.closing = True
+            tickers = [task for task in (self.ticker, self.progress_ticker) if task]
+            for task in tickers:
                 task.cancel()
-            await asyncio.gather(*pending, return_exceptions=True)
-        await self.streams.close()
-        if self.owner is not None:
-            if not self.owner.invalidated:
-                unlock = (
-                    "pg_advisory_unlock_shared" if self.store.distributed else "pg_advisory_unlock"
-                )
-                await asyncio.to_thread(
-                    self.owner.execute, text(f"SELECT {unlock}({LEGACY_OWNER_LOCK})")
-                )
-            await asyncio.to_thread(self.owner.close)
-            self.owner = None
-        self.owner_healthy = False
+            await asyncio.gather(*tickers, return_exceptions=True)
+            try:
+                for control in tuple(self.controls.values()):
+                    control.request_stop("shutdown")
+                if self.tasks:
+                    _, pending = await asyncio.wait(self.tasks.values(), timeout=8)
+                    for task in pending:
+                        task.cancel()
+                    await asyncio.gather(*pending, return_exceptions=True)
+                await self.streams.close()
+            finally:
+                await asyncio.to_thread(self._release_owner, unlock=True)

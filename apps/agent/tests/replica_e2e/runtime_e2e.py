@@ -4,6 +4,7 @@ import base64
 import json
 import os
 import signal
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack
 from pathlib import Path
 from typing import Any
@@ -11,11 +12,19 @@ from uuid import uuid4
 
 import httpx
 import psycopg
+from compass_agent.runtime.deployment import LEGACY_OWNER_LOCK
 from psycopg.rows import dict_row
+from redis import Redis
 from runtime_e2e_env import ROOT, IsolatedRuntime, wait_until
 
 SUBMIT = "/v1/analysis/sessions/submit"
 RUNS = "/v1/analysis/runs"
+# pg_locks splits the one-bigint advisory key into high/low OIDs (objsubid = 1).
+OWNER_LOCK_ROWS = """
+    FROM pg_locks
+    WHERE locktype='advisory' AND objsubid=1 AND ((classid::bigint << 32) | objid::bigint)=%s
+      AND database=(SELECT oid FROM pg_database WHERE datname=current_database())
+"""
 
 
 def body(response: httpx.Response, status: int) -> Any:
@@ -32,7 +41,7 @@ class BusinessAPI:
         }
 
     def headers(self, actor, purpose="chat"):
-        if purpose == "manage":
+        if purpose in {"manage", "promptops_manage"}:
             scope = {"kind": "platform"}
         else:
             tenant, workspace = self.tenants[actor]
@@ -57,6 +66,31 @@ class BusinessAPI:
             },
         )
         return {"mode": "fixed", "provider_id": body(result, 201)["provider_id"]}
+
+    def publish_initial_prompts(self, url):
+        headers = self.headers(self.actor_a, "promptops_manage")
+
+        def post(route, **data):
+            return body(
+                self.client.post(url + "/v1/promptops/" + route, headers=headers, json=data), 200
+            )
+
+        imported = post("import-preview")
+        post(
+            "import",
+            request_id=str(uuid4()),
+            package_digest=imported["package_digest"],
+            confirmation_hash=imported["confirmation_hash"],
+        )
+        preview = post("release-preview", action="all")
+        assert preview["errors"] == []
+        post(
+            "releases",
+            action="all",
+            confirmation_hash=preview["confirmation_hash"],
+            note="CI fixture initial publication",
+            request_id=str(uuid4()),
+        )
 
     def submit(self, url, actor, selection):
         return body(
@@ -158,6 +192,82 @@ def ready(client, url, path):
     )
 
 
+def assert_same_instance_owner_recovery(api, url, process, model):
+    runtime, client = api.runtime, api.client
+    assert client.get(url + "/healthz").status_code == 200
+    with (
+        psycopg.connect(runtime.owner, autocommit=True) as inspector,
+        Redis.from_url(
+            runtime.environment["COMPASS_REDIS_URL"],
+            password=runtime.environment["COMPASS_REDIS_PASSWORD"],
+            socket_timeout=2,
+        ) as redis,
+    ):
+        assert api.query("SELECT 1 AS alive") == {"alive": 1}
+        assert redis.ping() is True
+
+        def lock_rows():
+            with inspector.cursor(row_factory=dict_row) as cursor:
+                return cursor.execute(
+                    "SELECT pid, mode, granted " + OWNER_LOCK_ROWS, (LEGACY_OWNER_LOCK,)
+                ).fetchall()
+
+        [owner] = lock_rows()  # No other Agent has been started in this fixture database yet.
+        assert owner["mode"] == "ShareLock" and owner["granted"]
+        with (
+            psycopg.connect(runtime.owner, autocommit=True) as blocker,
+            ThreadPoolExecutor(max_workers=1) as executor,
+        ):
+            # Queue the exclusive lock before termination so the Agent cannot win the retry race.
+            blocker.execute("SET statement_timeout = '15s'")
+            granted = {"pid": blocker.info.backend_pid, "mode": "ExclusiveLock", "granted": True}
+            acquisition = executor.submit(
+                blocker.execute, "SELECT pg_advisory_lock(%s::bigint)", (LEGACY_OWNER_LOCK,)
+            )
+            wait_until(
+                lambda: {**granted, "granted": False} in lock_rows(),
+                "Exclusive test lock did not queue behind the Agent owner",
+                timeout=5,
+            )
+            terminated = inspector.execute(
+                "SELECT pg_terminate_backend(pid, 5000) AS terminated "
+                + OWNER_LOCK_ROWS
+                + " AND pid=%s AND mode='ShareLock' AND granted",
+                (LEGACY_OWNER_LOCK, owner["pid"]),
+            ).fetchone()
+            assert terminated == (True,)
+            acquisition.result(timeout=6)
+            assert lock_rows() == [granted]
+
+            def unready():
+                response = client.get(url + "/readyz")
+                return response if response.status_code == 503 else None
+
+            unavailable = wait_until(
+                unready, "Agent did not become unready after losing its owner session"
+            )
+            assert unavailable.json()["detail"] == "Runtime dependencies unavailable"
+            assert client.get(url + "/healthz").status_code == 200
+            assert api.query("SELECT 1 AS alive") == {"alive": 1}
+            assert redis.ping() is True
+            assert process.poll() is None
+        # Closing the dedicated blocker session releases its lock even on assertion failure.
+        ready(client, url, "/readyz")
+        [replacement] = lock_rows()
+        assert replacement["mode"] == "ShareLock" and replacement["granted"]
+        assert replacement["pid"] != owner["pid"]
+        assert process.poll() is None
+
+    submitted = api.submit(url, api.actor_a, model)
+    identifier = submitted["runId"]
+    api.held(identifier, process)
+    claimed = api.status(identifier, "running", "leased")
+    assert claimed["claim_count"] == 1 and claimed["worker_boot_id"]
+    (runtime.directory / f"release-{identifier}").touch()
+    api.status(identifier, "completed", "done")
+    api.result(url, submitted["sessionId"])
+
+
 def test_runtime_replica_and_scheduler_delivery():
     output = Path(os.environ.get("COMPASS_ACCEPTANCE_RESULTS", ROOT / "work/ci/lesson20-runtime"))
     directory = output / uuid4().hex[:8]
@@ -173,6 +283,7 @@ def test_runtime_replica_and_scheduler_delivery():
         ready(client, a, "/readyz")
         api = BusinessAPI(runtime, client)
         model = api.provider(a)
+        api.publish_initial_prompts(a)
         preview = body(
             client.post(
                 a + "/v1/analysis/schedules/preview",
@@ -187,6 +298,8 @@ def test_runtime_replica_and_scheduler_delivery():
         )
         assert preview["autoRouting"] == {"flash": False, "pro": True}
         assert len(preview["times"]) == 5
+        assert_same_instance_owner_recovery(api, a, agent_a, model)
+
         mismatched, _ = runtime.http(
             "mismatched",
             "runtime_e2e_host:create_agent",

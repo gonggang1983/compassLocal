@@ -106,7 +106,7 @@ class IsolatedRuntime:
             wait_until(redis.ping, "Redis failed readiness", transient=(RedisConnectionError,))
         self.environment = {
             "PATH": os.environ.get("PATH", "/usr/bin:/bin"),
-            "PYTHONPATH": os.pathsep.join((str(HERE), str(ROOT))),
+            "PYTHONPATH": os.pathsep.join((str(ROOT / "apps/agent/src"), str(HERE), str(ROOT))),
             "PYTHONUNBUFFERED": "1",
             "LITELLM_LOCAL_MODEL_COST_MAP": "True",
             "DATABASE_URL": dsn("runtime"),
@@ -125,6 +125,8 @@ class IsolatedRuntime:
             "COMPASS_RUNTIME_TENANT_BACKLOG": "4",
             "COMPASS_RUNTIME_CONSUMER_SLOTS": "1",
             "COMPASS_OBSERVABILITY_ENABLED": "false",
+            # ControlledExecutor bypasses model orchestration and returns a legacy RunCompleted.
+            "COMPASS_CONTEXT_RUNTIME_ENABLED": "false",
             "COMPASS_TEST_RUNTIME_DIRECTORY": str(directory),
         }
         for task in ("provision", "migrate"):
