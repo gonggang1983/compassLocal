@@ -38,6 +38,7 @@
 
 | 需求 | 标题                                                                                        | 规格     | 优先级 | 说明                                                                                                                    |
 | ---- | ------------------------------------------------------------------------------------------- | -------- | ------ | ----------------------------------------------------------------------------------------------------------------------- |
+| 964 | [Compass Agent 运行时所有权稳定性](964-agent-runtime-owner-stability/BRIEF.md) | standard | P1 | 本地 Agent 已发布；真实 PostgreSQL/Redis 恢复验收、Agent Ruff、Pyright 与非容器套件通过。 |
 | 966 | [第 30 课｜DataAgent 场景 Skill（下）：脚本协同、文件自进化与高管看板报告构建](966-lesson-30-self-evolving-dashboard-skill/BRIEF.md) | standard | P1 | 点亮 Web「看板」与「报告空间」，搭建声明式 DashboardSpec 看板报告资产引擎，升级 Skill 运行时支持沙箱只读挂载 scripts/ 硬校验与工作区 learned/ 受控文件自进化，交付「高管经营看板与深度复盘报告构建 Skill」。 |
 | 983  | [第 25 课｜长任务上下文治理：让数小时运行和多 Agent 协作不丢目标、不重做、不漂移](983-lesson-25-long-task-context/BRIEF.md)    | standard | P1     | 目标与账本、自动续轮、并发交接、授权下钻已实现；数据库、真实模型及端到端验收通过。 |
 | 978 | [Showcase 隔离与 Agent 通用能力收敛](978-showcase-isolation/BRIEF.md) | simple | P1 | 通用工具收敛、Showcase 隔离与长期规范完成；静态检查、构建、真实模型与数据库、Sandbox、审批恢复及浏览器验收通过 |

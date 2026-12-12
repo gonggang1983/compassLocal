@@ -1,10 +1,11 @@
 from collections.abc import Iterator
-from unittest.mock import patch
+from unittest.mock import AsyncMock, Mock, patch
 
 import pytest
 from compass_agent.database import Base, get_session
 from compass_agent.main import app
 from compass_agent.runtime.deployment import REVISION
+from compass_agent.runtime.durable_service import DurableRuntime
 from compass_agent.seed import seed
 from compass_agent.settings import Settings
 from fastapi.testclient import TestClient
@@ -132,6 +133,44 @@ def test_readiness_rejects_old_revision_or_missing_required_columns(readiness_en
         response = client.get("/readyz")
         assert response.status_code == 503
         assert response.json() == {"detail": "Database or migration unavailable"}
+
+
+def test_lifespan_continues_shutdown_when_owner_unlock_fails(monkeypatch, readiness_engine):
+    from compass_agent import main
+
+    owner = Mock(invalidated=False)
+    owner.scalar.side_effect = OSError("owner connection lost during unlock")
+    shutdown = Mock()
+    registry_close = AsyncMock()
+    model_tasks_close = AsyncMock()
+
+    async def attach_test_owner(runtime):
+        runtime.owner = owner
+        runtime.owner_healthy = True
+        runtime.store.ready = True
+
+    async def stop_evolution(_engine, closing):
+        await closing.wait()
+
+    monkeypatch.setattr(main, "get_engine", lambda: readiness_engine)
+    monkeypatch.setattr(main, "get_settings", Settings)
+    monkeypatch.setattr(main, "Observer", lambda _settings: Mock(shutdown=shutdown))
+    monkeypatch.setattr(main, "consume_evolution", stop_evolution)
+    monkeypatch.setattr(main.RunRegistry, "close", registry_close)
+    monkeypatch.setattr(main.ExecutionTasks, "close", model_tasks_close)
+    monkeypatch.setattr(DurableRuntime, "start", attach_test_owner)
+    monkeypatch.setattr(DurableRuntime, "start_consumers", Mock())
+
+    with TestClient(app) as client:
+        assert client.get("/healthz").status_code == 200
+
+    owner.scalar.assert_called_once()
+    owner.close.assert_called_once()
+    registry_close.assert_awaited_once()
+    model_tasks_close.assert_awaited_once()
+    shutdown.assert_called_once()
+    assert app.state.durable_runtime.owner is None
+    assert not app.state.durable_runtime.store.ready
 
 
 def test_production_runtime_read_routes_are_registered():
