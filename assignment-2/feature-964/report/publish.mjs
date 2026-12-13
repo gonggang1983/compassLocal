@@ -394,6 +394,8 @@ const invalid = expected.filter((key) => http[key]?.outcome === "error");
 if (args["require-http"]) {
   assert.equal(missing.length, 0, `缺少 HTTP 结果: ${missing.join(", ")}`);
   assert.equal(invalid.length, 0, `HTTP 夹具/断言出错，无有效对照结果: ${invalid.join(", ")}`);
+  const candidateFailures = faults.filter((fault) => http[`minimal/${fault}`].outcome !== "passed");
+  assert.equal(candidateFailures.length, 0, `候选未通过真实 HTTP 恢复: ${candidateFailures.join(", ")}`);
 }
 const totals = {};
 for (const label of Object.keys(httpLabels)) {

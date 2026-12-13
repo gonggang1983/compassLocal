@@ -82,7 +82,7 @@ for version in baseline candidate; do
         --out "$HTTP/results/$version-$fault"
     ) || rc=$?
     printf 'HTTP %s/%s exit=%s\n' "$version" "$fault" "$rc"
-    if [[ $rc != 0 && $rc != 2 ]]; then http_failed=1; fi
+    if [[ $rc != 0 && ! ( $version == baseline && $rc == 2 ) ]]; then http_failed=1; fi
   done
 done
 
