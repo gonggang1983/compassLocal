@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Compass Agent 运行时所有权稳定性技术方案</title><style>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>作业二 · 第 23 课 · Agent 运行时所有权稳定性技术方案</title><style>
 :root{color-scheme:light;--paper:#f9faf7;--surface:#fff;--ink:#172c25;--green:#245847;--muted:#4f665b;--line:#c8d5cd;--soft:#e9f0e9}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -272,92 +272,124 @@ dialog{width:min(90vw,640px);max-height:80vh;padding:20px;border:1px solid var(-
   }
 }
 </style></head>
-<body><nav class="site-nav" aria-label="交付物件"><a href="index.html">交付总览</a><a href="prd.html">PRD</a><a href="design.html" aria-current="page">技术方案</a><a href="review.html">设计评审</a><a href="code-review.html">代码评审</a><a href="test.html">测试计划</a><a href="report.html">评测报告</a></nav><header class="lesson-heading" aria-labelledby="page-title">
-    <div><p class="lesson-number">Compass · 作业二 · 技术方案</p><h1 id="page-title">Compass Agent 运行时所有权稳定性技术方案</h1><p class="lesson-question">运行时所有权、失效恢复和停机设计。</p></div>
-    <div class="lesson-controls"><details class="lesson-toc"><summary>章节目录</summary><nav aria-label="章节目录"><a href="#section-1">1. 方案概述</a><a href="#section-2">2. 详细设计与评审草图</a><a href="#section-3">3. 实施与验证</a></nav></details><button class="plain-button" type="button" data-search>检索文档</button></div></header>
+<body><nav class="site-nav" aria-label="交付物件"><a href="index.html">交付总览</a><a href="lesson23.html">第 23 课验收索引</a><a href="burst.html">多轮小并发对照</a><a href="prd.html">PRD</a><a href="design.html" aria-current="page">技术方案</a><a href="review.html">设计评审</a><a href="code-review.html">代码评审</a><a href="test.html">测试计划</a><a href="report.html">评测报告</a></nav><header class="lesson-heading" aria-labelledby="page-title">
+    <div><p class="lesson-number">Compass · 作业二 · 技术方案</p><h1 id="page-title">作业二 · 第 23 课 · Agent 运行时所有权稳定性技术方案</h1><p class="lesson-question">运行时所有权、失效恢复和停机设计。</p></div>
+    <div class="lesson-controls"><details class="lesson-toc"><summary>章节目录</summary><nav aria-label="章节目录"><a href="#section-1">需求依据与验收</a><a href="#section-2">1. 最小改动与版本边界</a><a href="#section-3">2. 详细设计</a><a href="#section-4">3. 验证与取证约束</a><a href="#section-5">4. 发布兼容与回退</a></nav></details><button class="plain-button" type="button" data-search>检索文档</button></div></header>
 <main class="document"><blockquote>
-<p>Feature 964 · 有效来源 <a href="prd.html">PRD：AC-01～03</a> · Profile <code>standard</code> · 标准模板 · 基线 <code>33c6807385bf050ce2328a9b8e4dfe02e16fa152</code></p>
+<p>Feature <a href="https://github.com/gonggang1983/compassLocal/blob/9e04d6114b1fb256e8f83b224ccea2ffa2ae3643/mai-specs/964-agent-runtime-owner-stability/BRIEF.md#L3-L34">964</a> · Profile <code>standard</code> · <a href="https://github.com/gonggang1983/compassLocal/blob/9e04d6114b1fb256e8f83b224ccea2ffa2ae3643/mai-specs/_templates/TECH_DESIGN.tmpl.md">标准模板</a> · 本方案仅适用于 <a href="https://github.com/gonggang1983/compassLocal/commit/98bda8b366dcb99a4c3b11445e6615674d2ded0d">第 23 课基线 <code>98bda8b</code></a> → <a href="https://github.com/gonggang1983/compassLocal/commit/fd72ba7b81897e521529a3b7c4fd7555fc892d89">课程候选 <code>fd72ba7</code></a>。</p>
 </blockquote>
-<h2 id="section-1" tabindex="-1">1. 方案概述</h2>
-<p>仅改 Agent <code>DurableRuntime</code> 的所有权连接生命周期。继续复用 PostgreSQL 会话级 advisory lock，共享模式和独占模式使用当前锁键；继续由现有 <code>maintain()</code> 完成依赖重试、检查点恢复和重新就绪，不新增监控服务、任务状态、超时配置或重放。数据库归属、结构和迁移不变。本次不改变 Readiness 的 HTTP 响应、任务调度与 Run fencing。</p>
-<h2 id="section-2" tabindex="-1">2. 详细设计与评审草图</h2>
-<p>当前实现有三个风险点：<code>acquire_owner()</code> 在 connect 成功但后续执行异常时缺回收；失败心跳只在 driver 已标记失效时触发回收；<code>close()</code> 先取消维护任务再释放锁，但 <code>asyncio.to_thread()</code> 的取消不会停止底层同步调用。同时，解锁异常会跳过 <code>close()</code>。</p>
-<p>先配置 autocommit，再从 SQLAlchemy 池 detach 所有权连接，成功后才执行锁 SQL。SQLAlchemy 2.0.43 的 QueuePool 探针确认，<code>execution_options()</code> 需要仍关联的池记录来注册隔离级别重置回调；先 detach 必然报错。成功 detach 立即返还池槽；锁状态未知的会话不会回到业务池。复查探针也确认：SQLAlchemy 2.0.43 对 detached 连接执行 <code>invalidate()</code> 时可丢掉 DBAPI 引用而不物理关闭。因此 detach 前保留同一 DBAPI 引用，成功 detach 后才承担直接关闭责任；先尝试关闭门面，若门面原已失效、关闭抛异常或 psycopg 明确报告 <code>closed=False</code>，再直接关闭仍持有的 DBAPI。正常关闭成功时不重复关闭。配置或 detach 失败时尚未运行锁 SQL，只关闭已取得的句柄。仅在锁明确取得后设置 <code>self.owner</code>。锁竞争沿用 <code>ModelError</code>；获取失败、心跳丢失均关闭物理会话。正常停机按当前模式尝试解锁，不论结果均关闭物理会话。记录阶段、异常类型或固定提示；每次释放只摘取一次 owner，连接清理异常不覆盖已有业务失败。专用连接需要一个数据库会话，数量仍为每 Agent 副本最多一个；池配额不再包含它。</p>
-<p>以下为评审用伪代码，尚未作为运行证据：</p>
-<div class="code-block"><div class="code-tools"><span>python</span><button type="button" data-wrap aria-pressed="false">自动换行</button><button type="button" data-copy>复制</button></div><pre tabindex="0" aria-label="代码内容"><code># acquire_owner: obtain -&gt; configure -&gt; detach -&gt; acquire -&gt; publish，失败按原错误退出
-connection = engine.connect()
-detached_dbapi = None
-try:
-    connection.execution_options(isolation_level=&quot;AUTOCOMMIT&quot;)
-    dbapi = connection.connection.dbapi_connection
-    connection.detach()
-    detached_dbapi = dbapi
-    if connection.scalar(lock_sql_for_current_mode) is not True:
-        raise ModelError(&quot;runtime_owner_unavailable&quot;, 503)
-except Exception:
-    close_connection(connection, detached_dbapi)  # 不覆盖原错误
-    raise
-self.owner, self._owner_dbapi = connection, detached_dbapi
-
-# maintain: 单独识别 owner 心跳失败，Redis / policy 故障不主动交还健康的 owner
-try:
-    await owner_io(owner.execute, health_sql)  # 等待同步调用真正退出
-except Exception:
-    self.owner_healthy = self.store.ready = self.recovered = False
-    for control in self.controls.values():
-        control.request_stop(&quot;shutdown&quot;)
-    await owner_io(release_owner, discard=True)
-    raise
-
-# 多次取消只作用于外层等待，不能穿透到 owner DB 线程或停机任务
-inner = asyncio.ensure_future(operation)
-cancelled = False
-while not inner.done():
-    try:
-        await asyncio.shield(inner)
-    except asyncio.CancelledError:
-        cancelled = True
-    except Exception:
-        break
-if cancelled:
-    # inner 已完成，读取已完成任务结果以回收异常，再传播取消
-    if not inner.cancelled():
-        inner.exception()
-    raise asyncio.CancelledError
-return inner.result()
-
-# start 在所持资源交给 ticker 前收到取消：等 acquire 退出，经同一 guard 释放 owner，再重抛。
-# close 入口设置 stop_consumers 并撤销 readiness，阻止新准入/领取。
-# 保留已受理任务的 publisher 收尾窗口；maintain 不得重新发布 ready。
-# 以整个 cleanup 为受保护操作，等待 consumer 停止与维护任务 drain。
-# cleanup 的 finally 释放 owner，防止前序组件关闭失败跳过它；只在维护已退出后调用。
-# release_owner：先摘除句柄，可用时尝试对应 unlock，finally 关闭已 detach 的连接。</code></pre></div><p>关键不变量：一条连接不会同时被维护线程和停机路径操作；所有权 SQL 永远不在仍关联业务池的连接上执行；心跳失败后不允许旧 owner 继续授权。<code>owner_io</code> 仅保护所有权连接的同步调用，不将取消屏蔽到其他维保/运行路径。它不缩短 PostgreSQL 调用时间：底层调用未返回时停机会等待，保留既有驱动行为；以强行并发 close 换取短停机会破坏连接安全。清理连接出错仅记安全摘要；若 SQLAlchemy 自己无法销毁/归还连接，仍需维护者观测日志处理。数据库等待耗时与 driver 行为留给真实环境验证。</p>
-<h2 id="section-3" tabindex="-1">3. 实施与验证</h2>
+<h2 id="section-1" tabindex="-1">需求依据与验收</h2>
+<p><strong>在原连接状态已不可信时，把 PostgreSQL 所有权退回到可重新竞争的状态；依赖恢复后，同一个 Agent 进程能用原 Run 入口接收、领取、完成并读回新任务。</strong> 修复位于 <code>DurableRuntime</code>，复用会话级 advisory lock 与现有维护循环。目标是故障时安全降级和恢复，未设定线上恢复时限。</p>
+<p><a href="https://github.com/gonggang1983/compassLocal/blob/9e04d6114b1fb256e8f83b224ccea2ffa2ae3643/mai-specs/964-agent-runtime-owner-stability/spec/PRD.md#L17-L28">PRD</a> 是需求与 AC 唯一维护源；<a href="https://github.com/gonggang1983/compassLocal/blob/9e04d6114b1fb256e8f83b224ccea2ffa2ae3643/mai-specs/964-agent-runtime-owner-stability/test/TEST_PLAN.md#L23-L34">验收场景 TC-01</a> 提供场景约束。下面将其映射到第 23 课实现及同版本证据。</p>
+<div class="table-wrap" role="region" aria-label="可横向滚动的表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>AC</th>
+<th>第 23 课基线问题</th>
+<th>课程适配与通过条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>AC-01 / FR-01：获取及争锁</strong></td>
+<td><a href="https://github.com/gonggang1983/compassLocal/blob/98bda8b366dcb99a4c3b11445e6615674d2ded0d/apps/agent/src/compass_agent/runtime/durable_service.py#L307-L314">持锁占用业务池槽，查询异常可能跳过关闭</a>。</td>
+<td>在锁 SQL 前归还池槽并分离物理会话。明确返回 <code>True</code> 才登记 owner；竞争失败或查询异常后不登记 owner，并回收句柄。尤其要验证 SQL 曾加锁再抛错时，原 backend 退出且锁不残留，业务池不会复用它。</td>
+</tr>
+<tr>
+<td><strong>AC-02 / FR-02：心跳、重取与取消</strong></td>
+<td><a href="https://github.com/gonggang1983/compassLocal/blob/98bda8b366dcb99a4c3b11445e6615674d2ded0d/apps/agent/src/compass_agent/runtime/durable_service.py#L382-L417">旧循环主要以驱动 <code>invalidated</code> 判定是否丢弃 owner</a>，非断连 SQL 异常会降级却保留旧 owner；取消协程不会停掉线程里的同步 SQL。</td>
+<td>心跳异常立即撤销就绪和所有权健康，通知在途 Run，再关闭旧会话；原循环重取，依赖检查及恢复完成后才重新就绪。启动取消、停机及重复取消下均要先等在途 owner 操作结束。真实 PostgreSQL/Redis 中必须见到同实例旧 PID 退出、新 PID 接任以及恢复后 Run 的领取、完成与 HTTP 读回。</td>
+</tr>
+<tr>
+<td><strong>AC-03 / FR-03：停机释放</strong></td>
+<td><a href="https://github.com/gonggang1983/compassLocal/blob/98bda8b366dcb99a4c3b11445e6615674d2ded0d/apps/agent/src/compass_agent/runtime/durable_service.py#L817-L831">基线解锁异常可能越过连接关闭</a>，也未检查解锁结果。</td>
+<td>正常停机按原共享/独占模式解锁；返回非 <code>True</code> 或抛错仍关闭可疑会话，不回业务池。进程保持未就绪，owner 释放异常不跳过上层清理；新增 Runtime 日志只写阶段、固定原因或异常类型，不写原始异常。</td>
+</tr>
+</tbody></table></div>
+<h2 id="section-2" tabindex="-1">1. 最小改动与版本边界</h2>
+<p><a href="https://github.com/gonggang1983/compassLocal/compare/98bda8b366dcb99a4c3b11445e6615674d2ded0d...fd72ba7b81897e521529a3b7c4fd7555fc892d89">固定比较</a> 中，基线是候选直接父提交，也是两者的合并基点。唯一生产改动在 <a href="https://github.com/gonggang1983/compassLocal/blob/fd72ba7b81897e521529a3b7c4fd7555fc892d89/apps/agent/src/compass_agent/runtime/durable_service.py"><code>runtime/durable_service.py</code></a>，另有六个测试或夹具文件。第 23 课已有持久队列、跨副本领取、Scheduler 和 PostgreSQL 会话锁；此次保留原有 <a href="https://github.com/gonggang1983/compassLocal/blob/fd72ba7b81897e521529a3b7c4fd7555fc892d89/apps/agent/src/compass_agent/runtime/deployment.py#L8-L17">锁键 <code>LEGACY_OWNER_LOCK = 985001</code></a>、共享/独占模式、租约 fencing、Run 状态与恢复策略、授权及公开 HTTP 契约。无 UI、配置默认值、依赖锁、CI 或数据库迁移变化，也不引入新服务、新池或重放逻辑。</p>
+<p><a href="https://github.com/gonggang1983/compassLocal/blob/9e04d6114b1fb256e8f83b224ccea2ffa2ae3643/mai-specs/964-agent-runtime-owner-stability/design/TECH_DESIGN.md">第 31 课原技术方案</a> 基于 <code>33c6807</code>，其历史实现 <code>315fe5d</code> 的<a href="https://github.com/gonggang1983/compassLocal/blob/315fe5d79f5ec1d932519ee6d1ad6d6170c5abd2/apps/agent/src/compass_agent/runtime/durable_service.py#L942-L975">停机流程</a> 还处理 Goal ticker、publisher 与 ContextOps。第 23 课只等本课的维护、进度 ticker 和已有任务收尾，沿用旧交付协议；不引入后续课程的 Goal ticker、ContextOps、动态资产路径或新版 publisher 收尾。第 31 课方案和评审保留历史作用，其基线、全量回归与部署结果不作为课程验收证据。</p>
+<h2 id="section-3" tabindex="-1">2. 详细设计</h2>
+<h3 id="heading-4" tabindex="-1">2.1 获取与释放：先脱池，再触碰会话锁</h3>
+<p><code>DurableRuntime</code> 保存 <code>owner</code>（SQLAlchemy 门面）和 <code>_owner_dbapi</code>（同一物理会话的原句柄）。<a href="https://github.com/gonggang1983/compassLocal/blob/fd72ba7b81897e521529a3b7c4fd7555fc892d89/apps/agent/src/compass_agent/runtime/durable_service.py#L327-L344">获取顺序</a> 为借连接 → <code>AUTOCOMMIT</code> → 取 DBAPI 引用 → <code>detach()</code> → 才执行 <code>pg_try_advisory_lock_shared</code>（分布式）或 <code>pg_try_advisory_lock</code>（独占）。<code>AUTOCOMMIT</code> 在连接还关联池记录时设置；会话级锁不会随事务结束释放。<code>detach()</code> 立即释出业务池槽，后续锁 SQL 即使结果未知，也不会把这个会话放回池。</p>
+<ul>
+<li>连接获取失败尚无可关闭句柄；设置或脱池失败时尚未执行锁 SQL，只关闭已取到的门面。脱池成功后锁返回 <code>False</code>、其他非 <code>True</code> 结果或抛错，都关闭本次会话，并保留原错误；竞争失败沿用 <code>runtime_owner_unavailable</code>。只有 <code>True</code> 才登记句柄。登记 owner 与发布 <code>store.ready</code> 是两件事。</li>
+<li><a href="https://github.com/gonggang1983/compassLocal/blob/fd72ba7b81897e521529a3b7c4fd7555fc892d89/apps/agent/src/compass_agent/runtime/durable_service.py#L346-L394">释放路径</a> 先摘下两个句柄并清除 <code>owner_healthy</code>。正常停机和启动取消时，对未失效连接尝试对应的 <code>pg_advisory_unlock_shared</code> / <code>pg_advisory_unlock</code>，要求严格 <code>True</code>；心跳失败只丢弃旧会话，避免再向不可信连接发 SQL。成功、未确认、抛错及已失效均进入关闭路径。</li>
+<li><code>Connection.close()</code> 是首选；脱池门面失效后可能丢失 DBAPI 引用。若门面原已失效、关闭抛错，或 psycopg 明确报告 <code>closed=False</code>，尝试直接关闭保存的原 DBAPI 句柄。无该句柄时不额外关闭底层连接。应用告警限定为阶段、固定原因或错误类型；不承诺驱动或操作系统层的关闭永远成功，也不改第三方日志配置。</li>
+</ul>
+<p>只在正常停机补一个 <code>close()</code>，无法堵住获取异常后的残锁或常态池槽占用；只把失效连接标记为失效，无法保证脱池会话物理关闭。借用现有 engine 脱池能同时覆盖这两个问题，代价是数据库容量需单独预留每个有 owner 的副本一个常驻会话，不能把业务池大小当作数据库总连接上限。</p>
+<h3 id="heading-5" tabindex="-1">2.2 就绪与锁状态</h3>
+<div class="table-wrap" role="region" aria-label="可横向滚动的表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th>持有情况</th>
+<th>允许的动作与退出条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>无 owner / 竞争失败</td>
+<td>无已登记句柄；未确认的候选会话正在关闭或已关闭。</td>
+<td>保持未就绪；启动流程在已配置并进入获取尝试后失败也会创建 ticker，维护循环下次无 owner 时重试。</td>
+</tr>
+<tr>
+<td>有锁、校验中</td>
+<td>PostgreSQL 明确授锁，owner 已登记；<code>owner_healthy</code> 是内部信号，独占模式获取时可先设为真。</td>
+<td>等 Redis、分布式策略（适用时）和原有恢复流程。只有既有检查和维护步骤通过，且没有停机时，维护循环才置 <code>store.ready=True</code>。</td>
+</tr>
+<tr>
+<td>就绪</td>
+<td>已通过本轮依赖检查和恢复。</td>
+<td>对外 <a href="https://github.com/gonggang1983/compassLocal/blob/fd72ba7b81897e521529a3b7c4fd7555fc892d89/apps/agent/src/compass_agent/main.py#L167-L199">readiness</a> 仍独立检查数据库、迁移版本与 <code>store.ready</code>；<code>/healthz</code> 仍是进程存活。保持现有 Run 准入和租约。</td>
+</tr>
+<tr>
+<td>心跳失败 / 依赖失败</td>
+<td><code>SELECT 1</code> 抛错（含未断连）或发现连接已 <code>invalidated</code> 时，先置 <code>store.ready</code>、<code>owner_healthy</code>、<code>recovered</code> 为假，再通知现有 controls <code>request_stop(&quot;shutdown&quot;)</code>，丢弃旧会话。Redis/策略单独失败时同样撤掉就绪及健康标记，保留仍可信的 owner。</td>
+<td>复用 <a href="https://github.com/gonggang1983/compassLocal/blob/fd72ba7b81897e521529a3b7c4fd7555fc892d89/apps/agent/src/compass_agent/runtime/durable_service.py#L460-L497">维护循环</a> 与原 0.5 秒退避；缺 owner 时重新获取，按原检查、恢复及 publisher 逻辑恢复就绪。退避周期并非故障恢复 SLA。</td>
+</tr>
+<tr>
+<td>停机</td>
+<td>入口先设置 <code>stop_consumers</code>，同时撤 <code>store.ready</code>；可暂有已受理 Run 收尾。</td>
+<td><a href="https://github.com/gonggang1983/compassLocal/blob/fd72ba7b81897e521529a3b7c4fd7555fc892d89/apps/agent/src/compass_agent/runtime/store.py#L375-L379">新提交</a>、<a href="https://github.com/gonggang1983/compassLocal/blob/fd72ba7b81897e521529a3b7c4fd7555fc892d89/apps/agent/src/compass_agent/runtime/commands.py#L43-L53">新恢复</a> 与<a href="https://github.com/gonggang1983/compassLocal/blob/fd72ba7b81897e521529a3b7c4fd7555fc892d89/apps/agent/src/compass_agent/runtime/run_scheduler.py#L235-L239">新领取</a>及<a href="https://github.com/gonggang1983/compassLocal/blob/fd72ba7b81897e521529a3b7c4fd7555fc892d89/apps/agent/src/compass_agent/runtime/run_scheduler.py#L408-L420">新推进</a>沿用原准入判定；维护循环不重新发布就绪。等 owner 操作退出后才解锁/关闭。</td>
+</tr>
+</tbody></table></div>
+<h3 id="heading-6" tabindex="-1">2.3 取消的正确性：保护同一个操作，不重启 SQL</h3>
+<p><a href="https://github.com/gonggang1983/compassLocal/blob/fd72ba7b81897e521529a3b7c4fd7555fc892d89/apps/agent/src/compass_agent/runtime/durable_service.py#L44-L59"><code>_drain_on_cancel</code></a> 把操作放入单一 task，再循环 <code>shield</code> 等待。一次或多次外层取消只标记取消，始终继续等同一个 task；任务结束后读取结果，若外层已取消则先取走任务异常再传播取消。<code>asyncio.to_thread()</code> 启动的同步调用未退出时，对其任务仅调用一次 <code>shield</code> 或只 <code>cancel()</code> ticker 都无法安全释放会话。</p>
+<div class="code-block"><div class="code-tools"><span>text</span><button type="button" data-wrap aria-pressed="false">自动换行</button><button type="button" data-copy>复制</button></div><pre tabindex="0" aria-label="代码内容"><code>评审示意（概括第 23 课实现；片段本身不是运行证据）
+启动：drain(acquire_owner) → 依赖检查与恢复 → 建立 ticker
+  启动被取消：在启动路径退出前 drain(release_owner(unlock=True))，再传播取消
+维护：无 owner 则 drain(acquire_owner) → drain(check_owner)
+  owner 心跳错误：撤就绪/健康/恢复标记 → 通知 controls → drain(release_owner()) → 下一轮
+停机：stop_consumers.set()，store.ready=False → drain(_close())
+  等消费者（沿用 8 秒窗口），取消并等维护/进度 ticker 退出
+  通知 controls，等已受理任务（沿用 8 秒窗口），关闭 streams
+  finally: release_owner(unlock=True)，此时 ticker 的 owner 操作已退出</code></pre></div><p><a href="https://github.com/gonggang1983/compassLocal/blob/fd72ba7b81897e521529a3b7c4fd7555fc892d89/apps/agent/src/compass_agent/runtime/durable_service.py#L423-L446">启动交接</a> 与<a href="https://github.com/gonggang1983/compassLocal/blob/fd72ba7b81897e521529a3b7c4fd7555fc892d89/apps/agent/src/compass_agent/runtime/durable_service.py#L881-L909">停机顺序</a> 要一起审：启动阶段尚未交给 ticker 的 owner 由启动路径收回；进入运行后，停机先等维护任务排空，再释放会话。保护范围是 owner 同步操作和停机自身，未给其他业务工作加取消屏障，也未给 SQL 增加超时。底层调用持续阻塞时停机会等待；两个 8 秒窗口不能作为停机上限。owner 解锁/连接关闭异常被就地处理后，<a href="https://github.com/gonggang1983/compassLocal/blob/fd72ba7b81897e521529a3b7c4fd7555fc892d89/apps/agent/src/compass_agent/main.py#L138-L156">应用 lifespan</a> 可继续 registry、模型任务和观测关闭；本项不担保无关组件异常后的全局关闭。</p>
+<h2 id="section-4" tabindex="-1">3. 验证与取证约束</h2>
 <div class="table-wrap" role="region" aria-label="可横向滚动的表格" tabindex="0"><table>
 <thead>
 <tr>
 <th>任务</th>
-<th>文件</th>
-<th>验收</th>
+<th>固定源码／归档与证据边界</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>T1 回收获取失败和不确定解锁的连接</td>
-<td><code>runtime/durable_service.py</code></td>
-<td>AC-01、AC-03：检查真实 SQLAlchemy 连接 API 行为与故障注入顺序。</td>
+<td>实现并审查 AC-01～03</td>
+<td><a href="https://github.com/gonggang1983/compassLocal/blob/fd72ba7b81897e521529a3b7c4fd7555fc892d89/apps/agent/tests/test_runtime_owner_lifecycle.py#L134-L250">生命周期回归</a>覆盖竞争/错误、两种解锁模式、心跳失效；<a href="https://github.com/gonggang1983/compassLocal/blob/fd72ba7b81897e521529a3b7c4fd7555fc892d89/apps/agent/tests/test_runtime_owner_lifecycle.py#L314-L440">取消与停机回归</a>用线程门闩控制顺序，覆盖重复取消与停机不重新就绪；<a href="https://github.com/gonggang1983/compassLocal/blob/fd72ba7b81897e521529a3b7c4fd7555fc892d89/apps/agent/tests/test_api.py#L138-L170">lifespan 回归</a>断言 owner 解锁失败后其他关闭仍继续。替身验证顺序与日志，物理释放须由真实 PG 验证。</td>
 </tr>
 <tr>
-<td>T2 串行化所有权 SQL 与停机，心跳失败后重新获取</td>
-<td>同上</td>
-<td>AC-02：锁等待用线程事件控制，验证先 drain 后 close；故障后 readiness 恢复。</td>
+<td>验证真实连接和两模式</td>
+<td><a href="https://github.com/gonggang1983/compassLocal/blob/fd72ba7b81897e521529a3b7c4fd7555fc892d89/apps/agent/tests/test_durable_runtime_faults.py#L170-L221">真实 PostgreSQL 池/锁回归</a>检查业务池容量为一且无溢出时，业务查询仍获独立 backend，按共享/独占模式观测锁与停机后 PID。量化对照使用<a href="https://github.com/gonggang1983/compassLocal/blob/3481d8e04e124e7ce118f86c214b82d0ce5986fd/assignment-2/feature-964/report/compare.sh#L22-L65">同一 Owner 评测脚本和固定环境</a>，不能拿 SQLite、回归/用例数或夹具强清理结果代替。</td>
 </tr>
 <tr>
-<td>T3 运行回归与业务验收</td>
-<td><code>tests/test_runtime_owner_lifecycle.py</code>；复用现有集成环境</td>
-<td>相关测试及 Agent 门禁；隔离真实 PostgreSQL/Redis 验证 readiness 与任务实际领取。</td>
+<td>验证实际消费和历史接口</td>
+<td><a href="https://github.com/gonggang1983/compassLocal/blob/fd72ba7b81897e521529a3b7c4fd7555fc892d89/apps/agent/tests/replica_e2e/runtime_e2e.py#L195-L287">候选同实例故障 E2E</a> 走旧版真实消费及 Scheduler 流程；<a href="https://github.com/gonggang1983/compassLocal/blob/fd72ba7b81897e521529a3b7c4fd7555fc892d89/apps/agent/tests/replica_e2e/runtime_e2e.py#L70-L92">PromptOps 初始化</a>、<a href="https://github.com/gonggang1983/compassLocal/blob/fd72ba7b81897e521529a3b7c4fd7555fc892d89/apps/agent/tests/replica_e2e/runtime_e2e_env.py#L107-L132">子进程源码路径和 Context Runtime 开关</a>、<a href="https://github.com/gonggang1983/compassLocal/blob/fd72ba7b81897e521529a3b7c4fd7555fc892d89/apps/agent/tests/replica_e2e/runtime_e2e_host.py#L19-L117">授权和固定答复执行器</a>仅属夹具。量化 HTTP 另用同源夹具比对两棵干净源码树；不把候选测试适配自身计为生产收益。</td>
 </tr>
 </tbody></table></div>
-<p>可按现有 Agent 进程替换流程发布，无数据迁移。需要回滚时使用上一个 Agent 构建；无需改写已持久化 Run，继续沿用原有运行恢复策略。</p>
+<p><strong>已有量化结论。</strong> <a href="https://github.com/gonggang1983/compassLocal/blob/c41e48f4faa0e4e3d30a51c478344a1e943052b4/assignment-2/feature-964/report/REPORT.md#L13-L47">Owner 归档</a> 每版 90 个试次（两种锁模式，各九类、每类五次）。争锁为 <code>10/10 → 10/10</code>；单槽业务查询、获取 SQL 异常各 <code>0/10 → 10/10</code>；启动与停机重复取消各 <code>0/10 → 10/10</code>；解锁异常及未确认各 <code>0/10 → 10/10</code>。有显式 PID 断言的试次，超期未关 owner backend <code>70/70 → 0/70</code>；夹具强清理前残锁 <code>30/90 → 0/90</code>，两组指标有交集，不能相加。获取 SQL 异常场景撤掉注入后显式调用 <code>start()</code>，只直接证明无需外部清理即可重新获取；初次 <code>start()</code> 的获取查询失败后原 ticker 自行重取由源码支持，归档中没有专门试次。</p>
+<p><a href="https://github.com/gonggang1983/compassLocal/blob/c41e48f4faa0e4e3d30a51c478344a1e943052b4/assignment-2/feature-964/report/REPORT.md#L49-L69">HTTP 归档</a> 中，基线强制断连原本就能恢复，新增收益集中在未使驱动连接失效的 <code>22012</code> 心跳错误。候选两场故障均 <code>passed</code>：同 Agent 进程和 worker boot ID，旧 backend 退出并换新，<code>/readyz</code> <code>200 → 503 → 200</code>，同一 Run ID 经 <code>running/leased → completed/done</code> 并 HTTP 读回，伴随执行账本与非空 Redis Stream。正常固定任务 <code>6/6 → 6/6</code>，故障后完成且读回 <code>3/6 → 6/6</code>（分母是<strong>计划任务</strong>，含超时未提交的任务）。每个版本/故障一轮，每批三条串行任务；不据此推断真实授权、模型质量、多并发能力或线上 SLA。多副本与 Scheduler 的证据来自独立候选 E2E，不来自四组量化 HTTP 样本。</p>
+<p><strong>验收门闩和剩余范围。</strong> <a href="https://github.com/gonggang1983/compassLocal/blob/3481d8e04e124e7ce118f86c214b82d0ce5986fd/assignment-2/feature-964/lesson23-verification/CODE_REVIEW.md">课程评审</a> 指出旧归档会接受候选探针超时；后续<a href="https://github.com/gonggang1983/compassLocal/blob/3481d8e04e124e7ce118f86c214b82d0ce5986fd/assignment-2/feature-964/report/compare.sh#L71-L91">复现脚本</a>只允许基线退出 <code>2</code>，<a href="https://github.com/gonggang1983/compassLocal/blob/3481d8e04e124e7ce118f86c214b82d0ce5986fd/assignment-2/feature-964/report/publish.mjs#L376-L399">发布器</a>要求两类候选故障均 <code>passed</code>。验收仍核对明细及计划任务读回数，不能用旧评测退出 <code>0</code> 或 HTTP 只回 <code>200</code> 替代。按<a href="https://github.com/gonggang1983/compassLocal/blob/c4a7ec9f6435cceccc9336b5a602b3ffd8e7ed7f/assignment-2/feature-964/lesson23-verification/README.md#L19-L37">固定候选验收记录</a>，锁定安装、lint、格式、类型检查通过，真实 PG 故障集 <code>5</code> 通过，此课副本和 Scheduler E2E <code>1</code> 通过；非容器 Agent pytest <strong>542 通过、8 跳过、9 失败</strong>。在指定基线上只复跑相关三个 Workflow 测试文件，复现同九失败；无证据将这九项归于 owner 改动，不更改全量门禁失败状态，也不推断 Workflow 根因。本文引用已有记录，没有新增实验。</p>
+<h2 id="section-5" tabindex="-1">4. 发布兼容与回退</h2>
+<p>按现有 Agent 替换流程部署候选；<a href="https://github.com/gonggang1983/compassLocal/blob/9e04d6114b1fb256e8f83b224ccea2ffa2ae3643/docs/database-migrations.md">Agent 数据库迁移规范</a>的所有权边界不变，本次无 revision、SQL 或数据回填，也无需 Web / Scheduler 同步发版。对同一数据库先按原锁模式停掉待替换实例、让现有 Run 收尾、确认其 backend 不再持锁，再启动替代进程；不要为加快切换绕开锁或 fencing。分布式部署可能仍有其他合法共享持锁者，核对的是被替换实例的 backend 和锁，而非整个锁键上零持有者。上线观察 <code>/readyz</code> 恢复及至少一条新 Run 真的被领取、完成并读回。保留既有恢复规则和配置。</p>
+<p>如需回退，先停止候选并按同样顺序等会话释放，再恢复第 23 课基线 Agent 构建 <code>98bda8b</code>；保留数据库、Redis、队列与已持久化 Run，不降迁移版本、不清历史、不人工重写租约。若未确认旧会话退出，保持未就绪并检查现有数据库会话及锁；不能把 <code>unlock</code> 未确认当成已释放。回退也会恢复基线已知缺陷（业务池槽占用与部分异常后的会话残留/恢复失败），不把回退后的基本烟测视为这些缺陷已消失。此节为操作设计，未宣称执行上线或回退演练。</p>
 </main>
 <dialog id="search" aria-labelledby="search-title"><div class="search-head"><strong id="search-title">检索本页</strong><button type="button" data-close>关闭</button></div><label class="search-field">关键词<input type="search" autofocus placeholder="输入文字或代码（Ctrl / ⌘ + K）"></label><p class="search-status" role="status"></p><div class="search-results"></div></dialog><p id="notice" role="status"></p>
 <script>(() => {

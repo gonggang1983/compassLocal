@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>业务测试计划：Compass Agent 运行时所有权稳定性</title><style>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>作业二 · 第 23 课适配与验收索引</title><style>
 :root{color-scheme:light;--paper:#f9faf7;--surface:#fff;--ink:#172c25;--green:#245847;--muted:#4f665b;--line:#c8d5cd;--soft:#e9f0e9}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -272,63 +272,94 @@ dialog{width:min(90vw,640px);max-height:80vh;padding:20px;border:1px solid var(-
   }
 }
 </style></head>
-<body><nav class="site-nav" aria-label="交付物件"><a href="index.html">交付总览</a><a href="prd.html">PRD</a><a href="design.html">技术方案</a><a href="review.html">设计评审</a><a href="code-review.html">代码评审</a><a href="test.html" aria-current="page">测试计划</a><a href="report.html">评测报告</a></nav><header class="lesson-heading" aria-labelledby="page-title">
-    <div><p class="lesson-number">Compass · 作业二 · 测试计划</p><h1 id="page-title">业务测试计划：Compass Agent 运行时所有权稳定性</h1><p class="lesson-question">业务验收用例与覆盖范围。</p></div>
-    <div class="lesson-controls"><details class="lesson-toc"><summary>章节目录</summary><nav aria-label="章节目录"><a href="#section-1">范围与依据</a><a href="#section-2">已有测试覆盖</a><a href="#section-3">业务验收用例</a><a href="#section-4">待确认与补齐事项</a></nav></details><button class="plain-button" type="button" data-search>检索文档</button></div></header>
-<main class="document"><p>返回需求简报</p>
-<blockquote>
-<p>Feature 964 · Profile <code>standard</code> · 测试计划模板 · 有效需求与 AC：<a href="prd.html#section-4">PRD §4</a> · 实施依据：<a href="design.html">技术方案</a>。本文定义验收用例；执行证据见实施记录。</p>
-</blockquote>
-<h2 id="section-1" tabindex="-1">范围与依据</h2>
-<p>重点验证同一 Agent 实例失去 PostgreSQL owner 后先降级、再重新就绪，并在真实 PostgreSQL/Redis 上经既有入口领取、执行并交付恢复后新提交的 Run。保留共享/独占锁、权限、租约 fencing、Run 状态与结果契约。无公开 API、UI、配置、数据库结构或迁移变化；只为验收初始化<strong>现有 schema</strong>。不覆盖全库切换、在途 Run 重放策略扩展或恢复 SLA。</p>
-<h2 id="section-2" tabindex="-1">已有测试覆盖</h2>
+<body><nav class="site-nav" aria-label="交付物件"><a href="index.html">交付总览</a><a href="lesson23.html">第 23 课验收索引</a><a href="burst.html">多轮小并发对照</a><a href="prd.html">PRD</a><a href="design.html">技术方案</a><a href="review.html">设计评审</a><a href="code-review.html">代码评审</a><a href="test.html" aria-current="page">测试计划</a><a href="report.html">评测报告</a></nav><header class="lesson-heading" aria-labelledby="page-title">
+    <div><p class="lesson-number">Compass · 作业二 · 测试计划</p><h1 id="page-title">作业二 · 第 23 课适配与验收索引</h1><p class="lesson-question">业务验收用例与覆盖范围。</p></div>
+    <div class="lesson-controls"><details class="lesson-toc"><summary>章节目录</summary><nav aria-label="章节目录"><a href="#section-1">版本与适配边界</a><a href="#section-2">诊断、验收标准、实现与证据</a><a href="#section-3">固定候选的本轮执行记录</a><a href="#section-4">不做外推</a></nav></details><button class="plain-button" type="button" data-search>检索文档</button></div></header>
+<main class="document"><p>本页是课程候选的验收入口。<strong>测试对象为 <code>fd72ba7b81897e521529a3b7c4fd7555fc892d89</code>，不是第 31 课版本。</strong> 原技术方案与两份旧评审作为历史工程材料保留；其中 <code>33c6807</code>、<code>315fe5d</code> 和 833 项 Agent 回归的结果均不计入本页。</p>
+<h2 id="section-1" tabindex="-1">版本与适配边界</h2>
+<ul>
+<li><a href="https://github.com/gonggang1983/compassLocal/commit/98bda8b366dcb99a4c3b11445e6615674d2ded0d">指定课程基线 <code>98bda8b</code></a>（<code>lesson-23-checkpoint-20261122</code>）是<a href="https://github.com/gonggang1983/compassLocal/commit/fd72ba7b81897e521529a3b7c4fd7555fc892d89">候选 <code>fd72ba7</code></a>的直接父提交。<a href="https://github.com/gonggang1983/compassLocal/compare/98bda8b366dcb99a4c3b11445e6615674d2ded0d...fd72ba7b81897e521529a3b7c4fd7555fc892d89">固定比较</a>含一个生产文件、六个测试或夹具文件。</li>
+<li>第 23 课已有持久队列、跨副本领取、Scheduler 和 PostgreSQL advisory lock：保留原锁键、租约 fencing、授权、API 和迁移版本；未移植后续课程的 Goal ticker、ContextOps、动态资产路径或新版 publisher 收尾。真实 E2E 使用 PromptOps 初始化、授权替身和匹配旧交付协议的受控执行器，均限测试环境。</li>
+<li><a href="https://github.com/gonggang1983/compassLocal/blob/assignment-2-feature-964-lesson23/assignment-2/feature-964/lesson23-verification/CODE_REVIEW.md">第 23 课代码评审</a>、<a href="https://github.com/gonggang1983/compassLocal/tree/c4a7ec9f6435cceccc9336b5a602b3ffd8e7ed7f/assignment-2/feature-964/lesson23-verification/logs">固定候选门禁日志与退出码</a>、<a href="https://github.com/gonggang1983/compassLocal/tree/assignment-2-feature-964-lesson23/assignment-2/feature-964/lesson23-verification/workflow-pair">Workflow 两版失败对照</a>；<a href="https://github.com/gonggang1983/compassLocal/blob/c41e48f4faa0e4e3d30a51c478344a1e943052b4/assignment-2/feature-964/report/REPORT.md">量化评测与可复制复现</a>。</li>
+</ul>
+<h2 id="section-2" tabindex="-1">诊断、验收标准、实现与证据</h2>
 <div class="table-wrap" role="region" aria-label="可横向滚动的表格" tabindex="0"><table>
 <thead>
 <tr>
-<th>需求 / 业务行为</th>
-<th>已有测试或入口</th>
-<th>覆盖范围与仍需补验的部分</th>
+<th>验收</th>
+<th>基线诊断</th>
+<th>候选改动</th>
+<th>同版本证据与判定</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>AC-01、AC-03；AC-02 的心跳释放和在途 SQL 停机串行</td>
-<td>所有权连接专项。开发检查入口： <code>uv run --locked pytest -q apps/agent/tests/test_runtime_owner_lifecycle.py</code> 和 <code>pnpm lint -F agent</code>、<code>pnpm typecheck -F agent</code>、<code>pnpm test -F agent</code>。</td>
-<td>引用开发结果，不另写业务用例。补测锁竞争/查询异常的回收、两锁模式的关闭及异常/未确认解锁时的废弃与后续清理、安全日志，以及心跳失败后清除旧 owner 与在途 SQL 先结束后解锁/关闭。单元证据不代替真实服务验收。</td>
+<td>AC-01：竞争和查询异常回收</td>
+<td>获取后应用连接池槽被占用；锁 SQL 抛异常时原物理会话可能仍持锁</td>
+<td><a href="https://github.com/gonggang1983/compassLocal/blob/fd72ba7b81897e521529a3b7c4fd7555fc892d89/apps/agent/src/compass_agent/runtime/durable_service.py#L327-L363">autocommit、保留 DBAPI、detach 后加锁；不确认即不发布 owner</a></td>
+<td>争锁 10/10 → 10/10；单槽独立业务查询及加锁 SQL 异常分别 0/10 → 10/10；加锁异常后的重新获取由显式 <code>start()</code> 取证，不等同后台自动恢复</td>
 </tr>
 <tr>
-<td>AC-02 的真实依赖故障回归</td>
-<td>test_durable_runtime_faults.py，已纳入 Agent <code>test:integration</code>。</td>
-<td>真实 PostgreSQL owner 会话终止、Redis AOF/拒写和 replacement runtime 恢复；检查 Runtime 内部 readiness，使用内部 store 提交。未覆盖对同一存活 HTTP 实例观察降级与恢复后新 Run 实际领取。</td>
+<td>AC-02：心跳降级并恢复；取消与停机串行</td>
+<td>非断连 SQL 错误保留旧 owner；线程 SQL 在取消后仍可能运行</td>
+<td><a href="https://github.com/gonggang1983/compassLocal/blob/fd72ba7b81897e521529a3b7c4fd7555fc892d89/apps/agent/src/compass_agent/runtime/durable_service.py#L460-L497">撤销准入、通知在途工作、清理旧会话并重试</a>，以 <a href="https://github.com/gonggang1983/compassLocal/blob/fd72ba7b81897e521529a3b7c4fd7555fc892d89/apps/agent/src/compass_agent/runtime/durable_service.py#L44-L59">shield/drain</a> 等待同一 SQL 任务退出</td>
+<td>重复取消两场景均 0/10 → 10/10；HTTP 故障后完成且读回 3/6 → 6/6（计划口径）；真实副本和 Scheduler E2E 另通过</td>
 </tr>
 <tr>
-<td>AC-02 的真实任务领取与结果交付回归</td>
-<td>副本与 Scheduler E2E；CI 独立入口。</td>
-<td>自建隔离真实 PostgreSQL/Redis，复用正式 HTTP 路由和消费者，受控替身仅用于上游/执行内容；已有领取、跨副本接管、<code>completed/done</code> 和消息回读证据采集。本次新增 <code>assert_same_instance_owner_recovery</code> 覆盖同实例故障与恢复领取，保留既有跨副本接管测试；已在 WSL/Docker 跑通，见实施记录。</td>
+<td>AC-03：解锁异常不跳过关闭</td>
+<td>解锁异常可越过物理会话清理</td>
+<td><a href="https://github.com/gonggang1983/compassLocal/blob/fd72ba7b81897e521529a3b7c4fd7555fc892d89/apps/agent/src/compass_agent/runtime/durable_service.py#L346-L381">按原锁模式检查解锁；finally 关闭并以 DBAPI 兜底</a></td>
+<td>解锁异常及未确认分别 0/10 → 10/10；显式 PID 断言中的超期 owner 70/70 → 0/70；真实 PG 的共享/独占模式、应用停机继续清理已回归</td>
 </tr>
 </tbody></table></div>
-<p>当前结果以实施记录和作业二对照评测为准。常规 smoke 检查健康、就绪和演示样本，不领取 Run。</p>
-<h2 id="section-3" tabindex="-1">业务验收用例</h2>
-<h3 id="heading-4" tabindex="-1">TC-01：同一 Agent 的 owner 会话失效后重新就绪并处理新 Run</h3>
-<ul>
-<li>关联需求：<a href="prd.html#section-4">AC-02</a> 的真实 PostgreSQL/Redis 验收；在途 SQL 与停机顺序引用开发测试。</li>
-<li>前提与数据：隔离 PostgreSQL 17 和真实 Redis；目标版本的 Agent schema 已供应并迁移；直接访问单个启用了持久队列消费者的 Agent 实例，避开负载均衡与自动重启，其他消费者不接入该测试库。使用测试服务令牌、已有租户/工作区上下文、有效授权回查和固定可完成的任务。可复用 E2E 环境与受控测试宿主，保留真实 owner、队列、HTTP、消费者、Redis 投影与结果回读；复用其 <code>lesson20-ci:hold</code> 夹具时，预期业务结果为「验收汇总金额 380 分。」。</li>
-<li>操作步骤：<ol>
-<li>访问同一实例的 <code>GET /healthz</code> 与 <code>GET /readyz</code>，确认均为 200，记录 Agent 进程 PID 和 PostgreSQL 所有权会话 PID。按当前 owner 锁键用 <code>pg_locks</code> 定向识别，确认测试库和测试实例；同时确认 PostgreSQL 普通查询与 Redis 可用。</li>
-<li>在该<strong>隔离 PG</strong> 中只终止目标 owner backend。为避免漏掉瞬时降级，可用另一测试管理会话预先排队申请同一键的独占 advisory lock（核对确已排队），使新 owner 暂时无法取得锁；确认旧会话消失且阻断会话已取得锁。轮询直连接口，保存 <code>/readyz</code> 503、<code>/healthz</code> 200 和 PG/Redis 继续可用的证据。若未观察到窗口，重做定向故障注入；只见恢复后的 200 不能确认降级。</li>
-<li>显式释放阻断锁，保留同一 Agent 进程；观察 <code>/readyz</code> 自动恢复为 200，并核对新 PostgreSQL 会话重新持有 owner 锁，无需重启或人工改队列状态。</li>
-<li>用新的 <code>requestId</code> 调用 <code>POST /v1/analysis/sessions/submit</code>，保存 202 回执的 <code>runId</code>、<code>sessionId</code>。按该 <code>runId</code> 只读关联 <code>agent_run</code> 与 <code>agent_run_job</code>：查 <code>claim_count</code>、执行者标识与任务状态；若采用上述 hold 夹具，先取到 <code>running/leased</code> 和目标进程执行记录，再用夹具原有释放机制放行。核对达到 <code>completed/done</code>，并通过 <code>GET /v1/analysis/sessions/{session_id}/messages</code> 读回同一会话的已完成回答；可用 <code>GET /v1/analysis/runs/{run_id}/events</code> 补留结果投影证据。可复用 E2E 客户端的提交、查询与回读方式。</li>
-</ol>
-</li>
-<li>预期结果：同一存活实例呈现 <code>/readyz</code> 200 → 503 → 200，<code>/healthz</code> 保持 200，旧 owner 被弃用并由新会话接续；恢复后的新 Run 被目标消费者实际领取（<code>claim_count &gt;= 1</code> 且有运行/租约或同一进程执行记录），达到 <code>completed/done</code> 并读回约定结果。仅 HTTP 202、端口存活、终态字段或 smoke 通过不足以证明整条链路。记录轮询上限和实际耗时用于复核，不将它们作为新增 SLA；未观察到必要证据时不判通过。</li>
-<li>验证方式与证据：主 Agent 在隔离环境执行；保存时间、版本/未提交变更、实际命令与退出结果、实例 PID、脱敏的 owner 会话与锁时间线、探针状态码、Run 领取与终态查询、消息结果。避免记录 DSN 凭据、令牌、加密材料、原始异常内容和非测试数据。</li>
-<li>清理：无论结果均释放故障注入会话与锁，关闭测试进程，仅清理本次创建的隔离容器/测试库与夹具运行数据；保留脱敏证据，不触碰共享数据库、Redis 或项目数据卷。</li>
-</ul>
-<h2 id="section-4" tabindex="-1">待确认与补齐事项</h2>
-<ul>
-<li><strong>历史环境限制已解除</strong>：早期 Windows 宿主无法访问 Docker；后续在隔离 WSL2/Docker 环境执行，结果见实施记录。</li>
-<li><strong>优先复用独立 CI 入口作回归与环境预检</strong>：在仓库根、已准备锁定依赖的环境运行 <code>PYTHONPATH=apps/agent/tests/replica_e2e uv run --locked pytest -q apps/agent/tests/replica_e2e/runtime_e2e.py</code>（POSIX shell）。夹具调用 Docker 创建隔离 PG/Redis，自置临时凭据、运行密钥及授权替身，并调用供应/迁移入口，不要求根 <code>.env</code>。本迭代已将 TC-01 自动化加入该入口（<code>assert_same_instance_owner_recovery</code>）；真实结果见作业二对照评测。</li>
-<li><strong>运行已登记的故障专项或本地环境时</strong>：故障专项可用 <code>uv run --locked pytest -q apps/agent/tests/test_durable_runtime_faults.py -k owner_connection_loss</code>，需 <code>AGENT_TEST_ADMIN_URL</code>、<code>AGENT_TEST_DATABASE_URL</code>、<code>AGENT_TEST_MIGRATION_DATABASE_URL</code>（后两者同名、以 <code>compass_agent_test_</code> 开头的库目标），还需 Docker 建隔离 Redis。若走根开发入口，私下从 环境模板 注入测试配置；<code>pnpm db:up</code> 只启 PostgreSQL，Redis 必须另备隔离实例，并提供 <code>COMPASS_REDIS_URL</code>、相应密码、<code>COMPASS_RUNTIME_STATE_KEY</code>、服务令牌、授权回查及模型配置所需项。按 Agent 数据库说明 用 <code>pnpm db:provision -F agent</code>、<code>pnpm db:migrate -F agent</code> 准备现有 schema，再由 <code>pnpm dev -F agent</code> 或上述测试宿主运行。避免使用共享环境做故障注入。</li>
-</ul>
+<h2 id="section-3" tabindex="-1">固定候选的本轮执行记录</h2>
+<p>环境：独立 WSL Linux worktree、Python 3.13.16、uv 0.13.0、Node 24.12.0、pnpm 11.3.0、Docker Desktop 29.10.1；使用候选自身 uv/pnpm 锁文件，试验数据库和 Redis 均为一次性隔离容器。</p>
+<div class="table-wrap" role="region" aria-label="可横向滚动的表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>命令或入口</th>
+<th align="right">退出码</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>uv sync --locked --package compass-agent --group dev</code>；<code>pnpm --filter @compass/agent --filter &#39;./apps/agent/workflow-runner&#39; install --frozen-lockfile</code></td>
+<td align="right">0；0</td>
+<td>锁定环境搭建成功</td>
+</tr>
+<tr>
+<td>Agent <code>ruff check .</code>；<code>ruff format --check .</code></td>
+<td align="right">0；0</td>
+<td>lint 与格式通过</td>
+</tr>
+<tr>
+<td>Agent <code>pyright --project ../../pyproject.toml src tests</code></td>
+<td align="right">0</td>
+<td>全量类型通过</td>
+</tr>
+<tr>
+<td>Agent 非容器 pytest（使用 <code>package.json</code> 的既定排除项）</td>
+<td align="right">1</td>
+<td><strong>542 通过、8 跳过、9 失败</strong>；失败集中于 Workflow</td>
+</tr>
+<tr>
+<td><code>pytest tests/test_dynamic_workflow.py tests/test_execution_trace.py tests/test_workflow_runner.py</code>（指定基线，仅复跑失败涉及的三文件）</td>
+<td align="right">1</td>
+<td><strong>同 9 个用例失败、8 通过</strong>，未改动 Workflow 源码或放宽断言；不把全量候选标作通过，不推断根因</td>
+</tr>
+<tr>
+<td><code>PYTHONPATH=apps/agent/tests/replica_e2e python -m pytest -q --tb=short apps/agent/tests/replica_e2e/runtime_e2e.py</code></td>
+<td align="right">0</td>
+<td><strong>1 通过</strong>，实际副本接管、同实例恢复与 Scheduler</td>
+</tr>
+<tr>
+<td><code>run-lesson23-gates.sh</code> 中隔离夹具运行 <code>test_durable_runtime_faults.py</code></td>
+<td align="right">0</td>
+<td><strong>5 通过</strong>，此前外部评审因缺库配置而受阻的五项本轮均进入用例并通过</td>
+</tr>
+</tbody></table></div>
+<p>**课程评审结论：**未发现第 23 课候选的生产变更引入上述 9 个非容器失败；项目全量 pytest 门禁仍是红色。候选 owner 三项 AC 的隔离专项证据成立。归档门闩已区分基线预期超时与候选必须通过，不把候选超时当合格。</p>
+<h2 id="section-4" tabindex="-1">不做外推</h2>
+<p>前后 HTTP 每个版本/故障只有一轮，每阶段 3 个串行固定任务；本轮补的是固定候选门禁，不增加并发和生产模型结论，不将回归通过数当量化指标，不计夹具后清理为产品清理。真实模型、多并发容量、线上 SLA 均未评估。</p>
 </main>
 <dialog id="search" aria-labelledby="search-title"><div class="search-head"><strong id="search-title">检索本页</strong><button type="button" data-close>关闭</button></div><label class="search-field">关键词<input type="search" autofocus placeholder="输入文字或代码（Ctrl / ⌘ + K）"></label><p class="search-status" role="status"></p><div class="search-results"></div></dialog><p id="notice" role="status"></p>
 <script>(() => {

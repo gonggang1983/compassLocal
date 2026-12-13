@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>第 23 课 · 多轮小并发 HTTP 对照</title><style>
+:root{color-scheme:light;--paper:#f9faf7;--surface:#fff;--ink:#172c25;--green:#245847;--muted:#4f665b;--line:#c8d5cd;--soft:#e9f0e9}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei","PingFang SC",sans-serif}
+a{color:var(--green);text-underline-offset:.18em}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.site-nav,.document{width:min(100%,1200px);margin-inline:auto;padding-inline:40px;min-width:0}
+.site-nav{display:flex;flex-wrap:wrap;gap:4px 16px;padding-block:12px;border-bottom:1px solid var(--line)}
+.site-nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.site-nav a[aria-current]{font-weight:700;text-decoration:underline}
+.document{padding-bottom:40px;overflow-wrap:anywhere}
+.document h2{border-top:1px solid var(--line);padding-top:12px;font-size:clamp(20px,3vw,26px)}
+.document h2:target,.document h3:target,.document h4:target{outline:2px solid var(--green);outline-offset:4px}
+.page-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));gap:12px;padding:0;list-style:none}
+.page-cards a{display:block;height:100%;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;text-decoration:none}
+.page-cards strong{display:block;margin-bottom:4px;text-decoration:underline;text-underline-offset:.18em}
+.page-cards span,figcaption,dt{color:var(--muted)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px}dd{margin:0}
+.table-wrap,pre{max-width:100%;overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:8px 12px;border-bottom:1px solid var(--line)}th{background:var(--soft)}
+pre,code{font-family:ui-monospace,Consolas,"Cascadia Mono",monospace;font-size:.9em}pre{max-height:20rem;margin:0;padding:12px}pre code{font-size:inherit}p code,li code,td code,dd code{background:var(--soft);padding:1px 4px;border-radius:4px}
+.code-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px}.code-tools span{font-size:.875em;color:var(--muted);margin-inline-end:auto}.code-block.is-wrapped pre{white-space:pre-wrap;overflow-wrap:anywhere}
+button,summary{cursor:pointer}button{min-height:44px;padding:8px 14px;font:inherit;color:var(--green);background:var(--surface);border:1px solid var(--line);border-radius:8px}
+button:hover,a:hover{color:var(--ink)}button:hover,a:focus-visible{background:var(--soft)}.document summary{min-height:44px}
+blockquote{border-inline-start:3px solid var(--line);margin-inline:0;padding-inline:12px}figure{margin:12px 0 20px}figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+dialog{width:min(90vw,640px);max-height:80vh;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink)}dialog::backdrop{background:#0a1712aa}
+.search-field{display:grid;gap:8px}.search-field input{width:100%;min-height:44px;padding:8px 12px;font:inherit;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px}.search-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.search-results a{display:block;padding:8px 4px;min-height:44px}.search-status{margin:8px 0}
+#notice:not(:empty){position:fixed;z-index:5;bottom:16px;right:16px;max-width:calc(100% - 32px);padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+@media(max-width:760px){.site-nav,.document{padding-inline:20px}dl{grid-template-columns:1fr;gap:4px}.site-nav{gap:4px 12px}}
+@media print{.site-nav,.code-tools,dialog,#notice{display:none!important}pre{max-height:none;white-space:pre-wrap}.document{padding:0}}
+</style><!-- prettier-ignore --><style id="course-reader">.lesson-heading {
+  width: min(100%, 1200px);
+  margin: auto;
+  padding: 30px 40px 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 255px);
+  grid-template-areas: "title cover" "controls cover";
+  align-items: center;
+  gap: 12px 40px;
+}
+.lesson-number {
+  margin: 0 0 6px;
+  color: var(--green);
+  font-weight: 650;
+}
+.lesson-heading h1 {
+  margin: 0;
+  font-size: clamp(31px, 3.5vw, 48px);
+}
+.lesson-question {
+  margin: 8px 0 0;
+  font-size: clamp(16px, 1.6vw, 20px);
+  color: var(--muted);
+}
+.lesson-cover {
+  grid-area: cover;
+  justify-self: end;
+  width: 100%;
+}
+.lesson-cover summary {
+  position: relative;
+  display: block;
+  width: 100%;
+  color: var(--green);
+}
+.lesson-cover summary::-webkit-details-marker {
+  display: none;
+}
+.lesson-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.lesson-cover summary span {
+  display: block;
+  margin-top: 2px;
+  text-align: right;
+  font-size: 12px;
+}
+.lesson-cover .cover-close,
+.lesson-cover[open] .cover-open {
+  display: none;
+}
+.lesson-cover[open] .cover-close {
+  display: block;
+}
+.lesson-heading:has(.lesson-cover[open]) {
+  grid-template-columns: 1fr;
+  grid-template-areas: "title" "controls" "cover";
+}
+.lesson-cover[open] {
+  max-width: 960px;
+  justify-self: start;
+}
+.lesson-controls {
+  grid-area: controls;
+  display: flex;
+  align-items: start;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.lesson-toc {
+  position: relative;
+}
+.lesson-toc summary {
+  padding: 8px 14px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  line-height: 26px;
+}
+.lesson-toc nav {
+  position: absolute;
+  z-index: 4;
+  width: min(350px, 85vw);
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px #172c2521;
+}
+.lesson-toc nav a {
+  display: block;
+  padding: 5px 10px;
+  text-decoration: none;
+}
+.lesson-toc nav a:hover,
+.lesson-toc nav a:focus-visible {
+  background: var(--soft);
+}
+.document {
+  padding-top: 0;
+  font-size: 15px;
+}
+.document > h2:first-child {
+  margin: 0 0 10px;
+  padding-top: 20px;
+}
+.document > h2:first-child + ul {
+  margin: 0;
+  padding-left: 1.5em;
+}
+.document > h2:first-child + ul li {
+  padding: 2px 0;
+}
+.document > h2:first-child + ul li::marker {
+  color: var(--green);
+}
+.document > h2:first-child + ul + h2 {
+  margin-top: 26px;
+  padding-top: 22px;
+}
+.document h2 + .diagram {
+  margin-top: 12px;
+}
+.diagram-stage:focus-visible {
+  outline-offset: -4px;
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #15201b;
+    --surface: #1b2b23;
+    --ink: #e6eee7;
+    --muted: #b0c1b5;
+    --green: #aed3b8;
+    --soft: #263a2f;
+    --line: #3b5042;
+  }
+  .topbar,
+  .search-trigger,
+  .plain-button,
+  .close-button,
+  .search-result,
+  .search-field input,
+  .source-details {
+    background: var(--surface);
+  }
+  .figure-bar {
+    background: var(--soft);
+  }
+  th,
+  td:first-child {
+    color: var(--ink);
+  }
+  .diagram-stage,
+  #zoom-viewport {
+    color-scheme: light;
+    background-color: #f8faf7;
+  }
+  .toast {
+    color: var(--paper);
+  }
+}
+@media (max-width: 760px) {
+  .lesson-heading {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "title title" "controls cover";
+    gap: 10px;
+    padding: 20px 20px 16px;
+  }
+  .lesson-heading > div:first-child {
+    grid-area: title;
+  }
+  .lesson-cover:not([open]) img {
+    display: none;
+  }
+  .lesson-cover summary span {
+    margin: 0;
+    padding: 10px 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .lesson-controls {
+    gap: 6px;
+  }
+}
+@media print {
+  .lesson-heading {
+    display: block;
+    padding: 0 0 16px;
+  }
+  .lesson-cover,
+  .lesson-controls {
+    display: none;
+  }
+}
+.document h2 {
+  margin-top: 38px;
+}
+.document h3 {
+  margin: 24px 0 10px;
+  font-size: clamp(18px, 2.1vw, 22px);
+}
+.document .diagram,
+.document .table-wrap,
+.document > .code-block {
+  margin-block: 12px 20px;
+}
+.document .table-wrap td {
+  vertical-align: top;
+}
+.document .table-wrap td:first-child {
+  min-width: 9em;
+}
+
+.lesson-heading:not(:has(.lesson-cover)) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "title" "controls";
+}
+.lesson-toc nav {
+  max-width: calc(100vw - 42px);
+}
+.lesson-controls .plain-button {
+  min-height: 44px;
+}
+.document h2,
+.document h3,
+.lesson-heading {
+  overflow-wrap: anywhere;
+}
+@media print {
+  .document .table-wrap {
+    overflow: visible;
+  }
+}
+</style></head>
+<body><nav class="site-nav" aria-label="交付物件"><a href="index.html">交付总览</a><a href="lesson23.html">第 23 课验收索引</a><a href="burst.html" aria-current="page">多轮小并发对照</a><a href="prd.html">PRD</a><a href="design.html">技术方案</a><a href="review.html">设计评审</a><a href="code-review.html">代码评审</a><a href="test.html">测试计划</a><a href="report.html">评测报告</a></nav><header class="lesson-heading" aria-labelledby="page-title">
+    <div><p class="lesson-number">Compass · 作业二 · 多轮小并发对照</p><h1 id="page-title">第 23 课 · 多轮小并发 HTTP 对照</h1><p class="lesson-question">固定两版的同源隔离 HTTP 扩测。</p></div>
+    <div class="lesson-controls"><details class="lesson-toc"><summary>章节目录</summary><nav aria-label="章节目录"><a href="#section-1">正式矩阵</a><a href="#section-2">全部样本与执行诊断</a></nav></details><button class="plain-button" type="button" data-search>检索文档</button></div></header>
+<main class="document"><p>固定比较 <code>98bda8b</code> → <code>fd72ba7</code>，每种版本 × 故障各 3 轮，每轮创建独立 PG/Redis 与 Agent。每阶段 4 个合成任务，以两波 × 2 并发提交；两个 consumer slots，同租户活跃上限 2。生成模型与授权为替身，保留真实 HTTP、租约、PostgreSQL/Redis、消息读回。</p>
+<h2 id="section-1" tabindex="-1">正式矩阵</h2>
+<p>所有 12 格均入表。退出 0＝夹具断言通过；2＝观察到降级且窗口内未恢复；1＝夹具/断言异常，保留其中已观测数据，整格不纳入有效对照汇总。恢复时延仅统计有效格中解除阻断到 <code>/readyz</code> 200，失败或未确认不估算为 7 秒。任务成功要求同一 Run 完成并读回；分母包括恢复失败而无法接单的计划样本。</p>
+<div class="table-wrap" role="region" aria-label="可横向滚动的表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>版本 / 故障</th>
+<th align="right">有效轮 / 计划</th>
+<th align="right">正常读回 / 计划</th>
+<th align="right">退化期 503 且未持久化 / 计划</th>
+<th align="right">恢复后读回 / 计划（按 202）</th>
+<th align="right">降级后恢复轮数</th>
+<th align="right">成功恢复中位数（ms）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>baseline / terminate</td>
+<td align="right">3/3</td>
+<td align="right">12/12</td>
+<td align="right">12/12</td>
+<td align="right">12/12（202: 12）</td>
+<td align="right">3/3</td>
+<td align="right">213.723</td>
+</tr>
+<tr>
+<td>baseline / heartbeat-sql</td>
+<td align="right">3/3</td>
+<td align="right">12/12</td>
+<td align="right">12/12</td>
+<td align="right">0/12（202: 0）</td>
+<td align="right">0/3</td>
+<td align="right">—</td>
+</tr>
+<tr>
+<td>candidate / terminate</td>
+<td align="right">3/3</td>
+<td align="right">12/12</td>
+<td align="right">12/12</td>
+<td align="right">12/12（202: 12）</td>
+<td align="right">3/3</td>
+<td align="right">154.100</td>
+</tr>
+<tr>
+<td>candidate / heartbeat-sql</td>
+<td align="right">3/3</td>
+<td align="right">12/12</td>
+<td align="right">12/12</td>
+<td align="right">12/12（202: 12）</td>
+<td align="right">3/3</td>
+<td align="right">253.281</td>
+</tr>
+</tbody></table></div>
+<h2 id="section-2" tabindex="-1">全部样本与执行诊断</h2>
+<div class="table-wrap" role="region" aria-label="可横向滚动的表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>批次 / 轮</th>
+<th>版本 / 故障</th>
+<th align="right">退出</th>
+<th>正常 / 退化拒绝 / 恢复读回（每阶段 4）</th>
+<th align="right">恢复 ms</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/gonggang1983/compassLocal/blob/706bc225ee94cf767d336fce62f9f772f0326a8c/assignment-2/feature-964/http-burst/evidence/formal/round-1/baseline-terminate/result.json">formal/1</a></td>
+<td>baseline / terminate</td>
+<td align="right">0 (passed)</td>
+<td>4 / 4 / 4</td>
+<td align="right">233.733</td>
+</tr>
+<tr>
+<td><a href="https://github.com/gonggang1983/compassLocal/blob/706bc225ee94cf767d336fce62f9f772f0326a8c/assignment-2/feature-964/http-burst/evidence/formal/round-1/baseline-heartbeat-sql/result.json">formal/1</a></td>
+<td>baseline / heartbeat-sql</td>
+<td align="right">2 (recovery_timeout)</td>
+<td>4 / 4 / 0</td>
+<td align="right">—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/gonggang1983/compassLocal/blob/706bc225ee94cf767d336fce62f9f772f0326a8c/assignment-2/feature-964/http-burst/evidence/formal/round-1/candidate-terminate/result.json">formal/1</a></td>
+<td>candidate / terminate</td>
+<td align="right">0 (passed)</td>
+<td>4 / 4 / 4</td>
+<td align="right">226.128</td>
+</tr>
+<tr>
+<td><a href="https://github.com/gonggang1983/compassLocal/blob/706bc225ee94cf767d336fce62f9f772f0326a8c/assignment-2/feature-964/http-burst/evidence/formal/round-1/candidate-heartbeat-sql/result.json">formal/1</a></td>
+<td>candidate / heartbeat-sql</td>
+<td align="right">0 (passed)</td>
+<td>4 / 4 / 4</td>
+<td align="right">269.212</td>
+</tr>
+<tr>
+<td><a href="https://github.com/gonggang1983/compassLocal/blob/706bc225ee94cf767d336fce62f9f772f0326a8c/assignment-2/feature-964/http-burst/evidence/formal/round-2/baseline-terminate/result.json">formal/2</a></td>
+<td>baseline / terminate</td>
+<td align="right">0 (passed)</td>
+<td>4 / 4 / 4</td>
+<td align="right">208.205</td>
+</tr>
+<tr>
+<td><a href="https://github.com/gonggang1983/compassLocal/blob/706bc225ee94cf767d336fce62f9f772f0326a8c/assignment-2/feature-964/http-burst/evidence/formal/round-2/baseline-heartbeat-sql/result.json">formal/2</a></td>
+<td>baseline / heartbeat-sql</td>
+<td align="right">2 (recovery_timeout)</td>
+<td>4 / 4 / 0</td>
+<td align="right">—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/gonggang1983/compassLocal/blob/706bc225ee94cf767d336fce62f9f772f0326a8c/assignment-2/feature-964/http-burst/evidence/formal/round-2/candidate-terminate/result.json">formal/2</a></td>
+<td>candidate / terminate</td>
+<td align="right">0 (passed)</td>
+<td>4 / 4 / 4</td>
+<td align="right">154.1</td>
+</tr>
+<tr>
+<td><a href="https://github.com/gonggang1983/compassLocal/blob/706bc225ee94cf767d336fce62f9f772f0326a8c/assignment-2/feature-964/http-burst/evidence/formal/round-2/candidate-heartbeat-sql/result.json">formal/2</a></td>
+<td>candidate / heartbeat-sql</td>
+<td align="right">0 (passed)</td>
+<td>4 / 4 / 4</td>
+<td align="right">253.062</td>
+</tr>
+<tr>
+<td><a href="https://github.com/gonggang1983/compassLocal/blob/706bc225ee94cf767d336fce62f9f772f0326a8c/assignment-2/feature-964/http-burst/evidence/formal/round-3/baseline-terminate/result.json">formal/3</a></td>
+<td>baseline / terminate</td>
+<td align="right">0 (passed)</td>
+<td>4 / 4 / 4</td>
+<td align="right">213.723</td>
+</tr>
+<tr>
+<td><a href="https://github.com/gonggang1983/compassLocal/blob/706bc225ee94cf767d336fce62f9f772f0326a8c/assignment-2/feature-964/http-burst/evidence/formal/round-3/baseline-heartbeat-sql/result.json">formal/3</a></td>
+<td>baseline / heartbeat-sql</td>
+<td align="right">2 (recovery_timeout)</td>
+<td>4 / 4 / 0</td>
+<td align="right">—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/gonggang1983/compassLocal/blob/706bc225ee94cf767d336fce62f9f772f0326a8c/assignment-2/feature-964/http-burst/evidence/formal/round-3/candidate-terminate/result.json">formal/3</a></td>
+<td>candidate / terminate</td>
+<td align="right">0 (passed)</td>
+<td>4 / 4 / 4</td>
+<td align="right">142.878</td>
+</tr>
+<tr>
+<td><a href="https://github.com/gonggang1983/compassLocal/blob/706bc225ee94cf767d336fce62f9f772f0326a8c/assignment-2/feature-964/http-burst/evidence/formal/round-3/candidate-heartbeat-sql/result.json">formal/3</a></td>
+<td>candidate / heartbeat-sql</td>
+<td align="right">0 (passed)</td>
+<td>4 / 4 / 4</td>
+<td align="right">253.281</td>
+</tr>
+<tr>
+<td><a href="https://github.com/gonggang1983/compassLocal/blob/706bc225ee94cf767d336fce62f9f772f0326a8c/assignment-2/feature-964/http-burst/evidence/pilot/round-1/baseline-terminate/result.json">pilot/1</a></td>
+<td>baseline / terminate</td>
+<td align="right">0 (passed)</td>
+<td>4 / 4 / 4</td>
+<td align="right">226.596</td>
+</tr>
+<tr>
+<td><a href="https://github.com/gonggang1983/compassLocal/blob/706bc225ee94cf767d336fce62f9f772f0326a8c/assignment-2/feature-964/http-burst/evidence/pilot/round-1/baseline-heartbeat-sql/result.json">pilot/1</a></td>
+<td>baseline / heartbeat-sql</td>
+<td align="right">2 (recovery_timeout)</td>
+<td>4 / 4 / 0</td>
+<td align="right">—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/gonggang1983/compassLocal/blob/706bc225ee94cf767d336fce62f9f772f0326a8c/assignment-2/feature-964/http-burst/evidence/pilot/round-1/candidate-terminate/result.json">pilot/1</a></td>
+<td>candidate / terminate</td>
+<td align="right">1 (error)</td>
+<td>4 / 4 / 0</td>
+<td align="right">243.0</td>
+</tr>
+<tr>
+<td><a href="https://github.com/gonggang1983/compassLocal/blob/706bc225ee94cf767d336fce62f9f772f0326a8c/assignment-2/feature-964/http-burst/evidence/pilot/round-1/candidate-heartbeat-sql/result.json">pilot/1</a></td>
+<td>candidate / heartbeat-sql</td>
+<td align="right">0 (passed)</td>
+<td>4 / 4 / 4</td>
+<td align="right">254.396</td>
+</tr>
+<tr>
+<td><a href="https://github.com/gonggang1983/compassLocal/blob/706bc225ee94cf767d336fce62f9f772f0326a8c/assignment-2/feature-964/http-burst/evidence/pilot/round-2/baseline-terminate/result.json">pilot/2</a></td>
+<td>baseline / terminate</td>
+<td align="right">0 (passed)</td>
+<td>4 / 4 / 4</td>
+<td align="right">150.966</td>
+</tr>
+<tr>
+<td><a href="https://github.com/gonggang1983/compassLocal/blob/706bc225ee94cf767d336fce62f9f772f0326a8c/assignment-2/feature-964/http-burst/evidence/pilot/round-2/baseline-heartbeat-sql/result.json">pilot/2</a></td>
+<td>baseline / heartbeat-sql</td>
+<td align="right">2 (recovery_timeout)</td>
+<td>4 / 4 / 0</td>
+<td align="right">—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/gonggang1983/compassLocal/blob/706bc225ee94cf767d336fce62f9f772f0326a8c/assignment-2/feature-964/http-burst/evidence/pilot/round-2/candidate-terminate/result.json">pilot/2</a></td>
+<td>candidate / terminate</td>
+<td align="right">0 (passed)</td>
+<td>4 / 4 / 4</td>
+<td align="right">146.041</td>
+</tr>
+<tr>
+<td><a href="https://github.com/gonggang1983/compassLocal/blob/706bc225ee94cf767d336fce62f9f772f0326a8c/assignment-2/feature-964/http-burst/evidence/pilot/round-2/candidate-heartbeat-sql/result.json">pilot/2</a></td>
+<td>candidate / heartbeat-sql</td>
+<td align="right">0 (passed)</td>
+<td>4 / 4 / 4</td>
+<td align="right">124.522</td>
+</tr>
+<tr>
+<td><a href="https://github.com/gonggang1983/compassLocal/blob/706bc225ee94cf767d336fce62f9f772f0326a8c/assignment-2/feature-964/http-burst/evidence/pilot/round-3/baseline-terminate/result.json">pilot/3</a></td>
+<td>baseline / terminate</td>
+<td align="right">0 (passed)</td>
+<td>4 / 4 / 4</td>
+<td align="right">166.552</td>
+</tr>
+<tr>
+<td><a href="https://github.com/gonggang1983/compassLocal/blob/706bc225ee94cf767d336fce62f9f772f0326a8c/assignment-2/feature-964/http-burst/evidence/pilot/round-3/baseline-heartbeat-sql/result.json">pilot/3</a></td>
+<td>baseline / heartbeat-sql</td>
+<td align="right">2 (recovery_timeout)</td>
+<td>4 / 4 / 0</td>
+<td align="right">—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/gonggang1983/compassLocal/blob/706bc225ee94cf767d336fce62f9f772f0326a8c/assignment-2/feature-964/http-burst/evidence/pilot/round-3/candidate-terminate/result.json">pilot/3</a></td>
+<td>candidate / terminate</td>
+<td align="right">0 (passed)</td>
+<td>4 / 4 / 4</td>
+<td align="right">226.814</td>
+</tr>
+<tr>
+<td><a href="https://github.com/gonggang1983/compassLocal/blob/706bc225ee94cf767d336fce62f9f772f0326a8c/assignment-2/feature-964/http-burst/evidence/pilot/round-3/candidate-heartbeat-sql/result.json">pilot/3</a></td>
+<td>candidate / heartbeat-sql</td>
+<td align="right">0 (passed)</td>
+<td>4 / 4 / 4</td>
+<td align="right">353.506</td>
+</tr>
+</tbody></table></div>
+<p>试跑与正式矩阵各自使用同批相同夹具，原始文件和退出码均保留；首批 <code>candidate/terminate</code> 第 1 轮在 Windows 挂载盘并发读取账本时发生 OSError，正式批统一将私有账本移到 WSL 原生临时目录，因此不混合两批作结论。公开附件仅为白名单结构化结果及脱敏时间线；未发布 stdout、请求头或原始应用日志。</p>
+<p>本实验仅覆盖小并发合成任务和两类 owner 故障，不评估真实模型质量、线上吞吐或生产 SLA。参考 <a href="https://github.com/gonggang1983/compassLocal/tree/assignment-2-feature-964-lesson23/assignment-2/feature-964/lesson23-verification">候选代码评审和门禁</a>。</p>
+<p><a href="https://github.com/gonggang1983/compassLocal/blob/706bc225ee94cf767d336fce62f9f772f0326a8c/assignment-2/feature-964/http-burst/aggregate.json">结构化汇总</a> · <a href="https://github.com/gonggang1983/compassLocal/tree/706bc225ee94cf767d336fce62f9f772f0326a8c/assignment-2/feature-964/http-burst">夹具、运行命令和所有样本</a></p>
+</main>
+<dialog id="search" aria-labelledby="search-title"><div class="search-head"><strong id="search-title">检索本页</strong><button type="button" data-close>关闭</button></div><label class="search-field">关键词<input type="search" autofocus placeholder="输入文字或代码（Ctrl / ⌘ + K）"></label><p class="search-status" role="status"></p><div class="search-results"></div></dialog><p id="notice" role="status"></p>
+<script>(() => {
+  const dialog = document.querySelector('#search');
+  const query = dialog.querySelector('input');
+  const results = dialog.querySelector('.search-results');
+  const status = dialog.querySelector('.search-status');
+  const doc = document.querySelector('.document');
+  const content = [];
+  let chapter;
+  for (const block of doc.children) {
+    if (/^H[2-6]$/.test(block.tagName)) {
+      chapter = {id:block.id, label:block.textContent, text:''};
+      content.push(chapter);
+    }
+    if (chapter) chapter.text += ' ' + (block.querySelector('pre code')?.textContent || block.textContent);
+  }
+  let opener;
+  const update = () => {
+    const term = query.value.trim().toLowerCase();
+    const found = term ? content.filter(chapter => chapter.text.toLowerCase().includes(term)) : content;
+    results.replaceChildren(...found.map(chapter => {
+      const anchor = document.createElement('a');
+      anchor.href = '#' + chapter.id;
+      anchor.textContent = chapter.label;
+      return anchor;
+    }));
+    status.textContent = found.length ? '匹配章节：' + found.length : '本页无匹配内容';
+  };
+  const open = (button) => {
+    if (dialog.open) return;
+    opener = button;
+    update();
+    dialog.showModal();
+    query.select();
+  };
+  document.querySelector('[data-search]').addEventListener('click', e => open(e.currentTarget));
+  query.addEventListener('input', update);
+  dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => opener?.focus());
+  results.addEventListener('click', e => {
+    const anchor = e.target.closest('a');
+    if (!anchor) return;
+    dialog.close();
+    requestAnimationFrame(() => document.getElementById(anchor.hash.slice(1))?.focus());
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      open(document.querySelector('[data-search]'));
+    }
+  });
+  const notice = document.querySelector('#notice');
+  let noticeTimer;
+  const notify = (message) => {
+    notice.textContent = message;
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => { notice.textContent = ''; }, 2200);
+  };
+  doc.addEventListener('click', async e => {
+    const button = e.target.closest('button');
+    const block = button?.closest('.code-block');
+    if (!block) return;
+    const code = block.querySelector('pre code');
+    if (button.hasAttribute('data-wrap')) {
+      button.setAttribute('aria-pressed', String(block.classList.toggle('is-wrapped')));
+    } else if (button.hasAttribute('data-copy')) {
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        notify('已复制');
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        const selection = getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        let copied = false;
+        try { copied = document.execCommand('copy'); } catch {}
+        if (copied) selection.removeAllRanges();
+        notify(copied ? '已复制' : '已选中内容，请使用系统复制快捷键');
+      }
+    }
+  });
+})();</script><script>(() => {
+    const menu = document.querySelector(".lesson-toc");
+    menu.addEventListener("click", (event) => { if (event.target.closest("a")) menu.open = false; });
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
+    document.addEventListener("pointerdown", (event) => { if (menu.open && !menu.contains(event.target)) menu.open = false; });
+  })()</script></body></html>

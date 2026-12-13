@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>PRD：Compass Agent 运行时所有权稳定性</title><style>
+:root{color-scheme:light;--paper:#f9faf7;--surface:#fff;--ink:#172c25;--green:#245847;--muted:#4f665b;--line:#c8d5cd;--soft:#e9f0e9}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei","PingFang SC",sans-serif}
+a{color:var(--green);text-underline-offset:.18em}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.site-nav,.document{width:min(100%,1200px);margin-inline:auto;padding-inline:40px;min-width:0}
+.site-nav{display:flex;flex-wrap:wrap;gap:4px 16px;padding-block:12px;border-bottom:1px solid var(--line)}
+.site-nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.site-nav a[aria-current]{font-weight:700;text-decoration:underline}
+.document{padding-bottom:40px;overflow-wrap:anywhere}
+.document h2{border-top:1px solid var(--line);padding-top:12px;font-size:clamp(20px,3vw,26px)}
+.document h2:target,.document h3:target,.document h4:target{outline:2px solid var(--green);outline-offset:4px}
+.page-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));gap:12px;padding:0;list-style:none}
+.page-cards a{display:block;height:100%;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;text-decoration:none}
+.page-cards strong{display:block;margin-bottom:4px;text-decoration:underline;text-underline-offset:.18em}
+.page-cards span,figcaption,dt{color:var(--muted)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px}dd{margin:0}
+.table-wrap,pre{max-width:100%;overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:8px 12px;border-bottom:1px solid var(--line)}th{background:var(--soft)}
+pre,code{font-family:ui-monospace,Consolas,"Cascadia Mono",monospace;font-size:.9em}pre{max-height:20rem;margin:0;padding:12px}pre code{font-size:inherit}p code,li code,td code,dd code{background:var(--soft);padding:1px 4px;border-radius:4px}
+.code-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px}.code-tools span{font-size:.875em;color:var(--muted);margin-inline-end:auto}.code-block.is-wrapped pre{white-space:pre-wrap;overflow-wrap:anywhere}
+button,summary{cursor:pointer}button{min-height:44px;padding:8px 14px;font:inherit;color:var(--green);background:var(--surface);border:1px solid var(--line);border-radius:8px}
+button:hover,a:hover{color:var(--ink)}button:hover,a:focus-visible{background:var(--soft)}.document summary{min-height:44px}
+blockquote{border-inline-start:3px solid var(--line);margin-inline:0;padding-inline:12px}figure{margin:12px 0 20px}figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+dialog{width:min(90vw,640px);max-height:80vh;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink)}dialog::backdrop{background:#0a1712aa}
+.search-field{display:grid;gap:8px}.search-field input{width:100%;min-height:44px;padding:8px 12px;font:inherit;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px}.search-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.search-results a{display:block;padding:8px 4px;min-height:44px}.search-status{margin:8px 0}
+#notice:not(:empty){position:fixed;z-index:5;bottom:16px;right:16px;max-width:calc(100% - 32px);padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+@media(max-width:760px){.site-nav,.document{padding-inline:20px}dl{grid-template-columns:1fr;gap:4px}.site-nav{gap:4px 12px}}
+@media print{.site-nav,.code-tools,dialog,#notice{display:none!important}pre{max-height:none;white-space:pre-wrap}.document{padding:0}}
+</style><!-- prettier-ignore --><style id="course-reader">.lesson-heading {
+  width: min(100%, 1200px);
+  margin: auto;
+  padding: 30px 40px 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 255px);
+  grid-template-areas: "title cover" "controls cover";
+  align-items: center;
+  gap: 12px 40px;
+}
+.lesson-number {
+  margin: 0 0 6px;
+  color: var(--green);
+  font-weight: 650;
+}
+.lesson-heading h1 {
+  margin: 0;
+  font-size: clamp(31px, 3.5vw, 48px);
+}
+.lesson-question {
+  margin: 8px 0 0;
+  font-size: clamp(16px, 1.6vw, 20px);
+  color: var(--muted);
+}
+.lesson-cover {
+  grid-area: cover;
+  justify-self: end;
+  width: 100%;
+}
+.lesson-cover summary {
+  position: relative;
+  display: block;
+  width: 100%;
+  color: var(--green);
+}
+.lesson-cover summary::-webkit-details-marker {
+  display: none;
+}
+.lesson-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.lesson-cover summary span {
+  display: block;
+  margin-top: 2px;
+  text-align: right;
+  font-size: 12px;
+}
+.lesson-cover .cover-close,
+.lesson-cover[open] .cover-open {
+  display: none;
+}
+.lesson-cover[open] .cover-close {
+  display: block;
+}
+.lesson-heading:has(.lesson-cover[open]) {
+  grid-template-columns: 1fr;
+  grid-template-areas: "title" "controls" "cover";
+}
+.lesson-cover[open] {
+  max-width: 960px;
+  justify-self: start;
+}
+.lesson-controls {
+  grid-area: controls;
+  display: flex;
+  align-items: start;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.lesson-toc {
+  position: relative;
+}
+.lesson-toc summary {
+  padding: 8px 14px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  line-height: 26px;
+}
+.lesson-toc nav {
+  position: absolute;
+  z-index: 4;
+  width: min(350px, 85vw);
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px #172c2521;
+}
+.lesson-toc nav a {
+  display: block;
+  padding: 5px 10px;
+  text-decoration: none;
+}
+.lesson-toc nav a:hover,
+.lesson-toc nav a:focus-visible {
+  background: var(--soft);
+}
+.document {
+  padding-top: 0;
+  font-size: 15px;
+}
+.document > h2:first-child {
+  margin: 0 0 10px;
+  padding-top: 20px;
+}
+.document > h2:first-child + ul {
+  margin: 0;
+  padding-left: 1.5em;
+}
+.document > h2:first-child + ul li {
+  padding: 2px 0;
+}
+.document > h2:first-child + ul li::marker {
+  color: var(--green);
+}
+.document > h2:first-child + ul + h2 {
+  margin-top: 26px;
+  padding-top: 22px;
+}
+.document h2 + .diagram {
+  margin-top: 12px;
+}
+.diagram-stage:focus-visible {
+  outline-offset: -4px;
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #15201b;
+    --surface: #1b2b23;
+    --ink: #e6eee7;
+    --muted: #b0c1b5;
+    --green: #aed3b8;
+    --soft: #263a2f;
+    --line: #3b5042;
+  }
+  .topbar,
+  .search-trigger,
+  .plain-button,
+  .close-button,
+  .search-result,
+  .search-field input,
+  .source-details {
+    background: var(--surface);
+  }
+  .figure-bar {
+    background: var(--soft);
+  }
+  th,
+  td:first-child {
+    color: var(--ink);
+  }
+  .diagram-stage,
+  #zoom-viewport {
+    color-scheme: light;
+    background-color: #f8faf7;
+  }
+  .toast {
+    color: var(--paper);
+  }
+}
+@media (max-width: 760px) {
+  .lesson-heading {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "title title" "controls cover";
+    gap: 10px;
+    padding: 20px 20px 16px;
+  }
+  .lesson-heading > div:first-child {
+    grid-area: title;
+  }
+  .lesson-cover:not([open]) img {
+    display: none;
+  }
+  .lesson-cover summary span {
+    margin: 0;
+    padding: 10px 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .lesson-controls {
+    gap: 6px;
+  }
+}
+@media print {
+  .lesson-heading {
+    display: block;
+    padding: 0 0 16px;
+  }
+  .lesson-cover,
+  .lesson-controls {
+    display: none;
+  }
+}
+.document h2 {
+  margin-top: 38px;
+}
+.document h3 {
+  margin: 24px 0 10px;
+  font-size: clamp(18px, 2.1vw, 22px);
+}
+.document .diagram,
+.document .table-wrap,
+.document > .code-block {
+  margin-block: 12px 20px;
+}
+.document .table-wrap td {
+  vertical-align: top;
+}
+.document .table-wrap td:first-child {
+  min-width: 9em;
+}
+
+.lesson-heading:not(:has(.lesson-cover)) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "title" "controls";
+}
+.lesson-toc nav {
+  max-width: calc(100vw - 42px);
+}
+.lesson-controls .plain-button {
+  min-height: 44px;
+}
+.document h2,
+.document h3,
+.lesson-heading {
+  overflow-wrap: anywhere;
+}
+@media print {
+  .document .table-wrap {
+    overflow: visible;
+  }
+}
+</style></head>
+<body><nav class="site-nav" aria-label="交付物件"><a href="index.html">交付总览</a><a href="prd.html" aria-current="page">PRD</a><a href="design.html">技术方案</a><a href="review.html">设计评审</a><a href="code-review.html">代码评审</a><a href="test.html">测试计划</a><a href="report.html">评测报告</a></nav><header class="lesson-heading" aria-labelledby="page-title">
+    <div><p class="lesson-number">Compass · 作业二 · PRD</p><h1 id="page-title">PRD：Compass Agent 运行时所有权稳定性</h1><p class="lesson-question">需求、范围与验收标准。</p></div>
+    <div class="lesson-controls"><details class="lesson-toc"><summary>章节目录</summary><nav aria-label="章节目录"><a href="#section-1">1. 背景与目标</a><a href="#section-2">2. 用户与场景</a><a href="#section-3">3. 范围与规则</a><a href="#section-4">4. 验收标准</a></nav></details><button class="plain-button" type="button" data-search>检索文档</button></div></header>
+<main class="document"><blockquote>
+<p>Feature 964 · Profile <code>standard</code> · 模板 PRD.tmpl.md · 需求来源：本次迭代请求及 诊断简报 · 负责人：gonggang</p>
+</blockquote>
+<h2 id="section-1" tabindex="-1">1. 背景与目标</h2>
+<p>持久 Run 依靠 Agent 的 PostgreSQL 所有权准入与维护。静态诊断发现：锁查询异常可跳过连接回收，心跳取消与后台线程可能并行作用于同一连接，停机解锁异常可跳过释放。目标是让依赖故障时安全降级，恢复后可重新就绪并领取任务，且停机不会因该连接的锁释放失败而中止上层清理。当前没有生产故障频率或耗时数据，本次不承诺恢复 SLA。</p>
+<h2 id="section-2" tabindex="-1">2. 用户与场景</h2>
+<div class="table-wrap" role="region" aria-label="可横向滚动的表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>用户</th>
+<th>场景</th>
+<th>期望</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>运行维护者</td>
+<td>PostgreSQL 所有权竞争或连接异常</td>
+<td>不泄漏已借出的连接；未确认所有权时不报告就绪；故障消失后自动恢复。</td>
+</tr>
+<tr>
+<td>运行维护者</td>
+<td>重启 Agent 时恰有心跳在途或解锁失败</td>
+<td>安全完成连接回收，不把可疑连接放回池；后续关闭步骤继续。</td>
+</tr>
+<tr>
+<td>分析任务提交者</td>
+<td>依赖恢复后再次提交任务</td>
+<td>沿既有准入、租约和结果契约正常执行。</td>
+</tr>
+</tbody></table></div>
+<h2 id="section-3" tabindex="-1">3. 范围与规则</h2>
+<ul>
+<li>FR-01：所有权获取被拒绝或出现连接/查询异常时，未持有的连接立即归还；无法确认会话锁状态时废弃物理连接。恢复时通过原有维护循环重新获取。</li>
+<li>FR-02：心跳异常使实例降为未就绪；失效所有权连接清理后可重新获取。停机不与在途所有权操作并发使用同一连接。</li>
+<li>FR-03：正常关闭释放对应模式的锁；解锁失败或结果不可确认时废弃物理连接，仍尝试关闭且不因连接释放异常中断上层清理。本迭代新增的运行时日志仅记录阶段和错误类型等有界信息，不记录凭据或原始异常内容；第三方库日志配置不变。</li>
+<li>兼容：保留共享/独占锁模式，以及既有权限、租约 fencing、Run 状态与恢复策略。无公开 API、UI、配置、数据库结构或迁移变化；不覆盖任意第三方组件停机异常或整个 PostgreSQL 故障切换策略。</li>
+</ul>
+<h2 id="section-4" tabindex="-1">4. 验收标准</h2>
+<ul>
+<li><strong>AC-01 / FR-01</strong>：用可控连接分别注入锁竞争和锁查询异常；两者均回收占用的连接且不报告所有权已获取。锁状态不明的物理连接不得回池复用。</li>
+<li><strong>AC-02 / FR-02</strong>：模拟心跳失败再恢复，观察 readiness 先降级、丢弃原 owner、重新获取后恢复；停机触发时，阻塞中的所有权 SQL 先结束，再对该连接解锁或关闭。真实 PostgreSQL/Redis 验收中，故障恢复后经原有 Run 入口提交，确认实际被领取并得到既有终态结果。</li>
+<li><strong>AC-03 / FR-03</strong>：分别验证正常关闭、解锁异常与解锁未确认；对应锁模式正确，后两者关闭可疑的物理连接且不回池，运行时保持未就绪且上层清理继续；运行时新增日志不含原始异常内容。</li>
+</ul>
+</main>
+<dialog id="search" aria-labelledby="search-title"><div class="search-head"><strong id="search-title">检索本页</strong><button type="button" data-close>关闭</button></div><label class="search-field">关键词<input type="search" autofocus placeholder="输入文字或代码（Ctrl / ⌘ + K）"></label><p class="search-status" role="status"></p><div class="search-results"></div></dialog><p id="notice" role="status"></p>
+<script>(() => {
+  const dialog = document.querySelector('#search');
+  const query = dialog.querySelector('input');
+  const results = dialog.querySelector('.search-results');
+  const status = dialog.querySelector('.search-status');
+  const doc = document.querySelector('.document');
+  const content = [];
+  let chapter;
+  for (const block of doc.children) {
+    if (/^H[2-6]$/.test(block.tagName)) {
+      chapter = {id:block.id, label:block.textContent, text:''};
+      content.push(chapter);
+    }
+    if (chapter) chapter.text += ' ' + (block.querySelector('pre code')?.textContent || block.textContent);
+  }
+  let opener;
+  const update = () => {
+    const term = query.value.trim().toLowerCase();
+    const found = term ? content.filter(chapter => chapter.text.toLowerCase().includes(term)) : content;
+    results.replaceChildren(...found.map(chapter => {
+      const anchor = document.createElement('a');
+      anchor.href = '#' + chapter.id;
+      anchor.textContent = chapter.label;
+      return anchor;
+    }));
+    status.textContent = found.length ? '匹配章节：' + found.length : '本页无匹配内容';
+  };
+  const open = (button) => {
+    if (dialog.open) return;
+    opener = button;
+    update();
+    dialog.showModal();
+    query.select();
+  };
+  document.querySelector('[data-search]').addEventListener('click', e => open(e.currentTarget));
+  query.addEventListener('input', update);
+  dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => opener?.focus());
+  results.addEventListener('click', e => {
+    const anchor = e.target.closest('a');
+    if (!anchor) return;
+    dialog.close();
+    requestAnimationFrame(() => document.getElementById(anchor.hash.slice(1))?.focus());
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      open(document.querySelector('[data-search]'));
+    }
+  });
+  const notice = document.querySelector('#notice');
+  let noticeTimer;
+  const notify = (message) => {
+    notice.textContent = message;
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => { notice.textContent = ''; }, 2200);
+  };
+  doc.addEventListener('click', async e => {
+    const button = e.target.closest('button');
+    const block = button?.closest('.code-block');
+    if (!block) return;
+    const code = block.querySelector('pre code');
+    if (button.hasAttribute('data-wrap')) {
+      button.setAttribute('aria-pressed', String(block.classList.toggle('is-wrapped')));
+    } else if (button.hasAttribute('data-copy')) {
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        notify('已复制');
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        const selection = getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        let copied = false;
+        try { copied = document.execCommand('copy'); } catch {}
+        if (copied) selection.removeAllRanges();
+        notify(copied ? '已复制' : '已选中内容，请使用系统复制快捷键');
+      }
+    }
+  });
+})();</script><script>(() => {
+    const menu = document.querySelector(".lesson-toc");
+    menu.addEventListener("click", (event) => { if (event.target.closest("a")) menu.open = false; });
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
+    document.addEventListener("pointerdown", (event) => { if (menu.open && !menu.contains(event.target)) menu.open = false; });
+  })()</script></body></html>

@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Compass Agent 运行时所有权稳定性技术方案</title><style>
+:root{color-scheme:light;--paper:#f9faf7;--surface:#fff;--ink:#172c25;--green:#245847;--muted:#4f665b;--line:#c8d5cd;--soft:#e9f0e9}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei","PingFang SC",sans-serif}
+a{color:var(--green);text-underline-offset:.18em}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.site-nav,.document{width:min(100%,1200px);margin-inline:auto;padding-inline:40px;min-width:0}
+.site-nav{display:flex;flex-wrap:wrap;gap:4px 16px;padding-block:12px;border-bottom:1px solid var(--line)}
+.site-nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.site-nav a[aria-current]{font-weight:700;text-decoration:underline}
+.document{padding-bottom:40px;overflow-wrap:anywhere}
+.document h2{border-top:1px solid var(--line);padding-top:12px;font-size:clamp(20px,3vw,26px)}
+.document h2:target,.document h3:target,.document h4:target{outline:2px solid var(--green);outline-offset:4px}
+.page-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));gap:12px;padding:0;list-style:none}
+.page-cards a{display:block;height:100%;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;text-decoration:none}
+.page-cards strong{display:block;margin-bottom:4px;text-decoration:underline;text-underline-offset:.18em}
+.page-cards span,figcaption,dt{color:var(--muted)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px}dd{margin:0}
+.table-wrap,pre{max-width:100%;overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:8px 12px;border-bottom:1px solid var(--line)}th{background:var(--soft)}
+pre,code{font-family:ui-monospace,Consolas,"Cascadia Mono",monospace;font-size:.9em}pre{max-height:20rem;margin:0;padding:12px}pre code{font-size:inherit}p code,li code,td code,dd code{background:var(--soft);padding:1px 4px;border-radius:4px}
+.code-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px}.code-tools span{font-size:.875em;color:var(--muted);margin-inline-end:auto}.code-block.is-wrapped pre{white-space:pre-wrap;overflow-wrap:anywhere}
+button,summary{cursor:pointer}button{min-height:44px;padding:8px 14px;font:inherit;color:var(--green);background:var(--surface);border:1px solid var(--line);border-radius:8px}
+button:hover,a:hover{color:var(--ink)}button:hover,a:focus-visible{background:var(--soft)}.document summary{min-height:44px}
+blockquote{border-inline-start:3px solid var(--line);margin-inline:0;padding-inline:12px}figure{margin:12px 0 20px}figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+dialog{width:min(90vw,640px);max-height:80vh;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink)}dialog::backdrop{background:#0a1712aa}
+.search-field{display:grid;gap:8px}.search-field input{width:100%;min-height:44px;padding:8px 12px;font:inherit;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px}.search-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.search-results a{display:block;padding:8px 4px;min-height:44px}.search-status{margin:8px 0}
+#notice:not(:empty){position:fixed;z-index:5;bottom:16px;right:16px;max-width:calc(100% - 32px);padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+@media(max-width:760px){.site-nav,.document{padding-inline:20px}dl{grid-template-columns:1fr;gap:4px}.site-nav{gap:4px 12px}}
+@media print{.site-nav,.code-tools,dialog,#notice{display:none!important}pre{max-height:none;white-space:pre-wrap}.document{padding:0}}
+</style><!-- prettier-ignore --><style id="course-reader">.lesson-heading {
+  width: min(100%, 1200px);
+  margin: auto;
+  padding: 30px 40px 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 255px);
+  grid-template-areas: "title cover" "controls cover";
+  align-items: center;
+  gap: 12px 40px;
+}
+.lesson-number {
+  margin: 0 0 6px;
+  color: var(--green);
+  font-weight: 650;
+}
+.lesson-heading h1 {
+  margin: 0;
+  font-size: clamp(31px, 3.5vw, 48px);
+}
+.lesson-question {
+  margin: 8px 0 0;
+  font-size: clamp(16px, 1.6vw, 20px);
+  color: var(--muted);
+}
+.lesson-cover {
+  grid-area: cover;
+  justify-self: end;
+  width: 100%;
+}
+.lesson-cover summary {
+  position: relative;
+  display: block;
+  width: 100%;
+  color: var(--green);
+}
+.lesson-cover summary::-webkit-details-marker {
+  display: none;
+}
+.lesson-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.lesson-cover summary span {
+  display: block;
+  margin-top: 2px;
+  text-align: right;
+  font-size: 12px;
+}
+.lesson-cover .cover-close,
+.lesson-cover[open] .cover-open {
+  display: none;
+}
+.lesson-cover[open] .cover-close {
+  display: block;
+}
+.lesson-heading:has(.lesson-cover[open]) {
+  grid-template-columns: 1fr;
+  grid-template-areas: "title" "controls" "cover";
+}
+.lesson-cover[open] {
+  max-width: 960px;
+  justify-self: start;
+}
+.lesson-controls {
+  grid-area: controls;
+  display: flex;
+  align-items: start;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.lesson-toc {
+  position: relative;
+}
+.lesson-toc summary {
+  padding: 8px 14px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  line-height: 26px;
+}
+.lesson-toc nav {
+  position: absolute;
+  z-index: 4;
+  width: min(350px, 85vw);
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px #172c2521;
+}
+.lesson-toc nav a {
+  display: block;
+  padding: 5px 10px;
+  text-decoration: none;
+}
+.lesson-toc nav a:hover,
+.lesson-toc nav a:focus-visible {
+  background: var(--soft);
+}
+.document {
+  padding-top: 0;
+  font-size: 15px;
+}
+.document > h2:first-child {
+  margin: 0 0 10px;
+  padding-top: 20px;
+}
+.document > h2:first-child + ul {
+  margin: 0;
+  padding-left: 1.5em;
+}
+.document > h2:first-child + ul li {
+  padding: 2px 0;
+}
+.document > h2:first-child + ul li::marker {
+  color: var(--green);
+}
+.document > h2:first-child + ul + h2 {
+  margin-top: 26px;
+  padding-top: 22px;
+}
+.document h2 + .diagram {
+  margin-top: 12px;
+}
+.diagram-stage:focus-visible {
+  outline-offset: -4px;
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #15201b;
+    --surface: #1b2b23;
+    --ink: #e6eee7;
+    --muted: #b0c1b5;
+    --green: #aed3b8;
+    --soft: #263a2f;
+    --line: #3b5042;
+  }
+  .topbar,
+  .search-trigger,
+  .plain-button,
+  .close-button,
+  .search-result,
+  .search-field input,
+  .source-details {
+    background: var(--surface);
+  }
+  .figure-bar {
+    background: var(--soft);
+  }
+  th,
+  td:first-child {
+    color: var(--ink);
+  }
+  .diagram-stage,
+  #zoom-viewport {
+    color-scheme: light;
+    background-color: #f8faf7;
+  }
+  .toast {
+    color: var(--paper);
+  }
+}
+@media (max-width: 760px) {
+  .lesson-heading {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "title title" "controls cover";
+    gap: 10px;
+    padding: 20px 20px 16px;
+  }
+  .lesson-heading > div:first-child {
+    grid-area: title;
+  }
+  .lesson-cover:not([open]) img {
+    display: none;
+  }
+  .lesson-cover summary span {
+    margin: 0;
+    padding: 10px 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .lesson-controls {
+    gap: 6px;
+  }
+}
+@media print {
+  .lesson-heading {
+    display: block;
+    padding: 0 0 16px;
+  }
+  .lesson-cover,
+  .lesson-controls {
+    display: none;
+  }
+}
+.document h2 {
+  margin-top: 38px;
+}
+.document h3 {
+  margin: 24px 0 10px;
+  font-size: clamp(18px, 2.1vw, 22px);
+}
+.document .diagram,
+.document .table-wrap,
+.document > .code-block {
+  margin-block: 12px 20px;
+}
+.document .table-wrap td {
+  vertical-align: top;
+}
+.document .table-wrap td:first-child {
+  min-width: 9em;
+}
+
+.lesson-heading:not(:has(.lesson-cover)) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "title" "controls";
+}
+.lesson-toc nav {
+  max-width: calc(100vw - 42px);
+}
+.lesson-controls .plain-button {
+  min-height: 44px;
+}
+.document h2,
+.document h3,
+.lesson-heading {
+  overflow-wrap: anywhere;
+}
+@media print {
+  .document .table-wrap {
+    overflow: visible;
+  }
+}
+</style></head>
+<body><nav class="site-nav" aria-label="交付物件"><a href="index.html">交付总览</a><a href="prd.html">PRD</a><a href="design.html" aria-current="page">技术方案</a><a href="review.html">设计评审</a><a href="code-review.html">代码评审</a><a href="test.html">测试计划</a><a href="report.html">评测报告</a></nav><header class="lesson-heading" aria-labelledby="page-title">
+    <div><p class="lesson-number">Compass · 作业二 · 技术方案</p><h1 id="page-title">Compass Agent 运行时所有权稳定性技术方案</h1><p class="lesson-question">运行时所有权、失效恢复和停机设计。</p></div>
+    <div class="lesson-controls"><details class="lesson-toc"><summary>章节目录</summary><nav aria-label="章节目录"><a href="#section-1">1. 方案概述</a><a href="#section-2">2. 详细设计与评审草图</a><a href="#section-3">3. 实施与验证</a></nav></details><button class="plain-button" type="button" data-search>检索文档</button></div></header>
+<main class="document"><p><strong>历史归档：第 31 课工程材料</strong>。不要将历史技术方案、评审或 833 项回归算入第 23 课候选。<a href="../index.html">返回当前作业</a></p><blockquote>
+<p>Feature 964 · 有效来源 <a href="prd.html">PRD：AC-01～03</a> · Profile <code>standard</code> · 标准模板 · 基线 <code>33c6807385bf050ce2328a9b8e4dfe02e16fa152</code></p>
+</blockquote>
+<h2 id="section-1" tabindex="-1">1. 方案概述</h2>
+<p>仅改 Agent <code>DurableRuntime</code> 的所有权连接生命周期。继续复用 PostgreSQL 会话级 advisory lock，共享模式和独占模式使用当前锁键；继续由现有 <code>maintain()</code> 完成依赖重试、检查点恢复和重新就绪，不新增监控服务、任务状态、超时配置或重放。数据库归属、结构和迁移不变。本次不改变 Readiness 的 HTTP 响应、任务调度与 Run fencing。</p>
+<h2 id="section-2" tabindex="-1">2. 详细设计与评审草图</h2>
+<p>当前实现有三个风险点：<code>acquire_owner()</code> 在 connect 成功但后续执行异常时缺回收；失败心跳只在 driver 已标记失效时触发回收；<code>close()</code> 先取消维护任务再释放锁，但 <code>asyncio.to_thread()</code> 的取消不会停止底层同步调用。同时，解锁异常会跳过 <code>close()</code>。</p>
+<p>先配置 autocommit，再从 SQLAlchemy 池 detach 所有权连接，成功后才执行锁 SQL。SQLAlchemy 2.0.43 的 QueuePool 探针确认，<code>execution_options()</code> 需要仍关联的池记录来注册隔离级别重置回调；先 detach 必然报错。成功 detach 立即返还池槽；锁状态未知的会话不会回到业务池。复查探针也确认：SQLAlchemy 2.0.43 对 detached 连接执行 <code>invalidate()</code> 时可丢掉 DBAPI 引用而不物理关闭。因此 detach 前保留同一 DBAPI 引用，成功 detach 后才承担直接关闭责任；先尝试关闭门面，若门面原已失效、关闭抛异常或 psycopg 明确报告 <code>closed=False</code>，再直接关闭仍持有的 DBAPI。正常关闭成功时不重复关闭。配置或 detach 失败时尚未运行锁 SQL，只关闭已取得的句柄。仅在锁明确取得后设置 <code>self.owner</code>。锁竞争沿用 <code>ModelError</code>；获取失败、心跳丢失均关闭物理会话。正常停机按当前模式尝试解锁，不论结果均关闭物理会话。记录阶段、异常类型或固定提示；每次释放只摘取一次 owner，连接清理异常不覆盖已有业务失败。专用连接需要一个数据库会话，数量仍为每 Agent 副本最多一个；池配额不再包含它。</p>
+<p>以下为评审用伪代码，尚未作为运行证据：</p>
+<div class="code-block"><div class="code-tools"><span>python</span><button type="button" data-wrap aria-pressed="false">自动换行</button><button type="button" data-copy>复制</button></div><pre tabindex="0" aria-label="代码内容"><code># acquire_owner: obtain -&gt; configure -&gt; detach -&gt; acquire -&gt; publish，失败按原错误退出
+connection = engine.connect()
+detached_dbapi = None
+try:
+    connection.execution_options(isolation_level=&quot;AUTOCOMMIT&quot;)
+    dbapi = connection.connection.dbapi_connection
+    connection.detach()
+    detached_dbapi = dbapi
+    if connection.scalar(lock_sql_for_current_mode) is not True:
+        raise ModelError(&quot;runtime_owner_unavailable&quot;, 503)
+except Exception:
+    close_connection(connection, detached_dbapi)  # 不覆盖原错误
+    raise
+self.owner, self._owner_dbapi = connection, detached_dbapi
+
+# maintain: 单独识别 owner 心跳失败，Redis / policy 故障不主动交还健康的 owner
+try:
+    await owner_io(owner.execute, health_sql)  # 等待同步调用真正退出
+except Exception:
+    self.owner_healthy = self.store.ready = self.recovered = False
+    for control in self.controls.values():
+        control.request_stop(&quot;shutdown&quot;)
+    await owner_io(release_owner, discard=True)
+    raise
+
+# 多次取消只作用于外层等待，不能穿透到 owner DB 线程或停机任务
+inner = asyncio.ensure_future(operation)
+cancelled = False
+while not inner.done():
+    try:
+        await asyncio.shield(inner)
+    except asyncio.CancelledError:
+        cancelled = True
+    except Exception:
+        break
+if cancelled:
+    # inner 已完成，读取已完成任务结果以回收异常，再传播取消
+    if not inner.cancelled():
+        inner.exception()
+    raise asyncio.CancelledError
+return inner.result()
+
+# start 在所持资源交给 ticker 前收到取消：等 acquire 退出，经同一 guard 释放 owner，再重抛。
+# close 入口设置 stop_consumers 并撤销 readiness，阻止新准入/领取。
+# 保留已受理任务的 publisher 收尾窗口；maintain 不得重新发布 ready。
+# 以整个 cleanup 为受保护操作，等待 consumer 停止与维护任务 drain。
+# cleanup 的 finally 释放 owner，防止前序组件关闭失败跳过它；只在维护已退出后调用。
+# release_owner：先摘除句柄，可用时尝试对应 unlock，finally 关闭已 detach 的连接。</code></pre></div><p>关键不变量：一条连接不会同时被维护线程和停机路径操作；所有权 SQL 永远不在仍关联业务池的连接上执行；心跳失败后不允许旧 owner 继续授权。<code>owner_io</code> 仅保护所有权连接的同步调用，不将取消屏蔽到其他维保/运行路径。它不缩短 PostgreSQL 调用时间：底层调用未返回时停机会等待，保留既有驱动行为；以强行并发 close 换取短停机会破坏连接安全。清理连接出错仅记安全摘要；若 SQLAlchemy 自己无法销毁/归还连接，仍需维护者观测日志处理。数据库等待耗时与 driver 行为留给真实环境验证。</p>
+<h2 id="section-3" tabindex="-1">3. 实施与验证</h2>
+<div class="table-wrap" role="region" aria-label="可横向滚动的表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>任务</th>
+<th>文件</th>
+<th>验收</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>T1 回收获取失败和不确定解锁的连接</td>
+<td><code>runtime/durable_service.py</code></td>
+<td>AC-01、AC-03：检查真实 SQLAlchemy 连接 API 行为与故障注入顺序。</td>
+</tr>
+<tr>
+<td>T2 串行化所有权 SQL 与停机，心跳失败后重新获取</td>
+<td>同上</td>
+<td>AC-02：锁等待用线程事件控制，验证先 drain 后 close；故障后 readiness 恢复。</td>
+</tr>
+<tr>
+<td>T3 运行回归与业务验收</td>
+<td><code>tests/test_runtime_owner_lifecycle.py</code>；复用现有集成环境</td>
+<td>相关测试及 Agent 门禁；隔离真实 PostgreSQL/Redis 验证 readiness 与任务实际领取。</td>
+</tr>
+</tbody></table></div>
+<p>可按现有 Agent 进程替换流程发布，无数据迁移。需要回滚时使用上一个 Agent 构建；无需改写已持久化 Run，继续沿用原有运行恢复策略。</p>
+</main>
+<dialog id="search" aria-labelledby="search-title"><div class="search-head"><strong id="search-title">检索本页</strong><button type="button" data-close>关闭</button></div><label class="search-field">关键词<input type="search" autofocus placeholder="输入文字或代码（Ctrl / ⌘ + K）"></label><p class="search-status" role="status"></p><div class="search-results"></div></dialog><p id="notice" role="status"></p>
+<script>(() => {
+  const dialog = document.querySelector('#search');
+  const query = dialog.querySelector('input');
+  const results = dialog.querySelector('.search-results');
+  const status = dialog.querySelector('.search-status');
+  const doc = document.querySelector('.document');
+  const content = [];
+  let chapter;
+  for (const block of doc.children) {
+    if (/^H[2-6]$/.test(block.tagName)) {
+      chapter = {id:block.id, label:block.textContent, text:''};
+      content.push(chapter);
+    }
+    if (chapter) chapter.text += ' ' + (block.querySelector('pre code')?.textContent || block.textContent);
+  }
+  let opener;
+  const update = () => {
+    const term = query.value.trim().toLowerCase();
+    const found = term ? content.filter(chapter => chapter.text.toLowerCase().includes(term)) : content;
+    results.replaceChildren(...found.map(chapter => {
+      const anchor = document.createElement('a');
+      anchor.href = '#' + chapter.id;
+      anchor.textContent = chapter.label;
+      return anchor;
+    }));
+    status.textContent = found.length ? '匹配章节：' + found.length : '本页无匹配内容';
+  };
+  const open = (button) => {
+    if (dialog.open) return;
+    opener = button;
+    update();
+    dialog.showModal();
+    query.select();
+  };
+  document.querySelector('[data-search]').addEventListener('click', e => open(e.currentTarget));
+  query.addEventListener('input', update);
+  dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => opener?.focus());
+  results.addEventListener('click', e => {
+    const anchor = e.target.closest('a');
+    if (!anchor) return;
+    dialog.close();
+    requestAnimationFrame(() => document.getElementById(anchor.hash.slice(1))?.focus());
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      open(document.querySelector('[data-search]'));
+    }
+  });
+  const notice = document.querySelector('#notice');
+  let noticeTimer;
+  const notify = (message) => {
+    notice.textContent = message;
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => { notice.textContent = ''; }, 2200);
+  };
+  doc.addEventListener('click', async e => {
+    const button = e.target.closest('button');
+    const block = button?.closest('.code-block');
+    if (!block) return;
+    const code = block.querySelector('pre code');
+    if (button.hasAttribute('data-wrap')) {
+      button.setAttribute('aria-pressed', String(block.classList.toggle('is-wrapped')));
+    } else if (button.hasAttribute('data-copy')) {
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        notify('已复制');
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        const selection = getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        let copied = false;
+        try { copied = document.execCommand('copy'); } catch {}
+        if (copied) selection.removeAllRanges();
+        notify(copied ? '已复制' : '已选中内容，请使用系统复制快捷键');
+      }
+    }
+  });
+})();</script><script>(() => {
+    const menu = document.querySelector(".lesson-toc");
+    menu.addEventListener("click", (event) => { if (event.target.closest("a")) menu.open = false; });
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
+    document.addEventListener("pointerdown", (event) => { if (menu.open && !menu.contains(event.target)) menu.open = false; });
+  })()</script></body></html>
