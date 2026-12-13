@@ -60,5 +60,11 @@ with ExitStack() as stack:
             os.environ[k] = v
     raise SystemExit(pytest.main(['-q', '--tb=short', 'apps/agent/tests/test_durable_runtime_faults.py']))
 PY
-for f in "$out"/*.exit; do printf '%s=%s\n' "$(basename "$f" .exit)" "$(<"$f")"; done
-[[ $(git status --porcelain | wc -l) == 0 ]]
+failed=0
+for f in "$out"/*.exit; do
+  rc=$(<"$f")
+  printf '%s=%s\n' "$(basename "$f" .exit)" "$rc"
+  if [[ $rc != 0 ]]; then failed=1; fi
+done
+[[ -z $(git status --porcelain) ]]
+exit "$failed"

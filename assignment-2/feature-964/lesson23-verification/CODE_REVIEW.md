@@ -20,6 +20,8 @@
 
 ## 发现与剩余验证
 
+- **追踪状态：**下述 P1 为固定 `c41e48f4` 的历史发现；`c4a7ec9` 已要求候选两组 HTTP 均为 `passed`，仅基线允许预期退出 2。课程候选的完整验证状态、退出码及 Workflow 基线对照见 [第 23 课索引](https://github.com/gonggang1983/compassLocal/tree/assignment-2-feature-964-lesson23/assignment-2/feature-964/lesson23-verification)。
+
 1. **P1（证据门闩；不阻断已有候选结果）· 作业复现成功退出不等于候选通过 HTTP 验收。** [归档的复现脚本](https://github.com/gonggang1983/compassLocal/blob/c41e48f4faa0e4e3d30a51c478344a1e943052b4/assignment-2/feature-964/report/compare.sh#L71-L91)对基线与候选一律接受 HTTP 探针退出 `2`；这是 `recovery_timeout` 的[预定义退出码](https://github.com/gonggang1983/compassLocal/blob/c41e48f4faa0e4e3d30a51c478344a1e943052b4/assignment-2/feature-964/http/compare_http.py#L478-L505)。[发布器 `--require-http`](https://github.com/gonggang1983/compassLocal/blob/c41e48f4faa0e4e3d30a51c478344a1e943052b4/assignment-2/feature-964/report/publish.mjs#L376-L397)只拒绝缺失、重复或 `error`，候选未来出现满足超时结构的记录时仍可能产出有效对照且退出 `0`。这是作业归档工具的静态确认问题，不是 `fd72ba7b` 生产回归；现存候选两组确为 `passed`。**最小修复：**保留超时对照的采集，另为候选要求两类故障均 `passed` 且后批读回等于计划数，可用单独验收开关或断言；补一项候选超时必须失败、基线预期超时仍可归档的负例。修复前，合入判断人工核对候选明细，禁止以脚本退出码替代。
 2. **P2（非阻断取证缺口）· 获取锁 SQL 异常后的自动恢复没有被该试例直接证明。** [获取故障夹具](https://github.com/gonggang1983/compassLocal/blob/c41e48f4faa0e4e3d30a51c478344a1e943052b4/assignment-2/feature-964/eval/owner_lifecycle.py#L231-L262)直接调用 `acquire_owner()` 注入异常，撤注入后才显式 `start()`；同脚本的[争锁试例](https://github.com/gonggang1983/compassLocal/blob/c41e48f4faa0e4e3d30a51c478344a1e943052b4/assignment-2/feature-964/eval/owner_lifecycle.py#L216-L229)确实等待同一 Runtime 自恢复。候选 `start()` 在捕获获取异常后仍创建 ticker，`maintain()` 在无 owner 时重试，静态支持 FR-01。若需增加直接证据，对初次 `start()` 期间的一次获取 SQL 注入 `22012`，仅撤去注入、不再次启动，断言原 backend 退出、同一 ticker 重获且置 `ready`；不扩大业务范围或重定义既有 `40/40` 分母。
 

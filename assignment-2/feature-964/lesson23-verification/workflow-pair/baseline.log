@@ -1,0 +1,50 @@
+FFFF..F.FF.....FF                                                        [100%]Task exception was never retrieved
+future: <Task finished name='Task-121' coro=<execute_script() done, defined at <worktree>/apps/agent/src/compass_agent/workflows/script.py:19> exception=ExecutionError('invalid_workflow_frame')>
+Traceback (most recent call last):
+  File "<worktree>/apps/agent/src/compass_agent/workflows/script.py", line 113, in execute_script
+    raise WorkflowError("invalid_workflow_frame")
+compass_agent.tools.contracts.ExecutionError: invalid_workflow_frame
+
+=================================== FAILURES ===================================
+E   KeyError: 'saveStatus'
+<worktree>/apps/agent/tests/test_dynamic_workflow.py:121: KeyError: 'saveStatus'
+E   KeyError: 'saveStatus'
+<worktree>/apps/agent/tests/test_dynamic_workflow.py:121: KeyError: 'saveStatus'
+E   assert '{"status":"r...tion_failed"}' == '{"status":"r...kflow_child"}'
+
+      - {"status":"rejected","code":"invalid_workflow_child"}
+      ?                              --------          ^
+      + {"status":"rejected","code":"workflow_execution_failed"}
+      ?                                       +++ ^^^^^^^^  +
+<worktree>/apps/agent/tests/test_dynamic_workflow.py:182: assert '{"status":"r...tion_failed"}' == '{"status":"r...kflow_child"}'
+E   asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+E   TimeoutError
+------------------------------ Captured log call -------------------------------
+ERROR    compass_agent.runtime.service:service.py:78 analysis.run.exception run_id=88a5644f-47eb-4c32-86f0-a7a36a80f009 stage=execution exception=IndexError reason=unexpected_exception frames=[('<worktree>/apps/agent/src/compass_agent/runtime/service.py', 278, '_run'), ('<worktree>/apps/agent/src/compass_agent/runtime/turn.py', 509, 'execute_turn'), ('<worktree>/apps/agent/src/compass_agent/harness/executor.py', 170, 'execute_tools'), ('<worktree>/apps/agent/src/compass_agent/harness/executor.py', 87, 'execute'), ('<worktree>/apps/agent/src/compass_agent/runtime/control.py', 229, 'perform'), ('<worktree>/apps/agent/src/compass_agent/runtime/control.py', 217, 'start_phase'), ('<worktree>/apps/agent/src/compass_agent/harness/executor.py', 283, '_invoke_model'), ('<worktree>/apps/agent/src/compass_agent/execution_context.py', 30, 'recorded'), ('<worktree>/apps/agent/src/compass_agent/harness/executor.py', 370, '_invoke_model_live'), ('<worktree>/apps/agent/tests/test_dynamic_workflow.py', 199, 'run'), ('<worktree>/apps/agent/tests/test_dynamic_workflow.py', 65, 'run'), ('<worktree>/apps/agent/tests/test_agent_run.py', 204, 'run')]
+<uv-tools>/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/timeouts.py:117: TimeoutError
+E   compass_agent.tools.contracts.ExecutionError: invalid_workflow_frame
+<worktree>/apps/agent/src/compass_agent/workflows/script.py:113: compass_agent.tools.contracts.ExecutionError: invalid_workflow_frame
+E   compass_agent.tools.contracts.ExecutionError: invalid_workflow_frame
+<worktree>/apps/agent/src/compass_agent/workflows/script.py:113: compass_agent.tools.contracts.ExecutionError: invalid_workflow_frame
+E   compass_agent.tools.contracts.ExecutionError: invalid_workflow_frame
+<worktree>/apps/agent/src/compass_agent/workflows/script.py:113: compass_agent.tools.contracts.ExecutionError: invalid_workflow_frame
+E   asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+E   TimeoutError
+<uv-tools>/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/timeouts.py:117: TimeoutError
+E   compass_agent.tools.contracts.ExecutionError: invalid_workflow_frame
+<worktree>/apps/agent/src/compass_agent/workflows/script.py:113: compass_agent.tools.contracts.ExecutionError: invalid_workflow_frame
+=========================== short test summary info ============================
+FAILED tests/test_dynamic_workflow.py::test_create_then_run_saved_asset_with_new_model_arguments[asyncio-\nconst lead = await agent("sub_agent", {prompt: "Read " + args.window});\nconst branches = await parallel([\n  () => agent("sub_agent", {prompt: "Break down " + lead.answer}),\n  () => agent("sub_agent", {prompt: "Check " + lead.answer}),\n]);\nreturn {status: "ok", result: [lead.answer, ...branches.map(x => x.answer)]};\n]
+FAILED tests/test_dynamic_workflow.py::test_create_then_run_saved_asset_with_new_model_arguments[asyncio-async function (args) {\nconst lead = await agent("sub_agent", {prompt: "Read " + args.window});\nconst branches = await parallel([\n  () => agent("sub_agent", {prompt: "Break down " + lead.answer}),\n  () => agent("sub_agent", {prompt: "Check " + lead.answer}),\n]);\nreturn {status: "ok", result: [lead.answer, ...branches.map(x => x.answer)]};\n};]
+FAILED tests/test_dynamic_workflow.py::test_subagent_is_also_a_direct_tool_and_failed_script_cannot_offer_save[asyncio]
+FAILED tests/test_dynamic_workflow.py::test_cancel_stops_child_loop_and_never_offers_save[asyncio]
+FAILED tests/test_execution_trace.py::test_runner_reports_real_parallel_group_and_preserves_serial_calls
+FAILED tests/test_workflow_runner.py::test_runner_chains_and_overlaps_independent_children[\nconst lead = await agent("channel_compare", args);\nif (lead.status !== "ok") return { status: "needs_data", evidenceRefs: [] };\nconst next = {...args, channelCode: lead.channelCode, leadEvidenceRef: lead.evidenceRef};\nconst [product, review] = await parallel([\n  () => agent("product_breakdown", next),\n  () => agent("scope_review", next),\n]);\nif (product.status !== "ok" || review.status !== "ok") {\n  return {status: "needs_review", evidenceRefs: [lead.evidenceRef]};\n}\nreturn {status: "ok", evidenceRefs: [lead.evidenceRef, product.evidenceRef, review.evidenceRef]};\n]
+FAILED tests/test_workflow_runner.py::test_runner_chains_and_overlaps_independent_children[\nconst lead = await agent("channel_compare", args);\nif (lead.status !== "ok") return { status: "needs_data", evidenceRefs: [] };\nconst next = {...args, channelCode: lead.channelCode, leadEvidenceRef: lead.evidenceRef};\nconst [product, review] = await parallel([\n  agent("product_breakdown", next),\n  agent("scope_review", next),\n]);\nif (product.status !== "ok" || review.status !== "ok") {\n  return {status: "needs_review", evidenceRefs: [lead.evidenceRef]};\n}\nreturn {status: "ok", evidenceRefs: [lead.evidenceRef, product.evidenceRef, review.evidenceRef]};\n]
+FAILED tests/test_workflow_runner.py::test_runner_cancellation_waits_for_child_cleanup
+FAILED tests/test_workflow_runner.py::test_runner_reports_syntax_rejection_before_child_dispatch
+9 failed, 8 passed in 18.04s

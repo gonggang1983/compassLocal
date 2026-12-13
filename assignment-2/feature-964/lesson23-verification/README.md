@@ -6,7 +6,7 @@
 
 - [指定课程基线 `98bda8b`](https://github.com/gonggang1983/compassLocal/commit/98bda8b366dcb99a4c3b11445e6615674d2ded0d)（`lesson-23-checkpoint-20261122`）是[候选 `fd72ba7`](https://github.com/gonggang1983/compassLocal/commit/fd72ba7b81897e521529a3b7c4fd7555fc892d89)的直接父提交。[固定比较](https://github.com/gonggang1983/compassLocal/compare/98bda8b366dcb99a4c3b11445e6615674d2ded0d...fd72ba7b81897e521529a3b7c4fd7555fc892d89)含一个生产文件、六个测试或夹具文件。
 - 第 23 课已有持久队列、跨副本领取、Scheduler 和 PostgreSQL advisory lock：保留原锁键、租约 fencing、授权、API 和迁移版本；未移植后续课程的 Goal ticker、ContextOps、动态资产路径或新版 publisher 收尾。真实 E2E 使用 PromptOps 初始化、授权替身和匹配旧交付协议的受控执行器，均限测试环境。
-- [第 23 课独立代码评审及运行记录](https://github.com/gonggang1983/compassLocal/tree/assignment-2-feature-964-lesson23/assignment-2/feature-964/lesson23-verification)；[量化评测与可复制复现](https://github.com/gonggang1983/compassLocal/blob/c41e48f4faa0e4e3d30a51c478344a1e943052b4/assignment-2/feature-964/report/REPORT.md)。
+- [第 23 课代码评审](https://github.com/gonggang1983/compassLocal/blob/assignment-2-feature-964-lesson23/assignment-2/feature-964/lesson23-verification/CODE_REVIEW.md)、[固定候选门禁日志与退出码](https://github.com/gonggang1983/compassLocal/tree/c4a7ec9f6435cceccc9336b5a602b3ffd8e7ed7f/assignment-2/feature-964/lesson23-verification/logs)、[Workflow 两版失败对照](https://github.com/gonggang1983/compassLocal/tree/assignment-2-feature-964-lesson23/assignment-2/feature-964/lesson23-verification/workflow-pair)；[量化评测与可复制复现](https://github.com/gonggang1983/compassLocal/blob/c41e48f4faa0e4e3d30a51c478344a1e943052b4/assignment-2/feature-964/report/REPORT.md)。
 
 ## 诊断、验收标准、实现与证据
 

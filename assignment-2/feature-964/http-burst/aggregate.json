@@ -1,0 +1,948 @@
+{
+  "formal": [
+    {
+      "batch": "formal",
+      "round": 1,
+      "label": "baseline",
+      "fault": "terminate",
+      "exit": 0,
+      "outcome": "passed",
+      "stages": {
+        "normal": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        },
+        "degraded": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 0,
+          "read_back": 0,
+          "rejected_503_not_committed": 4,
+          "peak_slots": 0
+        },
+        "after_fault": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        }
+      },
+      "recovery_ms": 233.733,
+      "source_git_head": "98bda8b366dcb99a4c3b11445e6615674d2ded0d",
+      "result_sha256": "4a08012eae85dc88a959f75d526fbdf94f799468eda98ebcd8ef06386c10bb87",
+      "evidence": "evidence/formal/round-1/baseline-terminate/result.json"
+    },
+    {
+      "batch": "formal",
+      "round": 1,
+      "label": "baseline",
+      "fault": "heartbeat-sql",
+      "exit": 2,
+      "outcome": "recovery_timeout",
+      "stages": {
+        "normal": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        },
+        "degraded": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 0,
+          "read_back": 0,
+          "rejected_503_not_committed": 4,
+          "peak_slots": 0
+        },
+        "after_fault": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 0,
+          "read_back": 0,
+          "rejected_503_not_committed": 4,
+          "peak_slots": 0
+        }
+      },
+      "recovery_ms": null,
+      "source_git_head": "98bda8b366dcb99a4c3b11445e6615674d2ded0d",
+      "result_sha256": "f32ce906a9b5ed3c504390d4e162ed5a7ef8e5d5a52e24f634349c2d31225069",
+      "evidence": "evidence/formal/round-1/baseline-heartbeat-sql/result.json"
+    },
+    {
+      "batch": "formal",
+      "round": 1,
+      "label": "candidate",
+      "fault": "terminate",
+      "exit": 0,
+      "outcome": "passed",
+      "stages": {
+        "normal": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        },
+        "degraded": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 0,
+          "read_back": 0,
+          "rejected_503_not_committed": 4,
+          "peak_slots": 0
+        },
+        "after_fault": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        }
+      },
+      "recovery_ms": 226.128,
+      "source_git_head": "fd72ba7b81897e521529a3b7c4fd7555fc892d89",
+      "result_sha256": "ebb2bd8b4509f136d1179f8721d4bb9bb9c523ae4968236a5b2fc18d86992701",
+      "evidence": "evidence/formal/round-1/candidate-terminate/result.json"
+    },
+    {
+      "batch": "formal",
+      "round": 1,
+      "label": "candidate",
+      "fault": "heartbeat-sql",
+      "exit": 0,
+      "outcome": "passed",
+      "stages": {
+        "normal": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        },
+        "degraded": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 0,
+          "read_back": 0,
+          "rejected_503_not_committed": 4,
+          "peak_slots": 0
+        },
+        "after_fault": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        }
+      },
+      "recovery_ms": 269.212,
+      "source_git_head": "fd72ba7b81897e521529a3b7c4fd7555fc892d89",
+      "result_sha256": "c4f43eaeeccd462dcf3874a92bc0a77708820a9837755b47817cc720c18e24f8",
+      "evidence": "evidence/formal/round-1/candidate-heartbeat-sql/result.json"
+    },
+    {
+      "batch": "formal",
+      "round": 2,
+      "label": "baseline",
+      "fault": "terminate",
+      "exit": 0,
+      "outcome": "passed",
+      "stages": {
+        "normal": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        },
+        "degraded": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 0,
+          "read_back": 0,
+          "rejected_503_not_committed": 4,
+          "peak_slots": 0
+        },
+        "after_fault": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        }
+      },
+      "recovery_ms": 208.205,
+      "source_git_head": "98bda8b366dcb99a4c3b11445e6615674d2ded0d",
+      "result_sha256": "90d495d593c134d9d84f406a675ca2fad42e382124388f5847c31217d781513e",
+      "evidence": "evidence/formal/round-2/baseline-terminate/result.json"
+    },
+    {
+      "batch": "formal",
+      "round": 2,
+      "label": "baseline",
+      "fault": "heartbeat-sql",
+      "exit": 2,
+      "outcome": "recovery_timeout",
+      "stages": {
+        "normal": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        },
+        "degraded": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 0,
+          "read_back": 0,
+          "rejected_503_not_committed": 4,
+          "peak_slots": 0
+        },
+        "after_fault": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 0,
+          "read_back": 0,
+          "rejected_503_not_committed": 4,
+          "peak_slots": 0
+        }
+      },
+      "recovery_ms": null,
+      "source_git_head": "98bda8b366dcb99a4c3b11445e6615674d2ded0d",
+      "result_sha256": "7d7436d4a9e866282fafe4e08f58574eff214f550bf6f81700180f924698488b",
+      "evidence": "evidence/formal/round-2/baseline-heartbeat-sql/result.json"
+    },
+    {
+      "batch": "formal",
+      "round": 2,
+      "label": "candidate",
+      "fault": "terminate",
+      "exit": 0,
+      "outcome": "passed",
+      "stages": {
+        "normal": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        },
+        "degraded": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 0,
+          "read_back": 0,
+          "rejected_503_not_committed": 4,
+          "peak_slots": 0
+        },
+        "after_fault": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        }
+      },
+      "recovery_ms": 154.1,
+      "source_git_head": "fd72ba7b81897e521529a3b7c4fd7555fc892d89",
+      "result_sha256": "edb626d41b0ea3c378b141a77d40360b2cb2727597f119e80afa5f6e868daf84",
+      "evidence": "evidence/formal/round-2/candidate-terminate/result.json"
+    },
+    {
+      "batch": "formal",
+      "round": 2,
+      "label": "candidate",
+      "fault": "heartbeat-sql",
+      "exit": 0,
+      "outcome": "passed",
+      "stages": {
+        "normal": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        },
+        "degraded": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 0,
+          "read_back": 0,
+          "rejected_503_not_committed": 4,
+          "peak_slots": 0
+        },
+        "after_fault": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        }
+      },
+      "recovery_ms": 253.062,
+      "source_git_head": "fd72ba7b81897e521529a3b7c4fd7555fc892d89",
+      "result_sha256": "6d96164ecb0c3a4da3cfa1c98e97ee6f4c3955ca5b0db01a615eca8c45e91ea1",
+      "evidence": "evidence/formal/round-2/candidate-heartbeat-sql/result.json"
+    },
+    {
+      "batch": "formal",
+      "round": 3,
+      "label": "baseline",
+      "fault": "terminate",
+      "exit": 0,
+      "outcome": "passed",
+      "stages": {
+        "normal": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        },
+        "degraded": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 0,
+          "read_back": 0,
+          "rejected_503_not_committed": 4,
+          "peak_slots": 0
+        },
+        "after_fault": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        }
+      },
+      "recovery_ms": 213.723,
+      "source_git_head": "98bda8b366dcb99a4c3b11445e6615674d2ded0d",
+      "result_sha256": "dfd1735b9ce9ffa1c248bb61989ea1a5f83c7bfb07c747e51f1d7b5ac77e4f20",
+      "evidence": "evidence/formal/round-3/baseline-terminate/result.json"
+    },
+    {
+      "batch": "formal",
+      "round": 3,
+      "label": "baseline",
+      "fault": "heartbeat-sql",
+      "exit": 2,
+      "outcome": "recovery_timeout",
+      "stages": {
+        "normal": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        },
+        "degraded": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 0,
+          "read_back": 0,
+          "rejected_503_not_committed": 4,
+          "peak_slots": 0
+        },
+        "after_fault": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 0,
+          "read_back": 0,
+          "rejected_503_not_committed": 4,
+          "peak_slots": 0
+        }
+      },
+      "recovery_ms": null,
+      "source_git_head": "98bda8b366dcb99a4c3b11445e6615674d2ded0d",
+      "result_sha256": "de9343788a4b55bbb8bf5ba64535cbd3248c28c3be7dfce2b6af6c619cbfecc1",
+      "evidence": "evidence/formal/round-3/baseline-heartbeat-sql/result.json"
+    },
+    {
+      "batch": "formal",
+      "round": 3,
+      "label": "candidate",
+      "fault": "terminate",
+      "exit": 0,
+      "outcome": "passed",
+      "stages": {
+        "normal": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        },
+        "degraded": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 0,
+          "read_back": 0,
+          "rejected_503_not_committed": 4,
+          "peak_slots": 0
+        },
+        "after_fault": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        }
+      },
+      "recovery_ms": 142.878,
+      "source_git_head": "fd72ba7b81897e521529a3b7c4fd7555fc892d89",
+      "result_sha256": "f6105919da9188f3a51d7a3f8dfccd45233335f39999ebfc7c48015678997bfe",
+      "evidence": "evidence/formal/round-3/candidate-terminate/result.json"
+    },
+    {
+      "batch": "formal",
+      "round": 3,
+      "label": "candidate",
+      "fault": "heartbeat-sql",
+      "exit": 0,
+      "outcome": "passed",
+      "stages": {
+        "normal": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        },
+        "degraded": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 0,
+          "read_back": 0,
+          "rejected_503_not_committed": 4,
+          "peak_slots": 0
+        },
+        "after_fault": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        }
+      },
+      "recovery_ms": 253.281,
+      "source_git_head": "fd72ba7b81897e521529a3b7c4fd7555fc892d89",
+      "result_sha256": "403f2c361cb2b9491bb18b6b475dd0ab1839f0779f1cbd885767690dd797ed13",
+      "evidence": "evidence/formal/round-3/candidate-heartbeat-sql/result.json"
+    }
+  ],
+  "pilot": [
+    {
+      "batch": "pilot",
+      "round": 1,
+      "label": "baseline",
+      "fault": "terminate",
+      "exit": 0,
+      "outcome": "passed",
+      "stages": {
+        "normal": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        },
+        "degraded": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 0,
+          "read_back": 0,
+          "rejected_503_not_committed": 4,
+          "peak_slots": 0
+        },
+        "after_fault": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        }
+      },
+      "recovery_ms": 226.596,
+      "source_git_head": "98bda8b366dcb99a4c3b11445e6615674d2ded0d",
+      "result_sha256": "6d0e5179c53329c4c5782a9d13e8c669c0fd1eab84144cf05d69f58642e74f1a",
+      "evidence": "evidence/pilot/round-1/baseline-terminate/result.json"
+    },
+    {
+      "batch": "pilot",
+      "round": 1,
+      "label": "baseline",
+      "fault": "heartbeat-sql",
+      "exit": 2,
+      "outcome": "recovery_timeout",
+      "stages": {
+        "normal": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        },
+        "degraded": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 0,
+          "read_back": 0,
+          "rejected_503_not_committed": 4,
+          "peak_slots": 0
+        },
+        "after_fault": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 0,
+          "read_back": 0,
+          "rejected_503_not_committed": 4,
+          "peak_slots": 0
+        }
+      },
+      "recovery_ms": null,
+      "source_git_head": "98bda8b366dcb99a4c3b11445e6615674d2ded0d",
+      "result_sha256": "08aee20bf16a5f706819018852186afd2965ffefae829ae8d0fc309a4173ec84",
+      "evidence": "evidence/pilot/round-1/baseline-heartbeat-sql/result.json"
+    },
+    {
+      "batch": "pilot",
+      "round": 1,
+      "label": "candidate",
+      "fault": "terminate",
+      "exit": 1,
+      "outcome": "error",
+      "stages": {
+        "normal": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        },
+        "degraded": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 0,
+          "read_back": 0,
+          "rejected_503_not_committed": 4,
+          "peak_slots": 0
+        },
+        "after_fault": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 0,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        }
+      },
+      "recovery_ms": 243.0,
+      "source_git_head": "fd72ba7b81897e521529a3b7c4fd7555fc892d89",
+      "result_sha256": "8d5a8a63aca2dc8ede19f04773d7be15291a491444776530e1f467a588e803c4",
+      "evidence": "evidence/pilot/round-1/candidate-terminate/result.json",
+      "error": {
+        "error_type": "OSError",
+        "frames": [
+          "burst_http.py:385:main",
+          "burst_http.py:326:run",
+          "burst_http.py:317:phase",
+          "burst_http.py:226:batch",
+          "burst_http.py:175:consume_batch",
+          "burst_http.py:152:update_measurements",
+          "compare_http.py:47:read_ledger",
+          "_local.py:546:read_text",
+          "_abc.py:633:read_text"
+        ]
+      }
+    },
+    {
+      "batch": "pilot",
+      "round": 1,
+      "label": "candidate",
+      "fault": "heartbeat-sql",
+      "exit": 0,
+      "outcome": "passed",
+      "stages": {
+        "normal": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        },
+        "degraded": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 0,
+          "read_back": 0,
+          "rejected_503_not_committed": 4,
+          "peak_slots": 0
+        },
+        "after_fault": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        }
+      },
+      "recovery_ms": 254.396,
+      "source_git_head": "fd72ba7b81897e521529a3b7c4fd7555fc892d89",
+      "result_sha256": "99d2f0253af3e8f89d1dc94b93ab3de1adffd66d9155ade3d722b1caa03e45ca",
+      "evidence": "evidence/pilot/round-1/candidate-heartbeat-sql/result.json"
+    },
+    {
+      "batch": "pilot",
+      "round": 2,
+      "label": "baseline",
+      "fault": "terminate",
+      "exit": 0,
+      "outcome": "passed",
+      "stages": {
+        "normal": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        },
+        "degraded": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 0,
+          "read_back": 0,
+          "rejected_503_not_committed": 4,
+          "peak_slots": 0
+        },
+        "after_fault": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        }
+      },
+      "recovery_ms": 150.966,
+      "source_git_head": "98bda8b366dcb99a4c3b11445e6615674d2ded0d",
+      "result_sha256": "ec3a95b93bd39522f871ee9588e0f755bea4dff21f9f407c97aabb68d7f8633f",
+      "evidence": "evidence/pilot/round-2/baseline-terminate/result.json"
+    },
+    {
+      "batch": "pilot",
+      "round": 2,
+      "label": "baseline",
+      "fault": "heartbeat-sql",
+      "exit": 2,
+      "outcome": "recovery_timeout",
+      "stages": {
+        "normal": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        },
+        "degraded": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 0,
+          "read_back": 0,
+          "rejected_503_not_committed": 4,
+          "peak_slots": 0
+        },
+        "after_fault": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 0,
+          "read_back": 0,
+          "rejected_503_not_committed": 4,
+          "peak_slots": 0
+        }
+      },
+      "recovery_ms": null,
+      "source_git_head": "98bda8b366dcb99a4c3b11445e6615674d2ded0d",
+      "result_sha256": "9b86868af99c18835ccf8887505d4bd3a4821f4f336f4333029b117e675c6d43",
+      "evidence": "evidence/pilot/round-2/baseline-heartbeat-sql/result.json"
+    },
+    {
+      "batch": "pilot",
+      "round": 2,
+      "label": "candidate",
+      "fault": "terminate",
+      "exit": 0,
+      "outcome": "passed",
+      "stages": {
+        "normal": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        },
+        "degraded": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 0,
+          "read_back": 0,
+          "rejected_503_not_committed": 4,
+          "peak_slots": 0
+        },
+        "after_fault": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        }
+      },
+      "recovery_ms": 146.041,
+      "source_git_head": "fd72ba7b81897e521529a3b7c4fd7555fc892d89",
+      "result_sha256": "8da4a7737216cd306a01df44ccae4efbafd6e519bf7f9279a0fd3ac0db1915ca",
+      "evidence": "evidence/pilot/round-2/candidate-terminate/result.json"
+    },
+    {
+      "batch": "pilot",
+      "round": 2,
+      "label": "candidate",
+      "fault": "heartbeat-sql",
+      "exit": 0,
+      "outcome": "passed",
+      "stages": {
+        "normal": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        },
+        "degraded": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 0,
+          "read_back": 0,
+          "rejected_503_not_committed": 4,
+          "peak_slots": 0
+        },
+        "after_fault": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        }
+      },
+      "recovery_ms": 124.522,
+      "source_git_head": "fd72ba7b81897e521529a3b7c4fd7555fc892d89",
+      "result_sha256": "8756f1d9edb23e03ac648a4f03e1adcb65f4cfa5eb2b43c0da83b3ae9644a5ca",
+      "evidence": "evidence/pilot/round-2/candidate-heartbeat-sql/result.json"
+    },
+    {
+      "batch": "pilot",
+      "round": 3,
+      "label": "baseline",
+      "fault": "terminate",
+      "exit": 0,
+      "outcome": "passed",
+      "stages": {
+        "normal": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        },
+        "degraded": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 0,
+          "read_back": 0,
+          "rejected_503_not_committed": 4,
+          "peak_slots": 0
+        },
+        "after_fault": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        }
+      },
+      "recovery_ms": 166.552,
+      "source_git_head": "98bda8b366dcb99a4c3b11445e6615674d2ded0d",
+      "result_sha256": "1bf0208a72092abd22211c9ba89491605a05ce6d4de2d405971b747d8abf561a",
+      "evidence": "evidence/pilot/round-3/baseline-terminate/result.json"
+    },
+    {
+      "batch": "pilot",
+      "round": 3,
+      "label": "baseline",
+      "fault": "heartbeat-sql",
+      "exit": 2,
+      "outcome": "recovery_timeout",
+      "stages": {
+        "normal": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        },
+        "degraded": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 0,
+          "read_back": 0,
+          "rejected_503_not_committed": 4,
+          "peak_slots": 0
+        },
+        "after_fault": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 0,
+          "read_back": 0,
+          "rejected_503_not_committed": 4,
+          "peak_slots": 0
+        }
+      },
+      "recovery_ms": null,
+      "source_git_head": "98bda8b366dcb99a4c3b11445e6615674d2ded0d",
+      "result_sha256": "55941d672152716a34055dd57e8f8e2e3c194215fe871797e237b62b60988f25",
+      "evidence": "evidence/pilot/round-3/baseline-heartbeat-sql/result.json"
+    },
+    {
+      "batch": "pilot",
+      "round": 3,
+      "label": "candidate",
+      "fault": "terminate",
+      "exit": 0,
+      "outcome": "passed",
+      "stages": {
+        "normal": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        },
+        "degraded": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 0,
+          "read_back": 0,
+          "rejected_503_not_committed": 4,
+          "peak_slots": 0
+        },
+        "after_fault": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        }
+      },
+      "recovery_ms": 226.814,
+      "source_git_head": "fd72ba7b81897e521529a3b7c4fd7555fc892d89",
+      "result_sha256": "d892fe0a4c783d4aee7bbd5fb0511b5d9195f45e50529c496d9bbefdc4920935",
+      "evidence": "evidence/pilot/round-3/candidate-terminate/result.json"
+    },
+    {
+      "batch": "pilot",
+      "round": 3,
+      "label": "candidate",
+      "fault": "heartbeat-sql",
+      "exit": 0,
+      "outcome": "passed",
+      "stages": {
+        "normal": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        },
+        "degraded": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 0,
+          "read_back": 0,
+          "rejected_503_not_committed": 4,
+          "peak_slots": 0
+        },
+        "after_fault": {
+          "planned": 4,
+          "called": 4,
+          "accepted": 4,
+          "read_back": 4,
+          "rejected_503_not_committed": 0,
+          "peak_slots": 2
+        }
+      },
+      "recovery_ms": 353.506,
+      "source_git_head": "fd72ba7b81897e521529a3b7c4fd7555fc892d89",
+      "result_sha256": "091c23fd643aae276391cc38d19a3293e699d059ab76fab6e00d7b2ff5f00923",
+      "evidence": "evidence/pilot/round-3/candidate-heartbeat-sql/result.json"
+    }
+  ],
+  "formal_fixtures": {
+    "burst_http.py": "3fa56e99c5f620e181ba8f17bad1c27e8c8512aa2ac5758629f1fccb7265841f",
+    "compare_http.py": "5081092ac4292146729e95cf43c111bdaa8855b417bc2904f2b0ee0a02f2531b",
+    "probe_host.py": "4a4a7655f7f8f66762b562323b0309762e80f20d777280a9d623015e434b6389",
+    "runtime_e2e.py": "971230501b264c28390eab9e28a6432f978e6df97f690665773caef8a5d40d43",
+    "runtime_e2e_env.py": "1a2bd246b3b09fcd4565b361d7fc3cee5c5f66a5320cd569677a8e3c02623265",
+    "runtime_e2e_host.py": "7f1953c0991df19349d95a3952fba0b53e09799f0796cd88d5cfda109c7196f0"
+  },
+  "pilot_fixtures": {
+    "burst_http.py": "7aa3fe22ed1208d4edadb7e66d51c5ff660f16d7bfee28b88ec8832ff5d92889",
+    "compare_http.py": "5081092ac4292146729e95cf43c111bdaa8855b417bc2904f2b0ee0a02f2531b",
+    "probe_host.py": "4a4a7655f7f8f66762b562323b0309762e80f20d777280a9d623015e434b6389",
+    "runtime_e2e.py": "971230501b264c28390eab9e28a6432f978e6df97f690665773caef8a5d40d43",
+    "runtime_e2e_env.py": "1a2bd246b3b09fcd4565b361d7fc3cee5c5f66a5320cd569677a8e3c02623265",
+    "runtime_e2e_host.py": "7f1953c0991df19349d95a3952fba0b53e09799f0796cd88d5cfda109c7196f0"
+  }
+}
