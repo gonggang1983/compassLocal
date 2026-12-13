@@ -1,0 +1,201 @@
+........................................................................ [ 12%]
+..FFFF..F............................................................... [ 25%]
+........................................................................ [ 38%]
+...............ssssssss................................................. [ 51%]
+........................................................................ [ 64%]
+........................................................................ [ 77%]
+........................................................................ [ 90%]
+..............................................FF.....FF                  [100%]
+=================================== FAILURES ===================================
+_ test_create_then_run_saved_asset_with_new_model_arguments[asyncio-\nconst lead = await agent("sub_agent", {prompt: "Read " + args.window});\nconst branches = await parallel([\n  () => agent("sub_agent", {prompt: "Break down " + lead.answer}),\n  () => agent("sub_agent", {prompt: "Check " + lead.answer}),\n]);\nreturn {status: "ok", result: [lead.answer, ...branches.map(x => x.answer)]};\n] _
+tests/test_dynamic_workflow.py:121: in test_create_then_run_saved_asset_with_new_model_arguments
+    assert observation["saveStatus"] == "awaiting_confirmation", observation
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'saveStatus'
+_ test_create_then_run_saved_asset_with_new_model_arguments[asyncio-async function (args) {\nconst lead = await agent("sub_agent", {prompt: "Read " + args.window});\nconst branches = await parallel([\n  () => agent("sub_agent", {prompt: "Break down " + lead.answer}),\n  () => agent("sub_agent", {prompt: "Check " + lead.answer}),\n]);\nreturn {status: "ok", result: [lead.answer, ...branches.map(x => x.answer)]};\n};] _
+tests/test_dynamic_workflow.py:121: in test_create_then_run_saved_asset_with_new_model_arguments
+    assert observation["saveStatus"] == "awaiting_confirmation", observation
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'saveStatus'
+_ test_subagent_is_also_a_direct_tool_and_failed_script_cannot_offer_save[asyncio] _
+tests/test_dynamic_workflow.py:182: in test_subagent_is_also_a_direct_tool_and_failed_script_cannot_offer_save
+    assert broken.requests[-1][1].messages[-1].content == (
+E   assert '{"status":"r...tion_failed"}' == '{"status":"r...kflow_child"}'
+E
+E     - {"status":"rejected","code":"invalid_workflow_child"}
+E     ?                              --------          ^
+E     + {"status":"rejected","code":"workflow_execution_failed"}
+E     ?                                       +++ ^^^^^^^^  +
+_________ test_cancel_stops_child_loop_and_never_offers_save[asyncio] __________
+<uv-tools>/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/tasks.py:514: in wait_for
+    return await fut
+           ^^^^^^^^^
+<uv-tools>/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/locks.py:213: in wait
+    await fut
+E   asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+tests/test_dynamic_workflow.py:211: in test_cancel_stops_child_loop_and_never_offers_save
+    await asyncio.wait_for(entered.wait(), 10)
+<uv-tools>/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/tasks.py:513: in wait_for
+    async with timeouts.timeout(timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+<uv-tools>/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/timeouts.py:117: in __aexit__
+    raise TimeoutError from exc_val
+E   TimeoutError
+------------------------------ Captured log call -------------------------------
+ERROR    compass_agent.runtime.service:service.py:78 analysis.run.exception run_id=3e275490-b605-4f2c-a103-9cf28a841b2b stage=execution exception=IndexError reason=unexpected_exception frames=[('<candidate>/apps/agent/src/compass_agent/runtime/service.py', 278, '_run'), ('<candidate>/apps/agent/src/compass_agent/runtime/turn.py', 509, 'execute_turn'), ('<candidate>/apps/agent/src/compass_agent/harness/executor.py', 170, 'execute_tools'), ('<candidate>/apps/agent/src/compass_agent/harness/executor.py', 87, 'execute'), ('<candidate>/apps/agent/src/compass_agent/runtime/control.py', 229, 'perform'), ('<candidate>/apps/agent/src/compass_agent/runtime/control.py', 217, 'start_phase'), ('<candidate>/apps/agent/src/compass_agent/harness/executor.py', 283, '_invoke_model'), ('<candidate>/apps/agent/src/compass_agent/execution_context.py', 30, 'recorded'), ('<candidate>/apps/agent/src/compass_agent/harness/executor.py', 370, '_invoke_model_live'), ('<candidate>/apps/agent/tests/test_dynamic_workflow.py', 199, 'run'), ('<candidate>/apps/agent/tests/test_dynamic_workflow.py', 65, 'run'), ('<candidate>/apps/agent/tests/test_agent_run.py', 204, 'run')]
+______ test_runner_reports_real_parallel_group_and_preserves_serial_calls ______
+tests/test_execution_trace.py:121: in test_runner_reports_real_parallel_group_and_preserves_serial_calls
+    asyncio.run(scenario())
+<uv-tools>/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+<uv-tools>/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<uv-tools>/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/base_events.py:726: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_execution_trace.py:108: in scenario
+    result = await execute_script(
+src/compass_agent/workflows/script.py:113: in execute_script
+    raise WorkflowError("invalid_workflow_frame")
+E   compass_agent.tools.contracts.ExecutionError: invalid_workflow_frame
+_ test_runner_chains_and_overlaps_independent_children[\nconst lead = await agent("channel_compare", args);\nif (lead.status !== "ok") return { status: "needs_data", evidenceRefs: [] };\nconst next = {...args, channelCode: lead.channelCode, leadEvidenceRef: lead.evidenceRef};\nconst [product, review] = await parallel([\n  () => agent("product_breakdown", next),\n  () => agent("scope_review", next),\n]);\nif (product.status !== "ok" || review.status !== "ok") {\n  return {status: "needs_review", evidenceRefs: [lead.evidenceRef]};\n}\nreturn {status: "ok", evidenceRefs: [lead.evidenceRef, product.evidenceRef, review.evidenceRef]};\n] _
+tests/test_workflow_runner.py:34: in test_runner_chains_and_overlaps_independent_children
+    asyncio.run(run())
+<uv-tools>/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+<uv-tools>/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<uv-tools>/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/base_events.py:726: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_workflow_runner.py:26: in run
+    result = await execute_script(source, PERIODS, dispatch, remaining=3)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/compass_agent/workflows/script.py:113: in execute_script
+    raise WorkflowError("invalid_workflow_frame")
+E   compass_agent.tools.contracts.ExecutionError: invalid_workflow_frame
+_ test_runner_chains_and_overlaps_independent_children[\nconst lead = await agent("channel_compare", args);\nif (lead.status !== "ok") return { status: "needs_data", evidenceRefs: [] };\nconst next = {...args, channelCode: lead.channelCode, leadEvidenceRef: lead.evidenceRef};\nconst [product, review] = await parallel([\n  agent("product_breakdown", next),\n  agent("scope_review", next),\n]);\nif (product.status !== "ok" || review.status !== "ok") {\n  return {status: "needs_review", evidenceRefs: [lead.evidenceRef]};\n}\nreturn {status: "ok", evidenceRefs: [lead.evidenceRef, product.evidenceRef, review.evidenceRef]};\n] _
+tests/test_workflow_runner.py:34: in test_runner_chains_and_overlaps_independent_children
+    asyncio.run(run())
+<uv-tools>/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+<uv-tools>/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<uv-tools>/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/base_events.py:726: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_workflow_runner.py:26: in run
+    result = await execute_script(source, PERIODS, dispatch, remaining=3)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/compass_agent/workflows/script.py:113: in execute_script
+    raise WorkflowError("invalid_workflow_frame")
+E   compass_agent.tools.contracts.ExecutionError: invalid_workflow_frame
+_______________ test_runner_cancellation_waits_for_child_cleanup _______________
+<uv-tools>/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/tasks.py:514: in wait_for
+    return await fut
+           ^^^^^^^^^
+<uv-tools>/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/locks.py:213: in wait
+    await fut
+E   asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+tests/test_workflow_runner.py:86: in test_runner_cancellation_waits_for_child_cleanup
+    asyncio.run(run())
+<uv-tools>/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+<uv-tools>/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<uv-tools>/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/base_events.py:726: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_workflow_runner.py:80: in run
+    await asyncio.wait_for(started.wait(), 2)
+<uv-tools>/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/tasks.py:513: in wait_for
+    async with timeouts.timeout(timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+<uv-tools>/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/timeouts.py:117: in __aexit__
+    raise TimeoutError from exc_val
+E   TimeoutError
+__________ test_runner_reports_syntax_rejection_before_child_dispatch __________
+tests/test_workflow_runner.py:102: in test_runner_reports_syntax_rejection_before_child_dispatch
+    asyncio.run(run())
+<uv-tools>/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+<uv-tools>/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<uv-tools>/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/base_events.py:726: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_workflow_runner.py:95: in run
+    await execute_script(
+src/compass_agent/workflows/script.py:113: in execute_script
+    raise WorkflowError("invalid_workflow_frame")
+E   compass_agent.tools.contracts.ExecutionError: invalid_workflow_frame
+=============================== warnings summary ===============================
+apps/agent/tests/test_executor_load.py::test_hundred_clients_thousand_calls_remain_bounded_and_independent
+apps/agent/tests/test_executor_load.py::test_hundred_clients_thousand_calls_remain_bounded_and_independent
+  <candidate>/.venv/lib/python3.13/site-packages/pydantic/_internal/_generate_schema.py:1507: UserWarning: Item 'summary' on TypedDict class 'ChatCompletionReasoningItem' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+apps/agent/tests/test_sdk_protocols.py::test_catalog_exposes_native_generation_models[anthropic]
+  <candidate>/.venv/lib/python3.13/site-packages/pydantic/_internal/_generate_schema.py:1507: UserWarning: Items 'name', 'generation_id', 'parameters' on TypedDict class '_CohereToolCall' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+apps/agent/tests/test_sdk_protocols.py::test_catalog_exposes_native_generation_models[anthropic]
+  <candidate>/.venv/lib/python3.13/site-packages/pydantic/_internal/_generate_schema.py:1507: UserWarning: Items 'input_tokens', 'output_tokens' on TypedDict class '_CohereBilledUnits' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+apps/agent/tests/test_sdk_protocols.py::test_catalog_exposes_native_generation_models[anthropic]
+  <candidate>/.venv/lib/python3.13/site-packages/pydantic/_internal/_generate_schema.py:1507: UserWarning: Item 'billed_units' on TypedDict class '_CohereMeta' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+apps/agent/tests/test_sdk_protocols.py::test_catalog_exposes_native_generation_models[anthropic]
+  <candidate>/.venv/lib/python3.13/site-packages/pydantic/_internal/_generate_schema.py:1507: UserWarning: Items 'text', 'citations', 'tool_calls', 'meta' on TypedDict class '_CohereChatResponse' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+apps/agent/tests/test_sdk_protocols.py::test_catalog_exposes_native_generation_models[anthropic]
+  <candidate>/.venv/lib/python3.13/site-packages/pydantic/_internal/_generate_schema.py:1507: UserWarning: Items 'device_code', 'user_code', 'verification_uri' on TypedDict class '_DeviceCode' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+apps/agent/tests/test_sdk_protocols.py::test_catalog_exposes_native_generation_models[anthropic]
+  <candidate>/.venv/lib/python3.13/site-packages/pydantic/_internal/_generate_schema.py:1507: UserWarning: Items 'access_token', 'error' on TypedDict class '_AccessTokenPoll' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+apps/agent/tests/test_sdk_protocols.py::test_catalog_exposes_native_generation_models[anthropic]
+  <candidate>/.venv/lib/python3.13/site-packages/pydantic/_internal/_generate_schema.py:1507: UserWarning: Item 'content' on TypedDict class '_OllamaGenerateMessage' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+apps/agent/tests/test_sdk_protocols.py::test_catalog_exposes_native_generation_models[anthropic]
+  <candidate>/.venv/lib/python3.13/site-packages/pydantic/_internal/_generate_schema.py:1507: UserWarning: Items 'message', 'prompt_eval_count', 'eval_count' on TypedDict class '_OllamaGenerateResponse' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_dynamic_workflow.py::test_create_then_run_saved_asset_with_new_model_arguments[asyncio-\nconst lead = await agent("sub_agent", {prompt: "Read " + args.window});\nconst branches = await parallel([\n  () => agent("sub_agent", {prompt: "Break down " + lead.answer}),\n  () => agent("sub_agent", {prompt: "Check " + lead.answer}),\n]);\nreturn {status: "ok", result: [lead.answer, ...branches.map(x => x.answer)]};\n]Task exception was never retrieved
+future: <Task finished name='Task-5308' coro=<execute_script() done, defined at <candidate>/apps/agent/src/compass_agent/workflows/script.py:19> exception=ExecutionError('invalid_workflow_frame')>
+Traceback (most recent call last):
+  File "<candidate>/apps/agent/src/compass_agent/workflows/script.py", line 113, in execute_script
+    raise WorkflowError("invalid_workflow_frame")
+compass_agent.tools.contracts.ExecutionError: invalid_workflow_frame
+
+FAILED tests/test_dynamic_workflow.py::test_create_then_run_saved_asset_with_new_model_arguments[asyncio-async function (args) {\nconst lead = await agent("sub_agent", {prompt: "Read " + args.window});\nconst branches = await parallel([\n  () => agent("sub_agent", {prompt: "Break down " + lead.answer}),\n  () => agent("sub_agent", {prompt: "Check " + lead.answer}),\n]);\nreturn {status: "ok", result: [lead.answer, ...branches.map(x => x.answer)]};\n};]
+FAILED tests/test_dynamic_workflow.py::test_subagent_is_also_a_direct_tool_and_failed_script_cannot_offer_save[asyncio]
+FAILED tests/test_dynamic_workflow.py::test_cancel_stops_child_loop_and_never_offers_save[asyncio]
+FAILED tests/test_execution_trace.py::test_runner_reports_real_parallel_group_and_preserves_serial_calls
+FAILED tests/test_workflow_runner.py::test_runner_chains_and_overlaps_independent_children[\nconst lead = await agent("channel_compare", args);\nif (lead.status !== "ok") return { status: "needs_data", evidenceRefs: [] };\nconst next = {...args, channelCode: lead.channelCode, leadEvidenceRef: lead.evidenceRef};\nconst [product, review] = await parallel([\n  () => agent("product_breakdown", next),\n  () => agent("scope_review", next),\n]);\nif (product.status !== "ok" || review.status !== "ok") {\n  return {status: "needs_review", evidenceRefs: [lead.evidenceRef]};\n}\nreturn {status: "ok", evidenceRefs: [lead.evidenceRef, product.evidenceRef, review.evidenceRef]};\n]
+FAILED tests/test_workflow_runner.py::test_runner_chains_and_overlaps_independent_children[\nconst lead = await agent("channel_compare", args);\nif (lead.status !== "ok") return { status: "needs_data", evidenceRefs: [] };\nconst next = {...args, channelCode: lead.channelCode, leadEvidenceRef: lead.evidenceRef};\nconst [product, review] = await parallel([\n  agent("product_breakdown", next),\n  agent("scope_review", next),\n]);\nif (product.status !== "ok" || review.status !== "ok") {\n  return {status: "needs_review", evidenceRefs: [lead.evidenceRef]};\n}\nreturn {status: "ok", evidenceRefs: [lead.evidenceRef, product.evidenceRef, review.evidenceRef]};\n]
+FAILED tests/test_workflow_runner.py::test_runner_cancellation_waits_for_child_cleanup
+FAILED tests/test_workflow_runner.py::test_runner_reports_syntax_rejection_before_child_dispatch
+9 failed, 542 passed, 8 skipped, 10 warnings in 93.61s (0:01:33)
